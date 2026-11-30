@@ -99,6 +99,7 @@ hooks:
     # Ref: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
     # @section -- Hooks
     containerSecurityContext: {}
+
 # -- The ClickHouse this chart installs, a ClickHouseInstallation that the operator from `altinity-clickhouse-operator` reconciles.
 # @default -- "See values.yaml"
 # @section -- ClickHouse
