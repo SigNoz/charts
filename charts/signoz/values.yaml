@@ -99,6 +99,7 @@ hooks:
     # Ref: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
     # @section -- Hooks
     containerSecurityContext: {}
+
 # -- The ClickHouse this chart installs, a ClickHouseInstallation that the operator from `altinity-clickhouse-operator` reconciles.
 # @default -- "See values.yaml"
 # @section -- ClickHouse
@@ -509,7 +510,7 @@ clickhouse:
         # -- Tag of the system logs sidecar image.
         # @default -- "v0.144.15"
         # @section -- ClickHouse
-        tag: v0.144.15
+        tag: v0.166.0
         # -- Pull policy of the system logs sidecar image.
         # @default -- "IfNotPresent"
         # @section -- ClickHouse
@@ -1415,7 +1416,7 @@ signoz:
     repository: docker.io/signoz/signoz
     # -- Image tag. Empty means the chart's `appVersion`.
     # @section -- SigNoz
-    tag: "null"
+    tag: "v0.153.0"
     # -- Image pull policy.
     # @section -- SigNoz
     pullPolicy: IfNotPresent
