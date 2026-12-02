@@ -510,7 +510,7 @@ clickhouse:
         # -- Tag of the system logs sidecar image.
         # @default -- "v0.144.15"
         # @section -- ClickHouse
-        tag: v0.166.0
+        tag: v0.144.15
         # -- Pull policy of the system logs sidecar image.
         # @default -- "IfNotPresent"
         # @section -- ClickHouse
@@ -1802,7 +1802,7 @@ otelCollector:
     repository: docker.io/signoz/signoz-otel-collector
     # -- Image tag.
     # @section -- Otel Collector
-    tag: "null"
+    tag: "v0.166.0"
     # -- Image pull policy.
     # @section -- Otel Collector
     pullPolicy: IfNotPresent
