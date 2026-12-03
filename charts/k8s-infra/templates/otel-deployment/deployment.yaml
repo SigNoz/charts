@@ -57,7 +57,7 @@ spec:
         {{- if .Values.otelTlsSecrets.enabled }}
         - name: {{ include "k8s-infra.fullname" . }}-deployment-secrets-vol
           secret:
-            secretName: {{ include "k8s-infra.otelTlsSecretName" . }}
+            secretName: {{ include "k8s-infra.tlsSecretName" . }}
             items:
               - key: cert.pem
                 path: cert.pem
@@ -68,8 +68,8 @@ spec:
         {{- toYaml . | nindent 8 }}
         {{- end }}
       containers:
-        - name: {{ template "otelDeployment.fullname" . }}
-          image: {{ template "otelDeployment.image" . }}
+        - name: {{ include "otelDeployment.fullname" . }}
+          image: {{ include "k8s-infra.image" (dict "image" .Values.otelDeployment.image "context" .) }}
           imagePullPolicy: {{ .Values.otelDeployment.image.pullPolicy }}
           ports:
             {{- range $key, $port := .Values.otelDeployment.ports }}
@@ -93,13 +93,13 @@ spec:
           securityContext:
             {{- toYaml .Values.otelDeployment.securityContext | nindent 12 }}
           env:
-            {{- include "snippet.otlp-env" . | nindent 12 }}
-            {{- include "snippet.k8s-env" . | nindent 12 }}
+            {{- include "k8s-infra.otlpEnv" . | nindent 12 }}
+            {{- include "k8s-infra.kubernetesEnv" . | nindent 12 }}
             - name: SIGNOZ_COMPONENT
-              value: {{ default "otel-deployment" .Values.otelDeployment.name }}
+              value: {{ include "otelDeployment.name" . }}
             - name: OTEL_RESOURCE_ATTRIBUTES
               value: signoz.component=$(SIGNOZ_COMPONENT),k8s.cluster.name=$(K8S_CLUSTER_NAME)
-            {{- include "renderAdditionalEnv" .Values.otelDeployment.additionalEnvs | nindent 12 }}
+            {{- include "k8s-infra.additionalEnv" .Values.otelDeployment.additionalEnvs | nindent 12 }}
           volumeMounts:
             - name: otel-deployment-config-vol
               mountPath: /conf

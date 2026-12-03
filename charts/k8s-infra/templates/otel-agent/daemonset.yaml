@@ -66,7 +66,7 @@ spec:
         {{- if .Values.otelTlsSecrets.enabled }}
         - name: {{ include "k8s-infra.fullname" . }}-agent-secrets-vol
           secret:
-           secretName: {{ include "k8s-infra.otelTlsSecretName" . }}
+           secretName: {{ include "k8s-infra.tlsSecretName" . }}
            items:
              - key: cert.pem
                path: cert.pem
@@ -79,7 +79,7 @@ spec:
       hostNetwork: {{ .Values.otelAgent.hostNetwork | default false }}
       containers:
         - name: {{ include "otelAgent.fullname" . }}
-          image: {{ include "otelAgent.image" . }}
+          image: {{ include "k8s-infra.image" (dict "image" .Values.otelAgent.image "context" .) }}
           imagePullPolicy: {{ .Values.otelAgent.image.pullPolicy }}
           ports:
           {{- range $key, $port := .Values.otelAgent.ports }}
@@ -104,17 +104,17 @@ spec:
             - {{ . | quote }}
             {{- end }}
           env:
-            {{- include "snippet.otlp-env" . | nindent 12 }}
-            {{- include "snippet.k8s-env" . | nindent 12 }}
+            {{- include "k8s-infra.otlpEnv" . | nindent 12 }}
+            {{- include "k8s-infra.kubernetesEnv" . | nindent 12 }}
             - name: SIGNOZ_COMPONENT
-              value: {{ default "otel-agent" .Values.otelAgent.name }}
+              value: {{ include "otelAgent.name" . }}
             - name: OTEL_RESOURCE_ATTRIBUTES
               {{- $attribs := "signoz.component=$(SIGNOZ_COMPONENT),k8s.cluster.name=$(K8S_CLUSTER_NAME),k8s.node.name=$(K8S_NODE_NAME),host.name=$(K8S_NODE_NAME)" }}
               {{- if .Values.presets.resourceDetection.envResourceAttributes }}
               {{- $attribs = printf "%s,%s" $attribs .Values.presets.resourceDetection.envResourceAttributes }}
               {{- end }}
               value: {{ $attribs | quote }}
-            {{- include "renderAdditionalEnv" .Values.otelAgent.additionalEnvs | nindent 12 }}
+            {{- include "k8s-infra.additionalEnv" .Values.otelAgent.additionalEnvs | nindent 12 }}
           securityContext:
             {{- toYaml .Values.otelAgent.securityContext | nindent 12 }}
           volumeMounts:
