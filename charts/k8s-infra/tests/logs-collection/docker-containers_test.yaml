@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/helm-unittest/helm-unittest/main/schema/helm-testsuite.json
+suite: logs-collection/docker-containers
+templates:
+  - templates/otel-agent/daemonset.yaml
+  - templates/otel-agent/configmap.yaml
+tests:
+  - it: mounts the node's /var/lib/docker/containers read-only into the agent for log collection
+    set:
+      fullnameOverride: infra
+      global.cloud: aws
+      presets.logsCollection.enabled: true
+    asserts:
+      - template: templates/otel-agent/daemonset.yaml
+        equal:
+          path: >-
+            spec.template.spec.volumes[?(
+            @.name == $.spec.template.spec.containers[?(@.name == "infra-otel-agent")].volumeMounts[?(@.mountPath == "/var/lib/docker/containers")].name
+            )].hostPath.path
+          value: /var/lib/docker/containers
+      - template: templates/otel-agent/daemonset.yaml
+        equal:
+          path: spec.template.spec.containers[?(@.name == "infra-otel-agent")].volumeMounts[?(@.mountPath == "/var/lib/docker/containers")].readOnly
+          value: true
+
+  - it: leaves /var/lib/docker/containers unmounted when presets.logsCollection is disabled
+    set:
+      fullnameOverride: infra
+      global.cloud: aws
+      presets.logsCollection.enabled: false
+    asserts:
+      - template: templates/otel-agent/daemonset.yaml
+        notExists:
+          path: spec.template.spec.containers[?(@.name == "infra-otel-agent")].volumeMounts[?(@.mountPath == "/var/lib/docker/containers")]
+      - template: templates/otel-agent/daemonset.yaml
+        notExists:
+          path: spec.template.spec.volumes[?(@.hostPath.path == "/var/lib/docker/containers")]

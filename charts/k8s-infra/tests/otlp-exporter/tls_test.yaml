@@ -1,0 +1,256 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/helm-unittest/helm-unittest/main/schema/helm-testsuite.json
+suite: otlp-exporter/tls
+templates:
+  - templates/tls-secret.yaml
+  - templates/otel-agent/daemonset.yaml
+  - templates/otel-agent/configmap.yaml
+  - templates/otel-deployment/deployment.yaml
+  - templates/otel-deployment/configmap.yaml
+tests:
+  - it: mounts otelTlsSecrets.ca as ca.pem at otelTlsSecrets.path in both collectors, where their OTLP exporters read it
+    set:
+      fullnameOverride: infra
+      otelCollectorEndpoint: https://ingest.example.com:443
+      otelInsecure: false
+      otelTlsSecrets.enabled: true
+      otelTlsSecrets.path: /etc/otel/tls
+      otelTlsSecrets.certificate: |
+        -----BEGIN CERTIFICATE-----
+        MIIBclientcertificate
+        -----END CERTIFICATE-----
+      otelTlsSecrets.key: |
+        -----BEGIN PRIVATE KEY-----
+        MIIEclientkey
+        -----END PRIVATE KEY-----
+      otelTlsSecrets.ca: |
+        -----BEGIN CERTIFICATE-----
+        MIIBexampleca
+        -----END CERTIFICATE-----
+    asserts:
+      - template: templates/tls-secret.yaml
+        equal:
+          path: data["ca.pem"]
+          value: |
+            -----BEGIN CERTIFICATE-----
+            MIIBexampleca
+            -----END CERTIFICATE-----
+          decodeBase64: true
+      - template: templates/otel-agent/daemonset.yaml
+        contains:
+          path: >-
+            spec.template.spec.volumes[?(
+            @.name == $.spec.template.spec.containers[?(@.name == "infra-otel-agent")].volumeMounts[?(@.mountPath == "/etc/otel/tls")].name
+            )].secret.items
+          content: {key: ca.pem, path: ca.pem}
+      - template: templates/otel-agent/daemonset.yaml
+        contains:
+          path: spec.template.spec.containers[?(@.name == "infra-otel-agent")].env
+          content: {name: OTEL_SECRETS_PATH, value: /etc/otel/tls}
+      - template: templates/otel-agent/configmap.yaml
+        matchRegex:
+          path: data["otel-agent-config.yaml"]
+          pattern: 'ca_file: \$\{env:OTEL_SECRETS_PATH\}/ca\.pem'
+      - template: templates/otel-deployment/deployment.yaml
+        contains:
+          path: >-
+            spec.template.spec.volumes[?(
+            @.name == $.spec.template.spec.containers[?(@.name == "infra-otel-deployment")].volumeMounts[?(@.mountPath == "/etc/otel/tls")].name
+            )].secret.items
+          content: {key: ca.pem, path: ca.pem}
+      - template: templates/otel-deployment/deployment.yaml
+        contains:
+          path: spec.template.spec.containers[?(@.name == "infra-otel-deployment")].env
+          content: {name: OTEL_SECRETS_PATH, value: /etc/otel/tls}
+      - template: templates/otel-deployment/configmap.yaml
+        matchRegex:
+          path: data["otel-deployment-config.yaml"]
+          pattern: 'ca_file: \$\{env:OTEL_SECRETS_PATH\}/ca\.pem'
+
+  - it: presents otelTlsSecrets.certificate and key as the client certificate of both collectors for mutual TLS
+    set:
+      fullnameOverride: infra
+      otelCollectorEndpoint: https://ingest.example.com:443
+      otelInsecure: false
+      otelTlsSecrets.enabled: true
+      otelTlsSecrets.path: /etc/otel/tls
+      otelTlsSecrets.certificate: |
+        -----BEGIN CERTIFICATE-----
+        MIIBclientcertificate
+        -----END CERTIFICATE-----
+      otelTlsSecrets.key: |
+        -----BEGIN PRIVATE KEY-----
+        MIIEclientkey
+        -----END PRIVATE KEY-----
+      otelTlsSecrets.ca: |
+        -----BEGIN CERTIFICATE-----
+        MIIBexampleca
+        -----END CERTIFICATE-----
+    asserts:
+      - template: templates/tls-secret.yaml
+        equal:
+          path: data["cert.pem"]
+          value: |
+            -----BEGIN CERTIFICATE-----
+            MIIBclientcertificate
+            -----END CERTIFICATE-----
+          decodeBase64: true
+      - template: templates/tls-secret.yaml
+        equal:
+          path: data["key.pem"]
+          value: |
+            -----BEGIN PRIVATE KEY-----
+            MIIEclientkey
+            -----END PRIVATE KEY-----
+          decodeBase64: true
+      - template: templates/otel-agent/daemonset.yaml
+        contains:
+          path: >-
+            spec.template.spec.volumes[?(
+            @.name == $.spec.template.spec.containers[?(@.name == "infra-otel-agent")].volumeMounts[?(@.mountPath == "/etc/otel/tls")].name
+            )].secret.items
+          content: {key: cert.pem, path: cert.pem}
+      - template: templates/otel-agent/daemonset.yaml
+        contains:
+          path: >-
+            spec.template.spec.volumes[?(
+            @.name == $.spec.template.spec.containers[?(@.name == "infra-otel-agent")].volumeMounts[?(@.mountPath == "/etc/otel/tls")].name
+            )].secret.items
+          content: {key: key.pem, path: key.pem}
+      - template: templates/otel-agent/configmap.yaml
+        matchRegex:
+          path: data["otel-agent-config.yaml"]
+          pattern: 'cert_file: \$\{env:OTEL_SECRETS_PATH\}/cert\.pem'
+      - template: templates/otel-agent/configmap.yaml
+        matchRegex:
+          path: data["otel-agent-config.yaml"]
+          pattern: 'key_file: \$\{env:OTEL_SECRETS_PATH\}/key\.pem'
+      - template: templates/otel-deployment/deployment.yaml
+        contains:
+          path: >-
+            spec.template.spec.volumes[?(
+            @.name == $.spec.template.spec.containers[?(@.name == "infra-otel-deployment")].volumeMounts[?(@.mountPath == "/etc/otel/tls")].name
+            )].secret.items
+          content: {key: cert.pem, path: cert.pem}
+      - template: templates/otel-deployment/deployment.yaml
+        contains:
+          path: >-
+            spec.template.spec.volumes[?(
+            @.name == $.spec.template.spec.containers[?(@.name == "infra-otel-deployment")].volumeMounts[?(@.mountPath == "/etc/otel/tls")].name
+            )].secret.items
+          content: {key: key.pem, path: key.pem}
+      - template: templates/otel-deployment/configmap.yaml
+        matchRegex:
+          path: data["otel-deployment-config.yaml"]
+          pattern: 'cert_file: \$\{env:OTEL_SECRETS_PATH\}/cert\.pem'
+      - template: templates/otel-deployment/configmap.yaml
+        matchRegex:
+          path: data["otel-deployment-config.yaml"]
+          pattern: 'key_file: \$\{env:OTEL_SECRETS_PATH\}/key\.pem'
+
+  # A cert_file or key_file the Secret does not hold stops the collector at startup.
+  - it: verifies the OTLP endpoint with otelTlsSecrets.ca alone, without a client certificate, in both collectors
+    set:
+      fullnameOverride: infra
+      otelCollectorEndpoint: https://ingest.example.com:443
+      otelInsecure: false
+      otelTlsSecrets.enabled: true
+      otelTlsSecrets.path: /etc/otel/tls
+      otelTlsSecrets.certificate: ""
+      otelTlsSecrets.key: ""
+      otelTlsSecrets.ca: |
+        -----BEGIN CERTIFICATE-----
+        MIIBexampleca
+        -----END CERTIFICATE-----
+    asserts:
+      - template: templates/tls-secret.yaml
+        equal:
+          path: data["ca.pem"]
+          value: |
+            -----BEGIN CERTIFICATE-----
+            MIIBexampleca
+            -----END CERTIFICATE-----
+          decodeBase64: true
+      - template: templates/tls-secret.yaml
+        notExists:
+          path: data["cert.pem"]
+      - template: templates/tls-secret.yaml
+        notExists:
+          path: data["key.pem"]
+      - template: templates/otel-agent/daemonset.yaml
+        equal:
+          path: >-
+            spec.template.spec.volumes[?(
+            @.name == $.spec.template.spec.containers[?(@.name == "infra-otel-agent")].volumeMounts[?(@.mountPath == "/etc/otel/tls")].name
+            )].secret.items
+          value: [{key: ca.pem, path: ca.pem}]
+      - template: templates/otel-agent/configmap.yaml
+        matchRegex:
+          path: data["otel-agent-config.yaml"]
+          pattern: 'ca_file: \$\{env:OTEL_SECRETS_PATH\}/ca\.pem'
+      - template: templates/otel-agent/configmap.yaml
+        notMatchRegex:
+          path: data["otel-agent-config.yaml"]
+          pattern: '(cert|key)_file:'
+      - template: templates/otel-deployment/deployment.yaml
+        equal:
+          path: >-
+            spec.template.spec.volumes[?(
+            @.name == $.spec.template.spec.containers[?(@.name == "infra-otel-deployment")].volumeMounts[?(@.mountPath == "/etc/otel/tls")].name
+            )].secret.items
+          value: [{key: ca.pem, path: ca.pem}]
+      - template: templates/otel-deployment/configmap.yaml
+        matchRegex:
+          path: data["otel-deployment-config.yaml"]
+          pattern: 'ca_file: \$\{env:OTEL_SECRETS_PATH\}/ca\.pem'
+      - template: templates/otel-deployment/configmap.yaml
+        notMatchRegex:
+          path: data["otel-deployment-config.yaml"]
+          pattern: '(cert|key)_file:'
+
+  - it: presents the client certificate from otelTlsSecrets.existingSecretName in both collectors
+    set:
+      fullnameOverride: infra
+      otelCollectorEndpoint: https://ingest.example.com:443
+      otelInsecure: false
+      otelTlsSecrets.enabled: true
+      otelTlsSecrets.path: /etc/otel/tls
+      otelTlsSecrets.existingSecretName: otlp-client-tls
+      otelTlsSecrets.certificate: ""
+      otelTlsSecrets.key: ""
+    asserts:
+      - template: templates/otel-agent/daemonset.yaml
+        equal:
+          path: >-
+            spec.template.spec.volumes[?(
+            @.name == $.spec.template.spec.containers[?(@.name == "infra-otel-agent")].volumeMounts[?(@.mountPath == "/etc/otel/tls")].name
+            )].secret.secretName
+          value: otlp-client-tls
+      - template: templates/otel-agent/daemonset.yaml
+        contains:
+          path: >-
+            spec.template.spec.volumes[?(
+            @.name == $.spec.template.spec.containers[?(@.name == "infra-otel-agent")].volumeMounts[?(@.mountPath == "/etc/otel/tls")].name
+            )].secret.items
+          content: {key: cert.pem, path: cert.pem}
+      - template: templates/otel-agent/configmap.yaml
+        matchRegex:
+          path: data["otel-agent-config.yaml"]
+          pattern: 'cert_file: \$\{env:OTEL_SECRETS_PATH\}/cert\.pem'
+      - template: templates/otel-deployment/deployment.yaml
+        equal:
+          path: >-
+            spec.template.spec.volumes[?(
+            @.name == $.spec.template.spec.containers[?(@.name == "infra-otel-deployment")].volumeMounts[?(@.mountPath == "/etc/otel/tls")].name
+            )].secret.secretName
+          value: otlp-client-tls
+      - template: templates/otel-deployment/deployment.yaml
+        contains:
+          path: >-
+            spec.template.spec.volumes[?(
+            @.name == $.spec.template.spec.containers[?(@.name == "infra-otel-deployment")].volumeMounts[?(@.mountPath == "/etc/otel/tls")].name
+            )].secret.items
+          content: {key: cert.pem, path: cert.pem}
+      - template: templates/otel-deployment/configmap.yaml
+        matchRegex:
+          path: data["otel-deployment-config.yaml"]
+          pattern: 'cert_file: \$\{env:OTEL_SECRETS_PATH\}/cert\.pem'

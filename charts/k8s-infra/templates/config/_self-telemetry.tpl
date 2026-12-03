@@ -66,7 +66,7 @@ The collector's own error logs, read from its pod log files into the logs/self_l
 receivers:
   filelog/self_logs:
     include:
-      - /var/log/pods/{{ .Release.Namespace }}_{{ .Release.Name }}*-k8s-infra-*/*/*.log
+      - /var/log/pods/{{ include "k8s-infra.namespace" . }}_{{ .Release.Name }}*-k8s-infra-*/*/*.log
     start_at: {{ .Values.presets.logsCollection.startAt }}
     include_file_path: {{ .Values.presets.logsCollection.includeFilePath }}
     include_file_name: {{ .Values.presets.logsCollection.includeFileName }}

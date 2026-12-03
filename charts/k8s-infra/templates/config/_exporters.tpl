@@ -35,8 +35,10 @@ exporters:
       insecure: {{ .Values.otelInsecure}}
       insecure_skip_verify: {{ .Values.insecureSkipVerify }}
       {{- if .Values.otelTlsSecrets.enabled }}
+      {{- if or .Values.otelTlsSecrets.existingSecretName (and .Values.otelTlsSecrets.certificate .Values.otelTlsSecrets.key) }}
       cert_file: ${env:OTEL_SECRETS_PATH}/cert.pem
       key_file: ${env:OTEL_SECRETS_PATH}/key.pem
+      {{- end }}
       {{- if .Values.otelTlsSecrets.ca }}
       ca_file: ${env:OTEL_SECRETS_PATH}/ca.pem
       {{- end }}

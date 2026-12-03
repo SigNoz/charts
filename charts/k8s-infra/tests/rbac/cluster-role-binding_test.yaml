@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/helm-unittest/helm-unittest/main/schema/helm-testsuite.json
+suite: rbac/cluster-role-binding
+templates:
+  - templates/otel-agent/clusterrolebinding.yaml
+  - templates/otel-deployment/clusterrolebinding.yaml
+tests:
+  - it: annotates the agent's ClusterRoleBinding with otelAgent.clusterRole.clusterRoleBinding.annotations
+    set:
+      otelAgent.clusterRole.create: true
+      otelAgent.clusterRole.clusterRoleBinding.annotations:
+        argocd.argoproj.io/sync-wave: "-1"
+    asserts:
+      - template: templates/otel-agent/clusterrolebinding.yaml
+        equal:
+          path: metadata.annotations["argocd.argoproj.io/sync-wave"]
+          value: "-1"
+
+  - it: annotates the deployment's ClusterRoleBinding with otelDeployment.clusterRole.clusterRoleBinding.annotations
+    set:
+      otelDeployment.clusterRole.create: true
+      otelDeployment.clusterRole.clusterRoleBinding.annotations:
+        argocd.argoproj.io/sync-wave: "-1"
+    asserts:
+      - template: templates/otel-deployment/clusterrolebinding.yaml
+        equal:
+          path: metadata.annotations["argocd.argoproj.io/sync-wave"]
+          value: "-1"

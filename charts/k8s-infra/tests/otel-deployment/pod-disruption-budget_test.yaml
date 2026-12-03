@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/helm-unittest/helm-unittest/main/schema/helm-testsuite.json
+suite: otel-deployment/pod-disruption-budget
+templates:
+  - templates/otel-deployment/poddisruptionbudget.yaml
+tests:
+  - it: creates no PodDisruptionBudget while otelDeployment.podDisruptionBudget.enabled is false
+    set:
+      otelDeployment.replicaCount: 2
+      otelDeployment.podDisruptionBudget.enabled: false
+      otelDeployment.podDisruptionBudget.minAvailable: 1
+    asserts:
+      - hasDocuments:
+          count: 0
+
+  # A selector naming the other collector, or another release, would guard the wrong pods.
+  - it: keeps otelDeployment.podDisruptionBudget.minAvailable of this release's deployment pods available
+    set:
+      otelDeployment.name: otel-deployment
+      otelDeployment.replicaCount: 2
+      otelDeployment.podDisruptionBudget.enabled: true
+      otelDeployment.podDisruptionBudget.minAvailable: 1
+    asserts:
+      - equal:
+          path: spec.minAvailable
+          value: 1
+      - equal:
+          path: spec.selector.matchLabels
+          value:
+            app.kubernetes.io/name: k8s-infra
+            app.kubernetes.io/instance: RELEASE-NAME
+            app.kubernetes.io/component: otel-deployment

@@ -28,7 +28,7 @@ receivers:
     collection_interval: {{ .Values.presets.kubeletMetrics.collectionInterval }}
     auth_type: {{ .Values.presets.kubeletMetrics.authType }}
     endpoint: {{ .Values.presets.kubeletMetrics.endpoint }}
-    insecure_skip_verify: {{ default true .Values.presets.kubeletMetrics.insecureSkipVerify }}
+    insecure_skip_verify: {{ dig "insecureSkipVerify" true .Values.presets.kubeletMetrics }}
     node: ${env:K8S_NODE_NAME}
     k8s_api_config:
       auth_type: serviceAccount

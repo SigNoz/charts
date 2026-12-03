@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/helm-unittest/helm-unittest/main/schema/helm-testsuite.json
+suite: kubelet-metrics/tls
+templates:
+  - templates/otel-agent/configmap.yaml
+tests:
+  - it: verifies the kubelet's certificate when presets.kubeletMetrics.insecureSkipVerify is false
+    set:
+      presets.kubeletMetrics.enabled: true
+      presets.kubeletMetrics.insecureSkipVerify: false
+    asserts:
+      - matchRegex:
+          path: data["otel-agent-config.yaml"]
+          pattern: '(?m)^  kubeletstats:\n(    .*\n)*?    insecure_skip_verify: false\n'
+
+  - it: skips verifying the kubelet's certificate when presets.kubeletMetrics.insecureSkipVerify is true
+    set:
+      presets.kubeletMetrics.enabled: true
+      presets.kubeletMetrics.insecureSkipVerify: true
+    asserts:
+      - matchRegex:
+          path: data["otel-agent-config.yaml"]
+          pattern: '(?m)^  kubeletstats:\n(    .*\n)*?    insecure_skip_verify: true\n'

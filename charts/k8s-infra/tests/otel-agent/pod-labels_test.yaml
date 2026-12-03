@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/helm-unittest/helm-unittest/main/schema/helm-testsuite.json
+suite: otel-agent/pod-labels
+templates:
+  - templates/otel-agent/daemonset.yaml
+  - templates/otel-agent/configmap.yaml
+  - templates/otel-agent/service.yaml
+tests:
+  # The DaemonSet selector is immutable: a pod label in it fails the upgrade the next time it changes.
+  - it: labels the agent pods with otelAgent.podLabels and keeps them out of the DaemonSet and Service selectors
+    set:
+      otelAgent.podLabels:
+        sidecar.istio.io/inject: "false"
+    asserts:
+      - template: templates/otel-agent/daemonset.yaml
+        equal:
+          path: spec.template.metadata.labels["sidecar.istio.io/inject"]
+          value: "false"
+      - template: templates/otel-agent/daemonset.yaml
+        notExists:
+          path: spec.selector.matchLabels["sidecar.istio.io/inject"]
+      - template: templates/otel-agent/service.yaml
+        notExists:
+          path: spec.selector["sidecar.istio.io/inject"]

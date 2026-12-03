@@ -34,7 +34,7 @@ The namespace the chart installs into: namespace, else the release namespace.
 {{- end -}}
 
 {{/*
-The labels every object of the chart carries.
+The labels every object of the chart carries, additionalLabels included; never selector labels.
 */}}
 {{- define "k8s-infra.labels" -}}
 helm.sh/chart: {{ printf "%s-%s" .Chart.Name .Chart.Version | replace "+" "_" | trunc 63 | trimSuffix "-" }}
@@ -42,6 +42,9 @@ helm.sh/chart: {{ printf "%s-%s" .Chart.Name .Chart.Version | replace "+" "_" | 
 app.kubernetes.io/version: {{ .Chart.AppVersion | quote }}
 {{- end }}
 app.kubernetes.io/managed-by: {{ .Release.Service }}
+{{- with .Values.additionalLabels }}
+{{ toYaml . }}
+{{- end }}
 {{- end }}
 
 {{/*

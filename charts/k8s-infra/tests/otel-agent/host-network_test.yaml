@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/helm-unittest/helm-unittest/main/schema/helm-testsuite.json
+suite: otel-agent/host-network
+templates:
+  - templates/otel-agent/daemonset.yaml
+  - templates/otel-agent/configmap.yaml
+tests:
+  - it: keeps cluster DNS for the agent pods when otelAgent.hostNetwork puts them on the host network
+    set:
+      otelAgent.hostNetwork: true
+      otelAgent.dnsPolicy: ""
+    asserts:
+      - template: templates/otel-agent/daemonset.yaml
+        equal:
+          path: spec.template.spec.hostNetwork
+          value: true
+      - template: templates/otel-agent/daemonset.yaml
+        equal:
+          path: spec.template.spec.dnsPolicy
+          value: ClusterFirstWithHostNet
+
+  - it: gives the agent pods otelAgent.dnsPolicy over the host-network default
+    set:
+      otelAgent.hostNetwork: true
+      otelAgent.dnsPolicy: Default
+    asserts:
+      - template: templates/otel-agent/daemonset.yaml
+        equal:
+          path: spec.template.spec.dnsPolicy
+          value: Default

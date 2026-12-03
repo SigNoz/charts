@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/helm-unittest/helm-unittest/main/schema/helm-testsuite.json
+suite: self-telemetry/resource
+templates:
+  - templates/otel-agent/daemonset.yaml
+  - templates/otel-agent/configmap.yaml
+  - templates/otel-deployment/deployment.yaml
+  - templates/otel-deployment/configmap.yaml
+tests:
+  - it: tags each collector's own telemetry with its container's name as k8s.container.name
+    set:
+      fullnameOverride: infra
+      presets.selfTelemetry.metrics.enabled: true
+    asserts:
+      - template: templates/otel-agent/configmap.yaml
+        matchRegex:
+          path: data["otel-agent-config.yaml"]
+          pattern: 'k8s\.container\.name: \$\{env:K8S_CONTAINER_NAME\}'
+      - template: templates/otel-agent/daemonset.yaml
+        contains:
+          path: spec.template.spec.containers[?(@.name == "infra-otel-agent")].env
+          content: {name: K8S_CONTAINER_NAME, value: infra-otel-agent}
+      - template: templates/otel-deployment/configmap.yaml
+        matchRegex:
+          path: data["otel-deployment-config.yaml"]
+          pattern: 'k8s\.container\.name: \$\{env:K8S_CONTAINER_NAME\}'
+      - template: templates/otel-deployment/deployment.yaml
+        contains:
+          path: spec.template.spec.containers[?(@.name == "infra-otel-deployment")].env
+          content: {name: K8S_CONTAINER_NAME, value: infra-otel-deployment}

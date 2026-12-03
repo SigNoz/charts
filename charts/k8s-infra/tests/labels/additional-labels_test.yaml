@@ -1,0 +1,123 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/helm-unittest/helm-unittest/main/schema/helm-testsuite.json
+suite: labels/additional-labels
+templates:
+  - templates/otel-agent/daemonset.yaml
+  - templates/otel-agent/configmap.yaml
+  - templates/otel-agent/service.yaml
+  - templates/otel-agent/serviceaccount.yaml
+  - templates/otel-agent/clusterrole.yaml
+  - templates/otel-agent/clusterrolebinding.yaml
+  - templates/otel-agent/ingress.yaml
+  - templates/otel-deployment/deployment.yaml
+  - templates/otel-deployment/configmap.yaml
+  - templates/otel-deployment/service.yaml
+  - templates/otel-deployment/serviceaccount.yaml
+  - templates/otel-deployment/clusterrole.yaml
+  - templates/otel-deployment/clusterrolebinding.yaml
+  - templates/otel-deployment/ingress.yaml
+  - templates/otel-deployment/tests/test-connection.yaml
+  - templates/apikey-secret.yaml
+  - templates/apikey-self-telemetry-secret.yaml
+  - templates/tls-secret.yaml
+tests:
+  - it: adds additionalLabels to every labelled object of both collectors and to the chart's Secrets
+    set:
+      additionalLabels:
+        app.kubernetes.io/part-of: observability
+      signozApiKey: example-ingestion-key
+      presets.selfTelemetry.signozApiKey: example-self-telemetry-key
+      otelTlsSecrets.enabled: true
+      otelAgent.ingress.enabled: true
+      otelDeployment.ingress.enabled: true
+    asserts:
+      - template: templates/otel-agent/daemonset.yaml
+        equal:
+          path: metadata.labels["app.kubernetes.io/part-of"]
+          value: observability
+      - template: templates/otel-agent/configmap.yaml
+        equal:
+          path: metadata.labels["app.kubernetes.io/part-of"]
+          value: observability
+      - template: templates/otel-agent/service.yaml
+        equal:
+          path: metadata.labels["app.kubernetes.io/part-of"]
+          value: observability
+      - template: templates/otel-agent/serviceaccount.yaml
+        equal:
+          path: metadata.labels["app.kubernetes.io/part-of"]
+          value: observability
+      - template: templates/otel-agent/clusterrole.yaml
+        equal:
+          path: metadata.labels["app.kubernetes.io/part-of"]
+          value: observability
+      - template: templates/otel-agent/clusterrolebinding.yaml
+        equal:
+          path: metadata.labels["app.kubernetes.io/part-of"]
+          value: observability
+      - template: templates/otel-agent/ingress.yaml
+        equal:
+          path: metadata.labels["app.kubernetes.io/part-of"]
+          value: observability
+      - template: templates/otel-deployment/deployment.yaml
+        equal:
+          path: metadata.labels["app.kubernetes.io/part-of"]
+          value: observability
+      - template: templates/otel-deployment/configmap.yaml
+        equal:
+          path: metadata.labels["app.kubernetes.io/part-of"]
+          value: observability
+      - template: templates/otel-deployment/service.yaml
+        equal:
+          path: metadata.labels["app.kubernetes.io/part-of"]
+          value: observability
+      - template: templates/otel-deployment/serviceaccount.yaml
+        equal:
+          path: metadata.labels["app.kubernetes.io/part-of"]
+          value: observability
+      - template: templates/otel-deployment/clusterrole.yaml
+        equal:
+          path: metadata.labels["app.kubernetes.io/part-of"]
+          value: observability
+      - template: templates/otel-deployment/clusterrolebinding.yaml
+        equal:
+          path: metadata.labels["app.kubernetes.io/part-of"]
+          value: observability
+      - template: templates/otel-deployment/ingress.yaml
+        equal:
+          path: metadata.labels["app.kubernetes.io/part-of"]
+          value: observability
+      - template: templates/otel-deployment/tests/test-connection.yaml
+        equal:
+          path: metadata.labels["app.kubernetes.io/part-of"]
+          value: observability
+      - template: templates/apikey-secret.yaml
+        equal:
+          path: metadata.labels["app.kubernetes.io/part-of"]
+          value: observability
+      - template: templates/apikey-self-telemetry-secret.yaml
+        equal:
+          path: metadata.labels["app.kubernetes.io/part-of"]
+          value: observability
+      - template: templates/tls-secret.yaml
+        equal:
+          path: metadata.labels["app.kubernetes.io/part-of"]
+          value: observability
+
+  # Workload selectors are immutable: a label in them fails the upgrade the next time it changes.
+  - it: keeps additionalLabels out of the DaemonSet, Deployment and Service selectors
+    set:
+      additionalLabels:
+        app.kubernetes.io/part-of: observability
+    asserts:
+      - template: templates/otel-agent/daemonset.yaml
+        notExists:
+          path: spec.selector.matchLabels["app.kubernetes.io/part-of"]
+      - template: templates/otel-deployment/deployment.yaml
+        notExists:
+          path: spec.selector.matchLabels["app.kubernetes.io/part-of"]
+      - template: templates/otel-agent/service.yaml
+        notExists:
+          path: spec.selector["app.kubernetes.io/part-of"]
+      - template: templates/otel-deployment/service.yaml
+        notExists:
+          path: spec.selector["app.kubernetes.io/part-of"]
