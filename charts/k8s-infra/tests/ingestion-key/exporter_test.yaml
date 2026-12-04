@@ -131,3 +131,35 @@ tests:
       - template: templates/otel-agent/daemonset.yaml
         failedTemplate:
           errorPattern: "signozIngestionKeyExistingSecretKey"
+
+  # SigNoz and any proxy in front of it read the key from this header by name.
+  - it: sends the ingestion key in the signoz-ingestion-key header of both collectors' otlphttp exporter
+    set:
+      otelCollectorEndpoint: https://ingest.example.com:443
+      signozIngestionKey: example-ingestion-key
+      presets.otlphttpExporter.enabled: true
+    asserts:
+      - template: templates/otel-agent/configmap.yaml
+        matchRegex:
+          path: data["otel-agent-config.yaml"]
+          pattern: '(?m)^  otlphttp:\n(    .*\n)*?      signoz-ingestion-key: \$\{env:SIGNOZ_API_KEY\}\n'
+      - template: templates/otel-deployment/configmap.yaml
+        matchRegex:
+          path: data["otel-deployment-config.yaml"]
+          pattern: '(?m)^  otlphttp:\n(    .*\n)*?      signoz-ingestion-key: \$\{env:SIGNOZ_API_KEY\}\n'
+
+  - it: sends the ingestion key in the signoz-ingestion-key header of both collectors' otlp exporter
+    set:
+      otelCollectorEndpoint: ingest.example.com:443
+      signozIngestionKey: example-ingestion-key
+      presets.otlpExporter.enabled: true
+      presets.otlphttpExporter.enabled: false
+    asserts:
+      - template: templates/otel-agent/configmap.yaml
+        matchRegex:
+          path: data["otel-agent-config.yaml"]
+          pattern: '(?m)^  otlp:\n(    .*\n)*?      signoz-ingestion-key: \$\{env:SIGNOZ_API_KEY\}\n'
+      - template: templates/otel-deployment/configmap.yaml
+        matchRegex:
+          path: data["otel-deployment-config.yaml"]
+          pattern: '(?m)^  otlp:\n(    .*\n)*?      signoz-ingestion-key: \$\{env:SIGNOZ_API_KEY\}\n'

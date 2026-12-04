@@ -174,7 +174,7 @@ presets:
     enabled: true
 
   # To send extra headers with the OTLP exporter, such as a tenant ID, set them in both
-  # collectors' config; they are added beside the chart's `signoz-access-token` header. Use
+  # collectors' config; they are added beside the chart's `signoz-ingestion-key` header. Use
   # `otlp` in place of `otlphttp` when `presets.otlpExporter` is the exporter enabled:
   #   otelAgent:
   #     config:

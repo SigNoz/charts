@@ -52,7 +52,7 @@ tests:
               otlp:
                 endpoint: ${env:OTEL_EXPORTER_OTLP_ENDPOINT}
                 headers:
-                  signoz-access-token: ${env:SIGNOZ_API_KEY}
+                  signoz-ingestion-key: ${env:SIGNOZ_API_KEY}
                 tls:
                   insecure: true
                   insecure_skip_verify: false

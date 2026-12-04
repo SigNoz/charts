@@ -44,5 +44,5 @@ exporters:
       {{- end }}
       {{- end }}
     headers:
-      "signoz-access-token": "${env:SIGNOZ_API_KEY}"
+      "signoz-ingestion-key": "${env:SIGNOZ_API_KEY}"
 {{- end }}
