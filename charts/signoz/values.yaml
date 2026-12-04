@@ -473,15 +473,37 @@ clickhouse:
     # @section -- ClickHouse
     endpoint: https://<bucket-name>.s3-<region>.amazonaws.com/data/
     # -- Access key ID for S3 or GCS.
-    # ClickHouse uses it for `gcs`, and for `s3` when `role.enabled` is false.
+    # ClickHouse uses it for `gcs`, and for `s3` when `role.enabled` is false. Ignored when `coldStorage.existingSecret` is set.
     # @default -- "<access_key_id>"
     # @section -- ClickHouse
     accessKey: <access_key_id>
     # -- Secret access key for S3 or GCS.
-    # ClickHouse uses it for `gcs`, and for `s3` when `role.enabled` is false.
+    # ClickHouse uses it for `gcs`, and for `s3` when `role.enabled` is false. Ignored when `coldStorage.existingSecret` is set.
     # @default -- "<secret_access_key>"
     # @section -- ClickHouse
     secretAccess: <secret_access_key>
+    # -- Name of a Secret you created that holds the access key ID and secret access key, read in place of `accessKey` and `secretAccess`.
+    # The Secret must exist in the ClickHouse namespace: `clickhouse.namespace` when set, else the release namespace.
+    # For `s3`, `role.enabled` takes precedence and the chart does not read the Secret.
+    # @default -- null
+    # @section -- ClickHouse
+    existingSecret:
+    # -- Keys inside `coldStorage.existingSecret` that hold the credentials, named after `coldStorage.accessKey` and `coldStorage.secretAccess`.
+    # @section -- ClickHouse
+    existingSecretKeys:
+      # -- Key of the access key ID inside `coldStorage.existingSecret`.
+      # @default -- "accessKey"
+      # @section -- ClickHouse
+      accessKey: accessKey
+      # -- Key of the secret access key inside `coldStorage.existingSecret`.
+      # @default -- "secretAccess"
+      # @section -- ClickHouse
+      secretAccess: secretAccess
+    # -- Region of the `s3` bucket, such as `us-east-1`. Ignored for `gcs`.
+    # When empty, the chart sets no region on the disk.
+    # @default -- ""
+    # @section -- ClickHouse
+    region: ""
     # -- AWS IAM role that gives ClickHouse access to the `s3` bucket in place of `accessKey` and `secretAccess`,
     # through IAM Roles for Service Accounts (IRSA) or EKS Pod Identity.
     # @section -- ClickHouse
