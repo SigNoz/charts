@@ -981,16 +981,17 @@ otelAgent:
       protocol: TCP
   # otelAgent.hostNetwork -- Host networking requested for this pod. Use the host's network namespace.
   # Please make sure while enabling hostNetwork that the host ports are available as it can lead to port conflicts.
+  # When `otelCollectorEndpoint` is an in-cluster Service name, set `otelAgent.dnsPolicy` to `ClusterFirstWithHostNet` so the agent can resolve it.
   # @section -- OpenTelemetry Agent (DaemonSet)
   hostNetwork: false
   # Exposes every host process to the agent's containers; enable it only when a receiver needs it.
   # -- Run the pods in the host's PID namespace.
   # @section -- OpenTelemetry Agent (DaemonSet)
   hostPID: false
-  # Empty keeps `ClusterFirstWithHostNet` while `otelAgent.hostNetwork` is true, so the pods
-  # still resolve cluster Services, and the Kubernetes default `ClusterFirst` otherwise.
+  # `ClusterFirst`, `Default`, `ClusterFirstWithHostNet` or `None`. Empty leaves the
+  # Kubernetes default.
   # -- DNS policy of the pod.
-  # @default -- "ClusterFirstWithHostNet with otelAgent.hostNetwork, else ClusterFirst"
+  # @default -- "ClusterFirst"
   # @section -- OpenTelemetry Agent (DaemonSet)
   dnsPolicy: ""
   # Required when `otelAgent.dnsPolicy` is `None`.

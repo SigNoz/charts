@@ -16,3 +16,42 @@ tests:
     asserts:
       - notMatchRegexRaw:
           pattern: 'signozApiKey'
+
+  - it: names the deprecated apiKeyExistingSecretName and its replacement signozIngestionKeyExistingSecret in the install notes
+    set:
+      apiKeyExistingSecretName: legacy-signoz-secret
+      apiKeyExistingSecretKey: legacy-key
+    asserts:
+      - matchRegexRaw:
+          pattern: '"apiKeyExistingSecretName".*"signozIngestionKeyExistingSecret"'
+
+  - it: names the deprecated apiKeyExistingSecretKey and its replacement signozIngestionKeyExistingSecretKey in the install notes
+    set:
+      apiKeyExistingSecretName: legacy-signoz-secret
+      apiKeyExistingSecretKey: legacy-key
+    asserts:
+      - matchRegexRaw:
+          pattern: '"apiKeyExistingSecretKey".*"signozIngestionKeyExistingSecretKey"'
+
+  - it: names the deprecated presets.selfTelemetry.signozApiKey and its replacement presets.selfTelemetry.signozIngestionKey in the install notes
+    set:
+      presets.selfTelemetry.signozApiKey: old-self-telemetry-key
+    asserts:
+      - matchRegexRaw:
+          pattern: '"presets\.selfTelemetry\.signozApiKey".*"presets\.selfTelemetry\.signozIngestionKey"'
+
+  - it: names the deprecated presets.selfTelemetry.apiKeyExistingSecretName and its replacement presets.selfTelemetry.signozIngestionKeyExistingSecret in the install notes
+    set:
+      presets.selfTelemetry.apiKeyExistingSecretName: legacy-self-telemetry-secret
+      presets.selfTelemetry.apiKeyExistingSecretKey: legacy-key
+    asserts:
+      - matchRegexRaw:
+          pattern: '"presets\.selfTelemetry\.apiKeyExistingSecretName".*"presets\.selfTelemetry\.signozIngestionKeyExistingSecret"'
+
+  - it: names the deprecated presets.selfTelemetry.apiKeyExistingSecretKey and its replacement presets.selfTelemetry.signozIngestionKeyExistingSecretKey in the install notes
+    set:
+      presets.selfTelemetry.apiKeyExistingSecretName: legacy-self-telemetry-secret
+      presets.selfTelemetry.apiKeyExistingSecretKey: legacy-key
+    asserts:
+      - matchRegexRaw:
+          pattern: '"presets\.selfTelemetry\.apiKeyExistingSecretKey".*"presets\.selfTelemetry\.signozIngestionKeyExistingSecretKey"'

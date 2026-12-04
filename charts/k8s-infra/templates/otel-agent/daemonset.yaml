@@ -110,10 +110,8 @@ spec:
       {{- if .Values.otelAgent.hostPID }}
       hostPID: true
       {{- end }}
-      {{- if .Values.otelAgent.dnsPolicy }}
-      dnsPolicy: {{ .Values.otelAgent.dnsPolicy }}
-      {{- else if .Values.otelAgent.hostNetwork }}
-      dnsPolicy: ClusterFirstWithHostNet
+      {{- with .Values.otelAgent.dnsPolicy }}
+      dnsPolicy: {{ . }}
       {{- end }}
       {{- with .Values.otelAgent.dnsConfig }}
       dnsConfig:

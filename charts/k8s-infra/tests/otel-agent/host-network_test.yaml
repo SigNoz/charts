@@ -4,26 +4,25 @@ templates:
   - templates/otel-agent/daemonset.yaml
   - templates/otel-agent/configmap.yaml
 tests:
-  - it: keeps cluster DNS for the agent pods when otelAgent.hostNetwork puts them on the host network
+  # Existing host-network installs render no dnsPolicy; the chart must not add one for them.
+  - it: leaves the DNS policy of host-network agent pods to Kubernetes when otelAgent.dnsPolicy is unset
     set:
       otelAgent.hostNetwork: true
-      otelAgent.dnsPolicy: ""
     asserts:
       - template: templates/otel-agent/daemonset.yaml
         equal:
           path: spec.template.spec.hostNetwork
           value: true
       - template: templates/otel-agent/daemonset.yaml
-        equal:
+        notExists:
           path: spec.template.spec.dnsPolicy
-          value: ClusterFirstWithHostNet
 
-  - it: gives the agent pods otelAgent.dnsPolicy over the host-network default
+  - it: gives host-network agent pods otelAgent.dnsPolicy
     set:
       otelAgent.hostNetwork: true
-      otelAgent.dnsPolicy: Default
+      otelAgent.dnsPolicy: ClusterFirstWithHostNet
     asserts:
       - template: templates/otel-agent/daemonset.yaml
         equal:
           path: spec.template.spec.dnsPolicy
-          value: Default
+          value: ClusterFirstWithHostNet
