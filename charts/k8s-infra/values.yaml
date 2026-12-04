@@ -52,15 +52,21 @@ otelInsecure: true
 # insecureSkipVerify -- Whether to skip verifying the OTLP endpoint's certificate.
 # @section -- General Configuration
 insecureSkipVerify: false
-# signozApiKey -- API key for SigNoz Cloud.
+# The chart stores it in a Secret that both collectors read; `signozIngestionKeyExistingSecret`
+# takes precedence.
+# -- Ingestion key for SigNoz Cloud.
+# Replaces `signozApiKey`, which still works but is deprecated.
 # @section -- API Key Configuration
-signozApiKey: ""
-# apiKeyExistingSecretName -- Existing secret name to be used for the API key.
+signozIngestionKey: ""
+# Set `signozIngestionKeyExistingSecretKey` with it.
+# -- Name of an existing Secret that holds the SigNoz Cloud ingestion key.
+# Replaces `apiKeyExistingSecretName`, which still works but is deprecated.
 # @section -- API Key Configuration
-apiKeyExistingSecretName: ""
-# apiKeyExistingSecretKey -- Existing secret key to be used for the API key.
+signozIngestionKeyExistingSecret: ""
+# -- Key in `signozIngestionKeyExistingSecret` that holds the ingestion key.
+# Replaces `apiKeyExistingSecretKey`, which still works but is deprecated.
 # @section -- API Key Configuration
-apiKeyExistingSecretKey: ""
+signozIngestionKeyExistingSecretKey: ""
 # Client TLS for the OTLP exporter of both collectors: they verify the OTLP endpoint with `ca`
 # and, when a client certificate is given, present it for mutual TLS. No receiver reads these
 # files. For an endpoint signed by a private CA, without a client certificate, set
@@ -192,21 +198,29 @@ presets:
     # presets.selfTelemetry.endpoint -- OTLP HTTP endpoint to send own telemetry data to.
     # @section -- Self Telemetry Presets
     endpoint: ""
-    # presets.selfTelemetry.insecure - Whether to use insecure mode for self-telemetry.
+    # Used only when `presets.selfTelemetry.endpoint` is set; otherwise `otelInsecure` applies.
+    # -- Use an insecure connection to the self-telemetry endpoint.
     # @section -- Self Telemetry Presets
     insecure: true
-    # presets.selfTelemetry.insecureSkipVerify - Whether to skip verifying the certificate for self-telemetry.
+    # Used only when `presets.selfTelemetry.endpoint` is set; otherwise `insecureSkipVerify` applies.
+    # -- Skip verifying the self-telemetry endpoint's certificate.
     # @section -- Self Telemetry Presets
     insecureSkipVerify: true
-    # presets.selfTelemetry.signozApiKey - API key for SigNoz Cloud for self-telemetry.
+    # The chart stores it in a Secret that both collectors read;
+    # `presets.selfTelemetry.signozIngestionKeyExistingSecret` takes precedence.
+    # -- Ingestion key for the self-telemetry endpoint.
+    # Replaces `presets.selfTelemetry.signozApiKey`, which still works but is deprecated.
     # @section -- Self Telemetry Presets
-    signozApiKey: ""
-    # presets.selfTelemetry.apiKeyExistingSecretName - Existing secret name for the self-telemetry API key.
+    signozIngestionKey: ""
+    # Set `presets.selfTelemetry.signozIngestionKeyExistingSecretKey` with it.
+    # -- Name of an existing Secret that holds the self-telemetry ingestion key.
+    # Replaces `presets.selfTelemetry.apiKeyExistingSecretName`, which still works but is deprecated.
     # @section -- Self Telemetry Presets
-    apiKeyExistingSecretName: ""
-    # presets.selfTelemetry.apiKeyExistingSecretKey - Existing secret key for the self-telemetry API key.
+    signozIngestionKeyExistingSecret: ""
+    # -- Key in `presets.selfTelemetry.signozIngestionKeyExistingSecret` that holds the ingestion key.
+    # Replaces `presets.selfTelemetry.apiKeyExistingSecretKey`, which still works but is deprecated.
     # @section -- Self Telemetry Presets
-    apiKeyExistingSecretKey: ""
+    signozIngestionKeyExistingSecretKey: ""
     # presets.selfTelemetry.traces - Configuration for self-telemetry traces.
     # @section -- Self Telemetry Presets
     traces:
@@ -246,22 +260,8 @@ presets:
     # presets.logsCollection.includeFileName -- Include the log file name as an attribute.
     # @section -- Logs Collection Presets
     includeFileName: false
-    # To collect pod logs from another host directory, mount it at the same path in the agent
-    # and add its pattern here (the blacklist patterns cover /var/log/pods only):
-    #   otelAgent:
-    #     extraVolumes:
-    #       - name: custom-pod-logs
-    #         hostPath:
-    #           path: /data/log/pods
-    #     extraVolumeMounts:
-    #       - name: custom-pod-logs
-    #         mountPath: /data/log/pods
-    #         readOnly: true
-    #   presets:
-    #     logsCollection:
-    #       include:
-    #         - /var/log/pods/*/*/*.log
-    #         - /data/log/pods/*/*/*.log
+    # Where the files under /var/log/pods are symlinks into a directory other than /var/lib/docker/containers,
+    # mount that directory in the agent at the same path with otelAgent.extraVolumes and otelAgent.extraVolumeMounts.
     # presets.logsCollection.include -- Include path patterns for log files to be collected. By default, all container logs are collected.
     # @section -- Logs Collection Presets
     include:

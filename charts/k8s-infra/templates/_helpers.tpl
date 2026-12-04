@@ -53,25 +53,27 @@ The env entries both collectors use to export over OTLP, each entry starting on 
 {{- define "k8s-infra.otlpEnv" }}
 - name: OTEL_EXPORTER_OTLP_ENDPOINT
   value: {{ include "k8s-infra.otlpEndpoint" . }}
-{{- if or .Values.apiKeyExistingSecretName .Values.signozApiKey }}
+{{- $existingSecret := coalesce .Values.signozIngestionKeyExistingSecret (index .Values "apiKeyExistingSecretName") }}
+{{- if or $existingSecret (coalesce .Values.signozIngestionKey (index .Values "signozApiKey")) }}
 - name: SIGNOZ_API_KEY
   valueFrom:
     secretKeyRef:
-      {{- if .Values.apiKeyExistingSecretName }}
-      name: {{ .Values.apiKeyExistingSecretName }}
-      key: {{ required "You need to provide apiKeyExistingSecretKey when an apiKeyExistingSecretName is specified" .Values.apiKeyExistingSecretKey }}
+      {{- if $existingSecret }}
+      name: {{ $existingSecret }}
+      key: {{ required "signozIngestionKeyExistingSecretKey is required when signozIngestionKeyExistingSecret is set" (coalesce .Values.signozIngestionKeyExistingSecretKey (index .Values "apiKeyExistingSecretKey")) }}
       {{- else }}
       name: {{ include "k8s-infra.fullname" . }}-apikey-secret
       key: signoz-apikey
       {{- end }}
 {{- end }}
-{{- if or .Values.presets.selfTelemetry.apiKeyExistingSecretName .Values.presets.selfTelemetry.signozApiKey }}
+{{- $selfTelemetryExistingSecret := coalesce .Values.presets.selfTelemetry.signozIngestionKeyExistingSecret (index .Values.presets.selfTelemetry "apiKeyExistingSecretName") }}
+{{- if or $selfTelemetryExistingSecret (coalesce .Values.presets.selfTelemetry.signozIngestionKey (index .Values.presets.selfTelemetry "signozApiKey")) }}
 - name: SIGNOZ_SELF_TELEMETRY_API_KEY
   valueFrom:
     secretKeyRef:
-      {{- if .Values.presets.selfTelemetry.apiKeyExistingSecretName }}
-      name: {{ .Values.presets.selfTelemetry.apiKeyExistingSecretName }}
-      key: {{ required "You need to provide apiKeyExistingSecretKey when an apiKeyExistingSecretName is specified" .Values.presets.selfTelemetry.apiKeyExistingSecretKey }}
+      {{- if $selfTelemetryExistingSecret }}
+      name: {{ $selfTelemetryExistingSecret }}
+      key: {{ required "presets.selfTelemetry.signozIngestionKeyExistingSecretKey is required when presets.selfTelemetry.signozIngestionKeyExistingSecret is set" (coalesce .Values.presets.selfTelemetry.signozIngestionKeyExistingSecretKey (index .Values.presets.selfTelemetry "apiKeyExistingSecretKey")) }}
       {{- else }}
       name: {{ include "k8s-infra.fullname" . }}-self-telemetry-apikey-secret
       key: signoz-apikey

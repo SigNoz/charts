@@ -329,7 +329,7 @@ storageClass: null</pre>
             <td>Whether to skip verifying the OTLP endpoint's certificate.</td>
         </tr>
         <tr>
-            <td id="namespace"><a href="./values.yaml#L135">namespace</a></td>
+            <td id="namespace"><a href="./values.yaml#L141">namespace</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">null</pre>
@@ -349,31 +349,31 @@ storageClass: null</pre>
     </thead>
     <tbody>
         <tr>
-            <td id="signozApiKey"><a href="./values.yaml#L57">signozApiKey</a></td>
+            <td id="signozIngestionKey"><a href="./values.yaml#L60">signozIngestionKey</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">""</pre>
 </div>
             </td>
-            <td>API key for SigNoz Cloud.</td>
+            <td>Ingestion key for SigNoz Cloud. Replaces `signozApiKey`, which still works but is deprecated.</td>
         </tr>
         <tr>
-            <td id="apiKeyExistingSecretName"><a href="./values.yaml#L60">apiKeyExistingSecretName</a></td>
+            <td id="signozIngestionKeyExistingSecret"><a href="./values.yaml#L65">signozIngestionKeyExistingSecret</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">""</pre>
 </div>
             </td>
-            <td>Existing secret name to be used for the API key.</td>
+            <td>Name of an existing Secret that holds the SigNoz Cloud ingestion key. Replaces `apiKeyExistingSecretName`, which still works but is deprecated.</td>
         </tr>
         <tr>
-            <td id="apiKeyExistingSecretKey"><a href="./values.yaml#L63">apiKeyExistingSecretKey</a></td>
+            <td id="signozIngestionKeyExistingSecretKey"><a href="./values.yaml#L69">signozIngestionKeyExistingSecretKey</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">""</pre>
 </div>
             </td>
-            <td>Existing secret key to be used for the API key.</td>
+            <td>Key in `signozIngestionKeyExistingSecret` that holds the ingestion key. Replaces `apiKeyExistingSecretKey`, which still works but is deprecated.</td>
         </tr>
     </tbody>
 </table>
@@ -387,7 +387,7 @@ storageClass: null</pre>
     </thead>
     <tbody>
         <tr>
-            <td id="otelTlsSecrets--enabled"><a href="./values.yaml#L108">otelTlsSecrets.enabled</a></td>
+            <td id="otelTlsSecrets--enabled"><a href="./values.yaml#L114">otelTlsSecrets.enabled</a></td>
             <td>bool</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">false</pre>
@@ -396,7 +396,7 @@ storageClass: null</pre>
             <td>Enable TLS settings for the OTLP exporter.</td>
         </tr>
         <tr>
-            <td id="otelTlsSecrets--path"><a href="./values.yaml#L111">otelTlsSecrets.path</a></td>
+            <td id="otelTlsSecrets--path"><a href="./values.yaml#L117">otelTlsSecrets.path</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">/secrets</pre>
@@ -405,7 +405,7 @@ storageClass: null</pre>
             <td>Path the TLS Secret is mounted at in both collectors.</td>
         </tr>
         <tr>
-            <td id="otelTlsSecrets--existingSecretName"><a href="./values.yaml#L117">otelTlsSecrets.existingSecretName</a></td>
+            <td id="otelTlsSecrets--existingSecretName"><a href="./values.yaml#L123">otelTlsSecrets.existingSecretName</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">a Secret the chart creates from certificate, key and ca</pre>
@@ -414,7 +414,7 @@ storageClass: null</pre>
             <td>Name of an existing Secret with the client certificate, key and CA.</td>
         </tr>
         <tr>
-            <td id="otelTlsSecrets--certificate"><a href="./values.yaml#L122">otelTlsSecrets.certificate</a></td>
+            <td id="otelTlsSecrets--certificate"><a href="./values.yaml#L128">otelTlsSecrets.certificate</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">no client certificate</pre>
@@ -423,7 +423,7 @@ storageClass: null</pre>
             <td>Client certificate the OTLP exporter presents, in PEM.</td>
         </tr>
         <tr>
-            <td id="otelTlsSecrets--key"><a href="./values.yaml#L127">otelTlsSecrets.key</a></td>
+            <td id="otelTlsSecrets--key"><a href="./values.yaml#L133">otelTlsSecrets.key</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">no client certificate</pre>
@@ -432,7 +432,7 @@ storageClass: null</pre>
             <td>Private key of the client certificate, in PEM.</td>
         </tr>
         <tr>
-            <td id="otelTlsSecrets--ca"><a href="./values.yaml#L131">otelTlsSecrets.ca</a></td>
+            <td id="otelTlsSecrets--ca"><a href="./values.yaml#L137">otelTlsSecrets.ca</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">""</pre>
@@ -453,7 +453,7 @@ storageClass: null</pre>
     </thead>
     <tbody>
         <tr>
-            <td id="presets--debugExporter"><a href="./values.yaml#L143">presets.debugExporter</a></td>
+            <td id="presets--debugExporter"><a href="./values.yaml#L149">presets.debugExporter</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">enabled: false
@@ -465,7 +465,7 @@ verbosity: basic</pre>
             <td>Configuration for the debug exporter, used for debugging telemetry data.</td>
         </tr>
         <tr>
-            <td id="presets--debugExporter--enabled"><a href="./values.yaml#L146">presets.debugExporter.enabled</a></td>
+            <td id="presets--debugExporter--enabled"><a href="./values.yaml#L152">presets.debugExporter.enabled</a></td>
             <td>bool</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">false</pre>
@@ -474,7 +474,7 @@ verbosity: basic</pre>
             <td>Enable the debug exporter.</td>
         </tr>
         <tr>
-            <td id="presets--debugExporter--verbosity"><a href="./values.yaml#L149">presets.debugExporter.verbosity</a></td>
+            <td id="presets--debugExporter--verbosity"><a href="./values.yaml#L155">presets.debugExporter.verbosity</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">basic</pre>
@@ -483,7 +483,7 @@ verbosity: basic</pre>
             <td>Verbosity of the debug exporter: `basic`, `normal`, or `detailed`.</td>
         </tr>
         <tr>
-            <td id="presets--debugExporter--samplingInitial"><a href="./values.yaml#L152">presets.debugExporter.samplingInitial</a></td>
+            <td id="presets--debugExporter--samplingInitial"><a href="./values.yaml#L158">presets.debugExporter.samplingInitial</a></td>
             <td>int</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">2</pre>
@@ -492,7 +492,7 @@ verbosity: basic</pre>
             <td>Number of messages initially logged each second.</td>
         </tr>
         <tr>
-            <td id="presets--debugExporter--samplingThereafter"><a href="./values.yaml#L155">presets.debugExporter.samplingThereafter</a></td>
+            <td id="presets--debugExporter--samplingThereafter"><a href="./values.yaml#L161">presets.debugExporter.samplingThereafter</a></td>
             <td>int</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">500</pre>
@@ -512,7 +512,7 @@ verbosity: basic</pre>
     </thead>
     <tbody>
         <tr>
-            <td id="presets--otlpExporter"><a href="./values.yaml#L158">presets.otlpExporter</a></td>
+            <td id="presets--otlpExporter"><a href="./values.yaml#L164">presets.otlpExporter</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">enabled: false</pre>
@@ -521,7 +521,7 @@ verbosity: basic</pre>
             <td>OTLP Exporter for the OTLP exporter.</td>
         </tr>
         <tr>
-            <td id="presets--otlphttpExporter"><a href="./values.yaml#L165">presets.otlphttpExporter</a></td>
+            <td id="presets--otlphttpExporter"><a href="./values.yaml#L171">presets.otlphttpExporter</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">enabled: true</pre>
@@ -541,19 +541,19 @@ verbosity: basic</pre>
     </thead>
     <tbody>
         <tr>
-            <td id="presets--selfTelemetry"><a href="./values.yaml#L191">presets.selfTelemetry</a></td>
+            <td id="presets--selfTelemetry"><a href="./values.yaml#L197">presets.selfTelemetry</a></td>
             <td>object</td>
             <td>
-                <div style="max-width: 300px;"><pre lang="yaml">apiKeyExistingSecretKey: ""
-apiKeyExistingSecretName: ""
-endpoint: ""
+                <div style="max-width: 300px;"><pre lang="yaml">endpoint: ""
 insecure: true
 insecureSkipVerify: true
 logs:
     enabled: false
 metrics:
     enabled: false
-signozApiKey: ""
+signozIngestionKey: ""
+signozIngestionKeyExistingSecret: ""
+signozIngestionKeyExistingSecretKey: ""
 traces:
     enabled: false</pre>
 </div>
@@ -1446,7 +1446,7 @@ timeout: 200ms</pre>
     </thead>
     <tbody>
         <tr>
-            <td id="presets--selfTelemetry--endpoint"><a href="./values.yaml#L194">presets.selfTelemetry.endpoint</a></td>
+            <td id="presets--selfTelemetry--endpoint"><a href="./values.yaml#L200">presets.selfTelemetry.endpoint</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">""</pre>
@@ -1455,7 +1455,52 @@ timeout: 200ms</pre>
             <td>OTLP HTTP endpoint to send own telemetry data to.</td>
         </tr>
         <tr>
-            <td id="presets--selfTelemetry--traces--enabled"><a href="./values.yaml#L215">presets.selfTelemetry.traces.enabled</a></td>
+            <td id="presets--selfTelemetry--insecure"><a href="./values.yaml#L204">presets.selfTelemetry.insecure</a></td>
+            <td>bool</td>
+            <td>
+                <div style="max-width: 300px;"><pre lang="yaml">true</pre>
+</div>
+            </td>
+            <td>Use an insecure connection to the self-telemetry endpoint.</td>
+        </tr>
+        <tr>
+            <td id="presets--selfTelemetry--insecureSkipVerify"><a href="./values.yaml#L208">presets.selfTelemetry.insecureSkipVerify</a></td>
+            <td>bool</td>
+            <td>
+                <div style="max-width: 300px;"><pre lang="yaml">true</pre>
+</div>
+            </td>
+            <td>Skip verifying the self-telemetry endpoint's certificate.</td>
+        </tr>
+        <tr>
+            <td id="presets--selfTelemetry--signozIngestionKey"><a href="./values.yaml#L214">presets.selfTelemetry.signozIngestionKey</a></td>
+            <td>string</td>
+            <td>
+                <div style="max-width: 300px;"><pre lang="yaml">""</pre>
+</div>
+            </td>
+            <td>Ingestion key for the self-telemetry endpoint. Replaces `presets.selfTelemetry.signozApiKey`, which still works but is deprecated.</td>
+        </tr>
+        <tr>
+            <td id="presets--selfTelemetry--signozIngestionKeyExistingSecret"><a href="./values.yaml#L219">presets.selfTelemetry.signozIngestionKeyExistingSecret</a></td>
+            <td>string</td>
+            <td>
+                <div style="max-width: 300px;"><pre lang="yaml">""</pre>
+</div>
+            </td>
+            <td>Name of an existing Secret that holds the self-telemetry ingestion key. Replaces `presets.selfTelemetry.apiKeyExistingSecretName`, which still works but is deprecated.</td>
+        </tr>
+        <tr>
+            <td id="presets--selfTelemetry--signozIngestionKeyExistingSecretKey"><a href="./values.yaml#L223">presets.selfTelemetry.signozIngestionKeyExistingSecretKey</a></td>
+            <td>string</td>
+            <td>
+                <div style="max-width: 300px;"><pre lang="yaml">""</pre>
+</div>
+            </td>
+            <td>Key in `presets.selfTelemetry.signozIngestionKeyExistingSecret` that holds the ingestion key. Replaces `presets.selfTelemetry.apiKeyExistingSecretKey`, which still works but is deprecated.</td>
+        </tr>
+        <tr>
+            <td id="presets--selfTelemetry--traces--enabled"><a href="./values.yaml#L229">presets.selfTelemetry.traces.enabled</a></td>
             <td>bool</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">false</pre>
@@ -1464,7 +1509,7 @@ timeout: 200ms</pre>
             <td>Enable self-telemetry for traces.</td>
         </tr>
         <tr>
-            <td id="presets--selfTelemetry--metrics--enabled"><a href="./values.yaml#L221">presets.selfTelemetry.metrics.enabled</a></td>
+            <td id="presets--selfTelemetry--metrics--enabled"><a href="./values.yaml#L235">presets.selfTelemetry.metrics.enabled</a></td>
             <td>bool</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">false</pre>
@@ -1473,7 +1518,7 @@ timeout: 200ms</pre>
             <td>Enable self-telemetry for metrics.</td>
         </tr>
         <tr>
-            <td id="presets--selfTelemetry--logs"><a href="./values.yaml#L224">presets.selfTelemetry.logs</a></td>
+            <td id="presets--selfTelemetry--logs"><a href="./values.yaml#L238">presets.selfTelemetry.logs</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">enabled: false</pre>
@@ -1482,7 +1527,7 @@ timeout: 200ms</pre>
             <td>Configuration for self-telemetry logs.</td>
         </tr>
         <tr>
-            <td id="presets--selfTelemetry--logs--enabled"><a href="./values.yaml#L229">presets.selfTelemetry.logs.enabled</a></td>
+            <td id="presets--selfTelemetry--logs--enabled"><a href="./values.yaml#L243">presets.selfTelemetry.logs.enabled</a></td>
             <td>bool</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">false</pre>
@@ -1502,7 +1547,7 @@ timeout: 200ms</pre>
     </thead>
     <tbody>
         <tr>
-            <td id="presets--logsCollection"><a href="./values.yaml#L233">presets.logsCollection</a></td>
+            <td id="presets--logsCollection"><a href="./values.yaml#L247">presets.logsCollection</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">Please check out the values.yml for default values</pre>
@@ -1511,7 +1556,7 @@ timeout: 200ms</pre>
             <td>Configuration for collecting logs from pods.</td>
         </tr>
         <tr>
-            <td id="presets--logsCollection--enabled"><a href="./values.yaml#L239">presets.logsCollection.enabled</a></td>
+            <td id="presets--logsCollection--enabled"><a href="./values.yaml#L253">presets.logsCollection.enabled</a></td>
             <td>bool</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">true</pre>
@@ -1520,7 +1565,7 @@ timeout: 200ms</pre>
             <td>Enable log collection.</td>
         </tr>
         <tr>
-            <td id="presets--logsCollection--startAt"><a href="./values.yaml#L242">presets.logsCollection.startAt</a></td>
+            <td id="presets--logsCollection--startAt"><a href="./values.yaml#L256">presets.logsCollection.startAt</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">end</pre>
@@ -1529,7 +1574,7 @@ timeout: 200ms</pre>
             <td>Where to start reading logs from: `end` or `beginning`.</td>
         </tr>
         <tr>
-            <td id="presets--logsCollection--includeFilePath"><a href="./values.yaml#L245">presets.logsCollection.includeFilePath</a></td>
+            <td id="presets--logsCollection--includeFilePath"><a href="./values.yaml#L259">presets.logsCollection.includeFilePath</a></td>
             <td>bool</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">true</pre>
@@ -1538,7 +1583,7 @@ timeout: 200ms</pre>
             <td>Include the log file path as an attribute.</td>
         </tr>
         <tr>
-            <td id="presets--logsCollection--includeFileName"><a href="./values.yaml#L248">presets.logsCollection.includeFileName</a></td>
+            <td id="presets--logsCollection--includeFileName"><a href="./values.yaml#L262">presets.logsCollection.includeFileName</a></td>
             <td>bool</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">false</pre>

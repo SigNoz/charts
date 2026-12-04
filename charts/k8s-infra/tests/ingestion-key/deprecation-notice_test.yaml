@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/helm-unittest/helm-unittest/main/schema/helm-testsuite.json
+suite: ingestion-key/deprecation-notice
+templates:
+  - templates/NOTES.txt
+tests:
+  - it: names the deprecated signozApiKey and its replacement signozIngestionKey in the install notes
+    set:
+      signozApiKey: old-api-key
+    asserts:
+      - matchRegexRaw:
+          pattern: '"signozApiKey".*"signozIngestionKey"'
+
+  - it: prints no deprecation notice in the install notes for signozIngestionKey alone
+    set:
+      signozIngestionKey: example-ingestion-key
+    asserts:
+      - notMatchRegexRaw:
+          pattern: 'signozApiKey'

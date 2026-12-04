@@ -24,8 +24,8 @@ tests:
     set:
       additionalLabels:
         app.kubernetes.io/part-of: observability
-      signozApiKey: example-ingestion-key
-      presets.selfTelemetry.signozApiKey: example-self-telemetry-key
+      signozIngestionKey: example-ingestion-key
+      presets.selfTelemetry.signozIngestionKey: example-self-telemetry-key
       otelTlsSecrets.enabled: true
       otelAgent.ingress.enabled: true
       otelDeployment.ingress.enabled: true

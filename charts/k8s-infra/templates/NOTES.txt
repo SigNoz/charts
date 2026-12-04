@@ -10,3 +10,22 @@ You have just deployed k8s-infra chart:
 {{- if not .Values.otelDeployment.configMap.create }}
 [WARNING] otel-deployment "configMap" will not be created and "otelDeployment.config" will not take effect.
 {{ end }}
+
+{{- if index .Values "signozApiKey" }}
+[WARNING] "signozApiKey" is deprecated and will be removed in a future release. Use "signozIngestionKey" instead.
+{{- end }}
+{{- if index .Values "apiKeyExistingSecretName" }}
+[WARNING] "apiKeyExistingSecretName" is deprecated and will be removed in a future release. Use "signozIngestionKeyExistingSecret" instead.
+{{- end }}
+{{- if index .Values "apiKeyExistingSecretKey" }}
+[WARNING] "apiKeyExistingSecretKey" is deprecated and will be removed in a future release. Use "signozIngestionKeyExistingSecretKey" instead.
+{{- end }}
+{{- if index .Values.presets.selfTelemetry "signozApiKey" }}
+[WARNING] "presets.selfTelemetry.signozApiKey" is deprecated and will be removed in a future release. Use "presets.selfTelemetry.signozIngestionKey" instead.
+{{- end }}
+{{- if index .Values.presets.selfTelemetry "apiKeyExistingSecretName" }}
+[WARNING] "presets.selfTelemetry.apiKeyExistingSecretName" is deprecated and will be removed in a future release. Use "presets.selfTelemetry.signozIngestionKeyExistingSecret" instead.
+{{- end }}
+{{- if index .Values.presets.selfTelemetry "apiKeyExistingSecretKey" }}
+[WARNING] "presets.selfTelemetry.apiKeyExistingSecretKey" is deprecated and will be removed in a future release. Use "presets.selfTelemetry.signozIngestionKeyExistingSecretKey" instead.
+{{- end }}
