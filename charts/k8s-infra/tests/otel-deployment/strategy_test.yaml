@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/helm-unittest/helm-unittest/main/schema/helm-testsuite.json
+suite: otel-deployment/strategy
+templates:
+  - templates/otel-deployment/deployment.yaml
+  - templates/otel-deployment/configmap.yaml
+tests:
+  - it: replaces the collector pods with the otelDeployment.strategy string as the strategy type
+    set:
+      otelDeployment.strategy: Recreate
+    asserts:
+      - template: templates/otel-deployment/deployment.yaml
+        equal:
+          path: spec.strategy.type
+          value: Recreate
+
+  # An empty type is rejected by the API server; values files written for earlier releases set "".
+  - it: gives the Deployment a strategy type when otelDeployment.strategy is an empty string
+    set:
+      otelDeployment.strategy: ""
+    asserts:
+      - template: templates/otel-deployment/deployment.yaml
+        isNotNullOrEmpty:
+          path: spec.strategy.type
+
+  - it: rolls the collector pods out with the rollingUpdate settings of an otelDeployment.strategy object
+    set:
+      otelDeployment.strategy:
+        type: RollingUpdate
+        rollingUpdate:
+          maxSurge: 1
+          maxUnavailable: 0
+    asserts:
+      - template: templates/otel-deployment/deployment.yaml
+        equal:
+          path: spec.strategy.type
+          value: RollingUpdate
+      - template: templates/otel-deployment/deployment.yaml
+        equal:
+          path: spec.strategy.rollingUpdate.maxUnavailable
+          value: 0

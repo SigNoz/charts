@@ -21,7 +21,7 @@ It enables collection of metrics, logs, and events from your Kubernetes cluster,
 Refer to the documentation for a more detailed explanation of [k8s-infra](https://signoz.io/docs/collection-agents/k8s/k8s-infra/overview/)
 ### Prerequisites
 
-- Kubernetes 1.16+
+- Kubernetes 1.25+
 - Helm 3.0+
 
 ### Installing the Chart
@@ -49,21 +49,21 @@ The [Configuration](#configuration) section lists the parameters that can be con
 > ```yaml
 > otelAgent:
 >   image:
->     tag: 0.123.0-windows-2022-amd64
+>     tag: 0.139.0-windows-2022-amd64
 >
 > otelDeployment:
 >   image:
->     tag: 0.123.0-windows-2022-amd64
+>     tag: 0.139.0-windows-2022-amd64
 > ```
 >
 > #### Remove Root Path for Host Metrics
 >
-> The host metrics receiver requires configuring the `root_path` when using the host receiver for Linux in containers. However, Windows deployments do not require this configuration and the k8s-infra installation may fail if included. Remove the path from the `root_path` key under `presets.hostMetrics` in your Helm values:
+> The host metrics receiver requires configuring the `root_path` when using the host receiver for Linux in containers. However, Windows deployments do not require this configuration and the k8s-infra installation may fail if included. Remove the path from the `rootPath` key under `presets.hostMetrics` in your Helm values:
 >
 > ```yaml
 > presets:
 >   hostMetrics:
->     root_path: ""
+>     rootPath: ""
 > ```
 >
 > After completing these steps, you can proceed with the [standard k8s-infra installation](https://github.com/SigNoz/charts/tree/main/charts/k8s-infra#installing-the-chart).
@@ -94,12 +94,6 @@ See the [Helm docs](https://helm.sh/docs/helm/helm_uninstall/) for documentation
 The command above removes all the Kubernetes components associated
 with the chart and deletes the release.
 
-Deletion of the StatefulSet doesn't cascade to deleting associated PVCs. To delete them:
-
-```bash
-kubectl -n platform delete pvc --selector app.kubernetes.io/instance=my-release
-```
-
 Sometimes everything doesn't get properly removed. If that happens try deleting the namespace:
 
 ```bash
@@ -107,6 +101,10 @@ kubectl delete namespace platform
 ```
 > [!WARNING]
 > ### Breaking Changes
+> #### Version 0.18.0
+>
+> The upgrade notes are in [`UPGRADING.md`](https://github.com/SigNoz/charts/blob/main/charts/k8s-infra/UPGRADING.md).
+>
 > #### Version 0.16.0
 >
 > **Default OTLP exporter changed from gRPC to HTTP.**

@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/helm-unittest/helm-unittest/main/schema/helm-testsuite.json
+suite: logs-collection/signoz-logs
+templates:
+  - templates/otel-agent/configmap.yaml
+tests:
+  - it: collects SigNoz's own logs from namespace as well as the release namespace when the whitelist names them
+    release:
+      name: monitoring
+      namespace: platform
+    set:
+      namespace: observability
+      presets.logsCollection.enabled: true
+      presets.logsCollection.blacklist.enabled: false
+      presets.logsCollection.whitelist.enabled: true
+      presets.logsCollection.whitelist.signozLogs: true
+      presets.logsCollection.whitelist.namespaces: [payments]
+    asserts:
+      - matchRegex:
+          path: data["otel-agent-config.yaml"]
+          pattern: '(?m)^    include:\n(    - .*\n)*?    - /var/log/pods/platform_monitoring\*-signoz-\*/\*/\*\.log\n'
+      - matchRegex:
+          path: data["otel-agent-config.yaml"]
+          pattern: '(?m)^    include:\n(    - .*\n)*?    - /var/log/pods/observability_monitoring\*-signoz-\*/\*/\*\.log\n'
+
+  - it: leaves out SigNoz's own logs in namespace as well as the release namespace when the blacklist names them
+    release:
+      name: monitoring
+      namespace: platform
+    set:
+      namespace: observability
+      presets.logsCollection.enabled: true
+      presets.logsCollection.blacklist.enabled: true
+      presets.logsCollection.blacklist.signozLogs: true
+    asserts:
+      - matchRegex:
+          path: data["otel-agent-config.yaml"]
+          pattern: '(?m)^    exclude:\n(    - .*\n)*?    - /var/log/pods/platform_monitoring\*-signoz-\*/\*/\*\.log\n'
+      - matchRegex:
+          path: data["otel-agent-config.yaml"]
+          pattern: '(?m)^    exclude:\n(    - .*\n)*?    - /var/log/pods/observability_monitoring\*-signoz-\*/\*/\*\.log\n'

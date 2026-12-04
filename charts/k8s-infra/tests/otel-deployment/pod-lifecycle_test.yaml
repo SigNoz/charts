@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/helm-unittest/helm-unittest/main/schema/helm-testsuite.json
+suite: otel-deployment/pod-lifecycle
+templates:
+  - templates/otel-deployment/deployment.yaml
+  - templates/otel-deployment/configmap.yaml
+tests:
+  # Dropping a zero gives the pods the Kubernetes default of 30 seconds instead.
+  - it: stops the deployment pods at once with otelDeployment.terminationGracePeriodSeconds 0
+    set:
+      otelDeployment.terminationGracePeriodSeconds: 0
+    asserts:
+      - template: templates/otel-deployment/deployment.yaml
+        equal:
+          path: spec.template.spec.terminationGracePeriodSeconds
+          value: 0

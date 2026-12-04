@@ -1,0 +1,165 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/helm-unittest/helm-unittest/main/schema/helm-testsuite.json
+suite: ingestion-key/exporter
+templates:
+  - templates/apikey-secret.yaml
+  - templates/otel-agent/daemonset.yaml
+  - templates/otel-agent/configmap.yaml
+  - templates/otel-deployment/deployment.yaml
+  - templates/otel-deployment/configmap.yaml
+tests:
+  - it: stores signozIngestionKey in a Secret that both collectors read as SIGNOZ_API_KEY
+    set:
+      fullnameOverride: infra
+      otelCollectorEndpoint: https://ingest.example.com:443
+      signozIngestionKey: example-ingestion-key
+    asserts:
+      - template: templates/apikey-secret.yaml
+        equal:
+          path: metadata.name
+          value: infra-apikey-secret
+      - template: templates/apikey-secret.yaml
+        equal:
+          path: data["signoz-apikey"]
+          value: example-ingestion-key
+          decodeBase64: true
+      - template: templates/otel-agent/daemonset.yaml
+        contains:
+          path: spec.template.spec.containers[?(@.name == "infra-otel-agent")].env
+          content: {name: SIGNOZ_API_KEY, valueFrom: {secretKeyRef: {name: infra-apikey-secret, key: signoz-apikey}}}
+      - template: templates/otel-deployment/deployment.yaml
+        contains:
+          path: spec.template.spec.containers[?(@.name == "infra-otel-deployment")].env
+          content: {name: SIGNOZ_API_KEY, valueFrom: {secretKeyRef: {name: infra-apikey-secret, key: signoz-apikey}}}
+
+  - it: reads SIGNOZ_API_KEY in both collectors from signozIngestionKeyExistingSecret instead of creating a Secret
+    set:
+      fullnameOverride: infra
+      otelCollectorEndpoint: https://ingest.example.com:443
+      signozIngestionKey: example-ingestion-key
+      signozIngestionKeyExistingSecret: signoz-ingestion
+      signozIngestionKeyExistingSecretKey: ingestion-key
+    asserts:
+      - template: templates/apikey-secret.yaml
+        hasDocuments:
+          count: 0
+      - template: templates/otel-agent/daemonset.yaml
+        contains:
+          path: spec.template.spec.containers[?(@.name == "infra-otel-agent")].env
+          content: {name: SIGNOZ_API_KEY, valueFrom: {secretKeyRef: {name: signoz-ingestion, key: ingestion-key}}}
+      - template: templates/otel-deployment/deployment.yaml
+        contains:
+          path: spec.template.spec.containers[?(@.name == "infra-otel-deployment")].env
+          content: {name: SIGNOZ_API_KEY, valueFrom: {secretKeyRef: {name: signoz-ingestion, key: ingestion-key}}}
+
+  - it: stores signozIngestionKey rather than the deprecated signozApiKey when both are set
+    set:
+      fullnameOverride: infra
+      otelCollectorEndpoint: https://ingest.example.com:443
+      signozIngestionKey: new-ingestion-key
+      signozApiKey: old-api-key
+    asserts:
+      - template: templates/apikey-secret.yaml
+        equal:
+          path: data["signoz-apikey"]
+          value: new-ingestion-key
+          decodeBase64: true
+
+  - it: reads from signozIngestionKeyExistingSecret rather than the deprecated apiKeyExistingSecretName when both are set
+    set:
+      fullnameOverride: infra
+      otelCollectorEndpoint: https://ingest.example.com:443
+      signozIngestionKeyExistingSecret: signoz-ingestion
+      signozIngestionKeyExistingSecretKey: ingestion-key
+      apiKeyExistingSecretName: legacy-signoz-secret
+      apiKeyExistingSecretKey: legacy-key
+    asserts:
+      - template: templates/otel-agent/daemonset.yaml
+        contains:
+          path: spec.template.spec.containers[?(@.name == "infra-otel-agent")].env
+          content: {name: SIGNOZ_API_KEY, valueFrom: {secretKeyRef: {name: signoz-ingestion, key: ingestion-key}}}
+      - template: templates/otel-deployment/deployment.yaml
+        contains:
+          path: spec.template.spec.containers[?(@.name == "infra-otel-deployment")].env
+          content: {name: SIGNOZ_API_KEY, valueFrom: {secretKeyRef: {name: signoz-ingestion, key: ingestion-key}}}
+
+  - it: still stores the deprecated signozApiKey in the Secret both collectors read
+    set:
+      fullnameOverride: infra
+      otelCollectorEndpoint: https://ingest.example.com:443
+      signozApiKey: old-api-key
+    asserts:
+      - template: templates/apikey-secret.yaml
+        equal:
+          path: data["signoz-apikey"]
+          value: old-api-key
+          decodeBase64: true
+      - template: templates/otel-agent/daemonset.yaml
+        contains:
+          path: spec.template.spec.containers[?(@.name == "infra-otel-agent")].env
+          content: {name: SIGNOZ_API_KEY, valueFrom: {secretKeyRef: {name: infra-apikey-secret, key: signoz-apikey}}}
+      - template: templates/otel-deployment/deployment.yaml
+        contains:
+          path: spec.template.spec.containers[?(@.name == "infra-otel-deployment")].env
+          content: {name: SIGNOZ_API_KEY, valueFrom: {secretKeyRef: {name: infra-apikey-secret, key: signoz-apikey}}}
+
+  - it: still reads SIGNOZ_API_KEY from the deprecated apiKeyExistingSecretName and apiKeyExistingSecretKey
+    set:
+      fullnameOverride: infra
+      otelCollectorEndpoint: https://ingest.example.com:443
+      apiKeyExistingSecretName: legacy-signoz-secret
+      apiKeyExistingSecretKey: legacy-key
+    asserts:
+      - template: templates/apikey-secret.yaml
+        hasDocuments:
+          count: 0
+      - template: templates/otel-agent/daemonset.yaml
+        contains:
+          path: spec.template.spec.containers[?(@.name == "infra-otel-agent")].env
+          content: {name: SIGNOZ_API_KEY, valueFrom: {secretKeyRef: {name: legacy-signoz-secret, key: legacy-key}}}
+      - template: templates/otel-deployment/deployment.yaml
+        contains:
+          path: spec.template.spec.containers[?(@.name == "infra-otel-deployment")].env
+          content: {name: SIGNOZ_API_KEY, valueFrom: {secretKeyRef: {name: legacy-signoz-secret, key: legacy-key}}}
+
+  # Helm reports only the first template that fails; with the deployment off, that is the agent.
+  - it: requires signozIngestionKeyExistingSecretKey with signozIngestionKeyExistingSecret
+    set:
+      otelCollectorEndpoint: https://ingest.example.com:443
+      otelDeployment.enabled: false
+      signozIngestionKeyExistingSecret: signoz-ingestion
+    asserts:
+      - template: templates/otel-agent/daemonset.yaml
+        failedTemplate:
+          errorPattern: "signozIngestionKeyExistingSecretKey"
+
+  # SigNoz and any proxy in front of it read the key from this header by name.
+  - it: sends the ingestion key in the signoz-ingestion-key header of both collectors' otlphttp exporter
+    set:
+      otelCollectorEndpoint: https://ingest.example.com:443
+      signozIngestionKey: example-ingestion-key
+      presets.otlphttpExporter.enabled: true
+    asserts:
+      - template: templates/otel-agent/configmap.yaml
+        matchRegex:
+          path: data["otel-agent-config.yaml"]
+          pattern: '(?m)^  otlphttp:\n(    .*\n)*?      signoz-ingestion-key: \$\{env:SIGNOZ_API_KEY\}\n'
+      - template: templates/otel-deployment/configmap.yaml
+        matchRegex:
+          path: data["otel-deployment-config.yaml"]
+          pattern: '(?m)^  otlphttp:\n(    .*\n)*?      signoz-ingestion-key: \$\{env:SIGNOZ_API_KEY\}\n'
+
+  - it: sends the ingestion key in the signoz-ingestion-key header of both collectors' otlp exporter
+    set:
+      otelCollectorEndpoint: ingest.example.com:443
+      signozIngestionKey: example-ingestion-key
+      presets.otlpExporter.enabled: true
+      presets.otlphttpExporter.enabled: false
+    asserts:
+      - template: templates/otel-agent/configmap.yaml
+        matchRegex:
+          path: data["otel-agent-config.yaml"]
+          pattern: '(?m)^  otlp:\n(    .*\n)*?      signoz-ingestion-key: \$\{env:SIGNOZ_API_KEY\}\n'
+      - template: templates/otel-deployment/configmap.yaml
+        matchRegex:
+          path: data["otel-deployment-config.yaml"]
+          pattern: '(?m)^  otlp:\n(    .*\n)*?      signoz-ingestion-key: \$\{env:SIGNOZ_API_KEY\}\n'

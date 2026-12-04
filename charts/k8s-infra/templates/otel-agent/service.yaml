@@ -14,12 +14,35 @@ metadata:
   {{- end }}
 spec:
   type: {{ .service.type }}
+  {{- with .service.trafficDistribution }}
+  trafficDistribution: {{ . }}
+  {{- end }}
+  {{- with .service.clusterIP }}
+  clusterIP: {{ . }}
+  {{- end }}
+  {{- with .service.ipFamilyPolicy }}
+  ipFamilyPolicy: {{ . }}
+  {{- end }}
+  {{- with .service.ipFamilies }}
+  ipFamilies:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  {{- if and .service.loadBalancerIP (eq .service.type "LoadBalancer") }}
+  loadBalancerIP: {{ .service.loadBalancerIP }}
+  {{- end }}
+  {{- if and .service.loadBalancerSourceRanges (eq .service.type "LoadBalancer") }}
+  loadBalancerSourceRanges:
+    {{- toYaml .service.loadBalancerSourceRanges | nindent 4 }}
+  {{- end }}
   ports:
-    {{- include "otel.portsConfig" . | nindent 4 }}
+    {{- include "k8s-infra.servicePorts" . | nindent 4 }}
   selector:
     {{- include "otelAgent.selectorLabels" $ | nindent 4 }}
   {{- if $serviceSupportsTrafficPolicy }}
   internalTrafficPolicy: {{ .service.internalTrafficPolicy }}
+  {{- end }}
+  {{- if and (or (eq .service.type "LoadBalancer") (eq .service.type "NodePort")) .service.externalTrafficPolicy }}
+  externalTrafficPolicy: {{ .service.externalTrafficPolicy }}
   {{- end }}
 {{- end }}
 {{- end }}

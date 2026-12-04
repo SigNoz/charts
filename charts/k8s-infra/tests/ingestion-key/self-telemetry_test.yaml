@@ -1,0 +1,140 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/helm-unittest/helm-unittest/main/schema/helm-testsuite.json
+suite: ingestion-key/self-telemetry
+templates:
+  - templates/apikey-self-telemetry-secret.yaml
+  - templates/otel-agent/daemonset.yaml
+  - templates/otel-agent/configmap.yaml
+  - templates/otel-deployment/deployment.yaml
+  - templates/otel-deployment/configmap.yaml
+tests:
+  - it: stores presets.selfTelemetry.signozIngestionKey in a Secret that both collectors read as SIGNOZ_SELF_TELEMETRY_API_KEY
+    set:
+      fullnameOverride: infra
+      presets.selfTelemetry.metrics.enabled: true
+      presets.selfTelemetry.endpoint: https://self-telemetry.example.com:443
+      presets.selfTelemetry.signozIngestionKey: example-self-telemetry-key
+    asserts:
+      - template: templates/apikey-self-telemetry-secret.yaml
+        equal:
+          path: metadata.name
+          value: infra-self-telemetry-apikey-secret
+      - template: templates/apikey-self-telemetry-secret.yaml
+        equal:
+          path: data["signoz-apikey"]
+          value: example-self-telemetry-key
+          decodeBase64: true
+      - template: templates/otel-agent/daemonset.yaml
+        contains:
+          path: spec.template.spec.containers[?(@.name == "infra-otel-agent")].env
+          content: {name: SIGNOZ_SELF_TELEMETRY_API_KEY, valueFrom: {secretKeyRef: {name: infra-self-telemetry-apikey-secret, key: signoz-apikey}}}
+      - template: templates/otel-deployment/deployment.yaml
+        contains:
+          path: spec.template.spec.containers[?(@.name == "infra-otel-deployment")].env
+          content: {name: SIGNOZ_SELF_TELEMETRY_API_KEY, valueFrom: {secretKeyRef: {name: infra-self-telemetry-apikey-secret, key: signoz-apikey}}}
+
+  - it: reads SIGNOZ_SELF_TELEMETRY_API_KEY in both collectors from presets.selfTelemetry.signozIngestionKeyExistingSecret instead of creating a Secret
+    set:
+      fullnameOverride: infra
+      presets.selfTelemetry.metrics.enabled: true
+      presets.selfTelemetry.endpoint: https://self-telemetry.example.com:443
+      presets.selfTelemetry.signozIngestionKey: example-self-telemetry-key
+      presets.selfTelemetry.signozIngestionKeyExistingSecret: self-telemetry-ingestion
+      presets.selfTelemetry.signozIngestionKeyExistingSecretKey: ingestion-key
+    asserts:
+      - template: templates/apikey-self-telemetry-secret.yaml
+        hasDocuments:
+          count: 0
+      - template: templates/otel-agent/daemonset.yaml
+        contains:
+          path: spec.template.spec.containers[?(@.name == "infra-otel-agent")].env
+          content: {name: SIGNOZ_SELF_TELEMETRY_API_KEY, valueFrom: {secretKeyRef: {name: self-telemetry-ingestion, key: ingestion-key}}}
+      - template: templates/otel-deployment/deployment.yaml
+        contains:
+          path: spec.template.spec.containers[?(@.name == "infra-otel-deployment")].env
+          content: {name: SIGNOZ_SELF_TELEMETRY_API_KEY, valueFrom: {secretKeyRef: {name: self-telemetry-ingestion, key: ingestion-key}}}
+
+  - it: stores presets.selfTelemetry.signozIngestionKey rather than the deprecated presets.selfTelemetry.signozApiKey when both are set
+    set:
+      fullnameOverride: infra
+      presets.selfTelemetry.metrics.enabled: true
+      presets.selfTelemetry.endpoint: https://self-telemetry.example.com:443
+      presets.selfTelemetry.signozIngestionKey: new-self-telemetry-key
+      presets.selfTelemetry.signozApiKey: old-self-telemetry-key
+    asserts:
+      - template: templates/apikey-self-telemetry-secret.yaml
+        equal:
+          path: data["signoz-apikey"]
+          value: new-self-telemetry-key
+          decodeBase64: true
+
+  - it: reads from presets.selfTelemetry.signozIngestionKeyExistingSecret rather than the deprecated presets.selfTelemetry.apiKeyExistingSecretName when both are set
+    set:
+      fullnameOverride: infra
+      presets.selfTelemetry.metrics.enabled: true
+      presets.selfTelemetry.endpoint: https://self-telemetry.example.com:443
+      presets.selfTelemetry.signozIngestionKeyExistingSecret: self-telemetry-ingestion
+      presets.selfTelemetry.signozIngestionKeyExistingSecretKey: ingestion-key
+      presets.selfTelemetry.apiKeyExistingSecretName: legacy-self-telemetry-secret
+      presets.selfTelemetry.apiKeyExistingSecretKey: legacy-key
+    asserts:
+      - template: templates/otel-agent/daemonset.yaml
+        contains:
+          path: spec.template.spec.containers[?(@.name == "infra-otel-agent")].env
+          content: {name: SIGNOZ_SELF_TELEMETRY_API_KEY, valueFrom: {secretKeyRef: {name: self-telemetry-ingestion, key: ingestion-key}}}
+      - template: templates/otel-deployment/deployment.yaml
+        contains:
+          path: spec.template.spec.containers[?(@.name == "infra-otel-deployment")].env
+          content: {name: SIGNOZ_SELF_TELEMETRY_API_KEY, valueFrom: {secretKeyRef: {name: self-telemetry-ingestion, key: ingestion-key}}}
+
+  - it: still stores the deprecated presets.selfTelemetry.signozApiKey in the Secret both collectors read
+    set:
+      fullnameOverride: infra
+      presets.selfTelemetry.metrics.enabled: true
+      presets.selfTelemetry.endpoint: https://self-telemetry.example.com:443
+      presets.selfTelemetry.signozApiKey: old-self-telemetry-key
+    asserts:
+      - template: templates/apikey-self-telemetry-secret.yaml
+        equal:
+          path: data["signoz-apikey"]
+          value: old-self-telemetry-key
+          decodeBase64: true
+      - template: templates/otel-agent/daemonset.yaml
+        contains:
+          path: spec.template.spec.containers[?(@.name == "infra-otel-agent")].env
+          content: {name: SIGNOZ_SELF_TELEMETRY_API_KEY, valueFrom: {secretKeyRef: {name: infra-self-telemetry-apikey-secret, key: signoz-apikey}}}
+      - template: templates/otel-deployment/deployment.yaml
+        contains:
+          path: spec.template.spec.containers[?(@.name == "infra-otel-deployment")].env
+          content: {name: SIGNOZ_SELF_TELEMETRY_API_KEY, valueFrom: {secretKeyRef: {name: infra-self-telemetry-apikey-secret, key: signoz-apikey}}}
+
+  - it: still reads SIGNOZ_SELF_TELEMETRY_API_KEY from the deprecated presets.selfTelemetry.apiKeyExistingSecretName and apiKeyExistingSecretKey
+    set:
+      fullnameOverride: infra
+      presets.selfTelemetry.metrics.enabled: true
+      presets.selfTelemetry.endpoint: https://self-telemetry.example.com:443
+      presets.selfTelemetry.apiKeyExistingSecretName: legacy-self-telemetry-secret
+      presets.selfTelemetry.apiKeyExistingSecretKey: legacy-key
+    asserts:
+      - template: templates/apikey-self-telemetry-secret.yaml
+        hasDocuments:
+          count: 0
+      - template: templates/otel-agent/daemonset.yaml
+        contains:
+          path: spec.template.spec.containers[?(@.name == "infra-otel-agent")].env
+          content: {name: SIGNOZ_SELF_TELEMETRY_API_KEY, valueFrom: {secretKeyRef: {name: legacy-self-telemetry-secret, key: legacy-key}}}
+      - template: templates/otel-deployment/deployment.yaml
+        contains:
+          path: spec.template.spec.containers[?(@.name == "infra-otel-deployment")].env
+          content: {name: SIGNOZ_SELF_TELEMETRY_API_KEY, valueFrom: {secretKeyRef: {name: legacy-self-telemetry-secret, key: legacy-key}}}
+
+  # Helm reports only the first template that fails; with the deployment off, that is the agent.
+  - it: requires presets.selfTelemetry.signozIngestionKeyExistingSecretKey with presets.selfTelemetry.signozIngestionKeyExistingSecret
+    set:
+      otelDeployment.enabled: false
+      presets.selfTelemetry.metrics.enabled: true
+      presets.selfTelemetry.endpoint: https://self-telemetry.example.com:443
+      presets.selfTelemetry.signozIngestionKeyExistingSecret: self-telemetry-ingestion
+    asserts:
+      - template: templates/otel-agent/daemonset.yaml
+        failedTemplate:
+          errorPattern: "presets\\.selfTelemetry\\.signozIngestionKeyExistingSecretKey"

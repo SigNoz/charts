@@ -1,9 +1,9 @@
 {{- if and .Values.otelDeployment.ingress.enabled .Values.otelDeployment.enabled -}}
 {{- $fullName := include "otelDeployment.fullname" . -}}
-{{- $ingressApiIsStable := eq (include "ingress.isStable" .) "true" -}}
-{{- $ingressSupportsPathType := eq (include "ingress.supportsPathType" .) "true" -}}
+{{- $ingressApiIsStable := eq (include "k8s-infra.ingressIsStable" .) "true" -}}
+{{- $ingressSupportsPathType := eq (include "k8s-infra.ingressSupportsPathType" .) "true" -}}
 {{- $ingressSupportsClassName := and .Values.otelDeployment.ingress.className (semverCompare ">=1.18-0" .Capabilities.KubeVersion.GitVersion) -}}
-apiVersion: {{ include "ingress.apiVersion" . }}
+apiVersion: {{ include "k8s-infra.ingressApiVersion" . }}
 kind: Ingress
 metadata:
   name: {{ $fullName }}

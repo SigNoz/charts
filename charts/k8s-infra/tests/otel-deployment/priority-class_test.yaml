@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/helm-unittest/helm-unittest/main/schema/helm-testsuite.json
+suite: otel-deployment/priority-class
+templates:
+  - templates/otel-deployment/deployment.yaml
+  - templates/otel-deployment/configmap.yaml
+tests:
+  - it: schedules the deployment pods with otelDeployment.priorityClassName
+    set:
+      otelDeployment.priorityClassName: high-priority
+    asserts:
+      - template: templates/otel-deployment/deployment.yaml
+        equal:
+          path: spec.template.spec.priorityClassName
+          value: high-priority
+
+  - it: leaves the deployment pods' priority class unset when otelDeployment.priorityClassName is empty
+    set:
+      otelDeployment.priorityClassName: ""
+    asserts:
+      - template: templates/otel-deployment/deployment.yaml
+        notExists:
+          path: spec.template.spec.priorityClassName

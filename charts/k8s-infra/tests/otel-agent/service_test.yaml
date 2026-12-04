@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/helm-unittest/helm-unittest/main/schema/helm-testsuite.json
+suite: otel-agent/service
+templates:
+  - templates/otel-agent/service.yaml
+tests:
+  - it: requests otelAgent.service.loadBalancerIP and loadBalancerSourceRanges for a LoadBalancer Service
+    set:
+      otelAgent.service.type: LoadBalancer
+      otelAgent.service.loadBalancerIP: 203.0.113.10
+      otelAgent.service.loadBalancerSourceRanges:
+        - 10.0.0.0/8
+    asserts:
+      - equal:
+          path: spec.loadBalancerIP
+          value: 203.0.113.10
+      - contains:
+          path: spec.loadBalancerSourceRanges
+          content: 10.0.0.0/8
+
+  # The API server accepts loadBalancerSourceRanges only on a LoadBalancer Service.
+  - it: leaves otelAgent.service.loadBalancerIP and loadBalancerSourceRanges off a NodePort Service
+    set:
+      otelAgent.service.type: NodePort
+      otelAgent.service.loadBalancerIP: 203.0.113.10
+      otelAgent.service.loadBalancerSourceRanges:
+        - 10.0.0.0/8
+    asserts:
+      - notExists:
+          path: spec.loadBalancerIP
+      - notExists:
+          path: spec.loadBalancerSourceRanges
+
+  - it: applies otelAgent.service.externalTrafficPolicy to a NodePort Service
+    set:
+      otelAgent.service.type: NodePort
+      otelAgent.service.externalTrafficPolicy: Local
+    asserts:
+      - equal:
+          path: spec.externalTrafficPolicy
+          value: Local
+
+  - it: applies otelAgent.service.externalTrafficPolicy to a LoadBalancer Service
+    set:
+      otelAgent.service.type: LoadBalancer
+      otelAgent.service.externalTrafficPolicy: Local
+    asserts:
+      - equal:
+          path: spec.externalTrafficPolicy
+          value: Local
+
+  # The API server accepts externalTrafficPolicy only on a NodePort or LoadBalancer Service.
+  - it: leaves otelAgent.service.externalTrafficPolicy off a ClusterIP Service
+    set:
+      otelAgent.service.type: ClusterIP
+      otelAgent.service.externalTrafficPolicy: Local
+    asserts:
+      - notExists:
+          path: spec.externalTrafficPolicy

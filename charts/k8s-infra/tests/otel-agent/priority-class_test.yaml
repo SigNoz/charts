@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/helm-unittest/helm-unittest/main/schema/helm-testsuite.json
+suite: otel-agent/priority-class
+templates:
+  - templates/otel-agent/daemonset.yaml
+  - templates/otel-agent/configmap.yaml
+tests:
+  - it: schedules the agent pods with otelAgent.priorityClassName
+    set:
+      otelAgent.priorityClassName: system-node-critical
+    asserts:
+      - template: templates/otel-agent/daemonset.yaml
+        equal:
+          path: spec.template.spec.priorityClassName
+          value: system-node-critical
+
+  - it: leaves the agent pods' priority class unset when otelAgent.priorityClassName is empty
+    set:
+      otelAgent.priorityClassName: ""
+    asserts:
+      - template: templates/otel-agent/daemonset.yaml
+        notExists:
+          path: spec.template.spec.priorityClassName

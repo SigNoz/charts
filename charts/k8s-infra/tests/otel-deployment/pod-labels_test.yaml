@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/helm-unittest/helm-unittest/main/schema/helm-testsuite.json
+suite: otel-deployment/pod-labels
+templates:
+  - templates/otel-deployment/deployment.yaml
+  - templates/otel-deployment/configmap.yaml
+  - templates/otel-deployment/service.yaml
+tests:
+  # The Deployment selector is immutable: a pod label in it fails the upgrade the next time it changes.
+  - it: labels the deployment pods with otelDeployment.podLabels and keeps them out of the Deployment and Service selectors
+    set:
+      otelDeployment.podLabels:
+        sidecar.istio.io/inject: "false"
+    asserts:
+      - template: templates/otel-deployment/deployment.yaml
+        equal:
+          path: spec.template.metadata.labels["sidecar.istio.io/inject"]
+          value: "false"
+      - template: templates/otel-deployment/deployment.yaml
+        notExists:
+          path: spec.selector.matchLabels["sidecar.istio.io/inject"]
+      - template: templates/otel-deployment/service.yaml
+        notExists:
+          path: spec.selector["sidecar.istio.io/inject"]

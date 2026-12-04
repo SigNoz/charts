@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/helm-unittest/helm-unittest/main/schema/helm-testsuite.json
+suite: otel-deployment/replicas
+templates:
+  - templates/otel-deployment/deployment.yaml
+  - templates/otel-deployment/configmap.yaml
+tests:
+  - it: runs otelDeployment.replicaCount replicas of the Deployment
+    set:
+      otelDeployment.replicaCount: 2
+    asserts:
+      - template: templates/otel-deployment/deployment.yaml
+        equal:
+          path: spec.replicas
+          value: 2
+
+  # The bug was a key missing from values.yaml, which rendered `replicas:` empty; only the
+  # default render shows it, so this test leans on the default without asserting its value.
+  - it: gives the Deployment a replica count without otelDeployment.replicaCount set
+    asserts:
+      - template: templates/otel-deployment/deployment.yaml
+        isNotNullOrEmpty:
+          path: spec.replicas

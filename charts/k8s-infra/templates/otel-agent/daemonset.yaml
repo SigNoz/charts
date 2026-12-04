@@ -11,6 +11,7 @@ metadata:
     {{ toYaml .Values.otelAgent.annotations | nindent 4 }}
   {{- end }}
 spec:
+  revisionHistoryLimit: {{ .Values.otelAgent.revisionHistoryLimit }}
   selector:
     matchLabels:
       {{- include "otelAgent.selectorLabels" . | nindent 6 }}
@@ -28,12 +29,33 @@ spec:
         checksum/config: {{ include (print $.Template.BasePath "/otel-agent/configmap.yaml") . | sha256sum }}
       labels:
         {{- include "otelAgent.selectorLabels" . | nindent 8 }}
+        {{- with .Values.otelAgent.podLabels }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
     spec:
       {{- include "otelAgent.imagePullSecrets" . | indent 6 }}
       serviceAccountName: {{ include "otelAgent.serviceAccountName" . }}
       securityContext:
         {{- toYaml .Values.otelAgent.podSecurityContext | nindent 8 }}
-      priorityClassName: {{ .Values.otelAgent.priorityClassName | quote }}
+      {{- with .Values.otelAgent.priorityClassName }}
+      priorityClassName: {{ . | quote }}
+      {{- end }}
+      {{- with .Values.otelAgent.runtimeClassName }}
+      runtimeClassName: {{ . | quote }}
+      {{- end }}
+      {{- with .Values.otelAgent.schedulerName }}
+      schedulerName: {{ . }}
+      {{- end }}
+      {{- if not (kindIs "invalid" .Values.otelAgent.terminationGracePeriodSeconds) }}
+      terminationGracePeriodSeconds: {{ .Values.otelAgent.terminationGracePeriodSeconds }}
+      {{- end }}
+      {{- with .Values.otelAgent.hostAliases }}
+      hostAliases:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- if .Values.otelAgent.shareProcessNamespace }}
+      shareProcessNamespace: true
+      {{- end }}
       {{- with .Values.otelAgent.nodeSelector }}
       nodeSelector:
         {{- toYaml . | nindent 8 }}
@@ -54,9 +76,11 @@ spec:
           hostPath:
             path: /var/log
         {{- if ne .Values.global.cloud "gcp/autogke" }}
+        {{- if or .Values.presets.logsCollection.enabled .Values.presets.selfTelemetry.logs.enabled }}
         - name: varlibdockercontainers
           hostPath:
             path: /var/lib/docker/containers
+        {{- end }}
         {{- if and .Values.presets.hostMetrics.enabled (ne .Values.presets.hostMetrics.rootPath "") }}
         - name: hostfs
           hostPath:
@@ -66,20 +90,40 @@ spec:
         {{- if .Values.otelTlsSecrets.enabled }}
         - name: {{ include "k8s-infra.fullname" . }}-agent-secrets-vol
           secret:
-           secretName: {{ include "k8s-infra.otelTlsSecretName" . }}
+           secretName: {{ include "k8s-infra.tlsSecretName" . }}
            items:
+             {{- if or .Values.otelTlsSecrets.existingSecretName (and .Values.otelTlsSecrets.certificate .Values.otelTlsSecrets.key) }}
              - key: cert.pem
                path: cert.pem
              - key: key.pem
                path: key.pem
+             {{- end }}
+             {{- if .Values.otelTlsSecrets.ca }}
+             - key: ca.pem
+               path: ca.pem
+             {{- end }}
         {{- end }}
         {{- with .Values.otelAgent.extraVolumes }}
         {{- toYaml . | nindent 8 }}
         {{- end }}
       hostNetwork: {{ .Values.otelAgent.hostNetwork | default false }}
+      {{- if .Values.otelAgent.hostPID }}
+      hostPID: true
+      {{- end }}
+      {{- with .Values.otelAgent.dnsPolicy }}
+      dnsPolicy: {{ . }}
+      {{- end }}
+      {{- with .Values.otelAgent.dnsConfig }}
+      dnsConfig:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.otelAgent.initContainers }}
+      initContainers:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
       containers:
         - name: {{ include "otelAgent.fullname" . }}
-          image: {{ include "otelAgent.image" . }}
+          image: {{ include "k8s-infra.image" (dict "image" .Values.otelAgent.image "context" .) }}
           imagePullPolicy: {{ .Values.otelAgent.image.pullPolicy }}
           ports:
           {{- range $key, $port := .Values.otelAgent.ports }}
@@ -104,17 +148,23 @@ spec:
             - {{ . | quote }}
             {{- end }}
           env:
-            {{- include "snippet.otlp-env" . | nindent 12 }}
-            {{- include "snippet.k8s-env" . | nindent 12 }}
+            {{- include "k8s-infra.otlpEnv" . | nindent 12 }}
+            {{- include "k8s-infra.kubernetesEnv" . | nindent 12 }}
+            - name: K8S_CONTAINER_NAME
+              value: {{ include "otelAgent.fullname" . }}
             - name: SIGNOZ_COMPONENT
-              value: {{ default "otel-agent" .Values.otelAgent.name }}
+              value: {{ include "otelAgent.name" . }}
             - name: OTEL_RESOURCE_ATTRIBUTES
               {{- $attribs := "signoz.component=$(SIGNOZ_COMPONENT),k8s.cluster.name=$(K8S_CLUSTER_NAME),k8s.node.name=$(K8S_NODE_NAME),host.name=$(K8S_NODE_NAME)" }}
               {{- if .Values.presets.resourceDetection.envResourceAttributes }}
               {{- $attribs = printf "%s,%s" $attribs .Values.presets.resourceDetection.envResourceAttributes }}
               {{- end }}
               value: {{ $attribs | quote }}
-            {{- include "renderAdditionalEnv" .Values.otelAgent.additionalEnvs | nindent 12 }}
+            {{- include "k8s-infra.additionalEnv" .Values.otelAgent.additionalEnvs | nindent 12 }}
+          {{- with .Values.otelAgent.extraEnvsFrom }}
+          envFrom:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
           securityContext:
             {{- toYaml .Values.otelAgent.securityContext | nindent 12 }}
           volumeMounts:
@@ -124,9 +174,11 @@ spec:
               mountPath: /var/log
               readOnly: true
             {{- if ne .Values.global.cloud "gcp/autogke" }}
+            {{- if or .Values.presets.logsCollection.enabled .Values.presets.selfTelemetry.logs.enabled }}
             - name: varlibdockercontainers
               mountPath: /var/lib/docker/containers
               readOnly: true
+            {{- end }}
             {{- if and .Values.presets.hostMetrics.enabled (ne .Values.presets.hostMetrics.rootPath "") }}
             - name: hostfs
               mountPath: {{ .Values.presets.hostMetrics.rootPath | default "/hostfs" }}
@@ -171,6 +223,21 @@ spec:
           {{- else if .Values.otelAgent.customReadinessProbe }}
           readinessProbe: {{- toYaml .Values.otelAgent.customReadinessProbe | nindent 12 }}
           {{- end }}
+          {{- with .Values.otelAgent.startupProbe }}
+          startupProbe:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.otelAgent.lifecycleHooks }}
+          lifecycle:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.otelAgent.resizePolicy }}
+          resizePolicy:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
           resources:
             {{- toYaml .Values.otelAgent.resources | nindent 12 }}
+        {{- with .Values.otelAgent.extraContainers }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
 {{- end }}
