@@ -94,6 +94,32 @@ annotations:
 {{- end }}
 
 {{/*
+Return "true" when the cold storage disk reads its credentials from clickhouse.coldStorage.existingSecret: for `gcs`, and
+for `s3` unless role.enabled takes them from the Pod's environment. Else nothing, so the result works in an `if`.
+storage.xml then reads them through from_env, and the clickhouse container gets them from clickhouse.coldStorageEnv.
+*/}}
+{{- define "clickhouse.coldStorageSecretCredentials" -}}
+{{- $coldStorage := .Values.clickhouse.coldStorage -}}
+{{- if and $coldStorage.enabled $coldStorage.existingSecret (or (eq $coldStorage.type "gcs") (and (eq $coldStorage.type "s3") (not $coldStorage.role.enabled))) -}}
+true
+{{- end -}}
+{{- end -}}
+
+{{/*
+The clickhouse container's cold storage credential variables, read from clickhouse.coldStorage.existingSecret. A YAML
+list with no leading indentation, empty unless clickhouse.coldStorageSecretCredentials; pass it through fromYamlArray.
+*/}}
+{{- define "clickhouse.coldStorageEnv" -}}
+{{- if include "clickhouse.coldStorageSecretCredentials" . }}
+{{- $coldStorage := .Values.clickhouse.coldStorage }}
+- name: CLICKHOUSE_COLD_STORAGE_ACCESS_KEY_ID
+  {{- include "signoz.lib.secretKeyRef" (dict "name" $coldStorage.existingSecret "key" $coldStorage.existingSecretKeys.accessKey) | nindent 2 }}
+- name: CLICKHOUSE_COLD_STORAGE_SECRET_ACCESS_KEY
+  {{- include "signoz.lib.secretKeyRef" (dict "name" $coldStorage.existingSecret "key" $coldStorage.existingSecretKeys.secretAccess) | nindent 2 }}
+{{- end }}
+{{- end -}}
+
+{{/*
 Return true if the chart creates the ClickHouse password Secret.
 */}}
 {{- define "clickhouse.createSecret" -}}
