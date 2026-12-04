@@ -56,16 +56,16 @@ insecureSkipVerify: false
 # takes precedence.
 # -- Ingestion key for SigNoz Cloud.
 # Replaces `signozApiKey`, which still works but is deprecated.
-# @section -- API Key Configuration
+# @section -- Ingestion Key Configuration
 signozIngestionKey: ""
 # Set `signozIngestionKeyExistingSecretKey` with it.
 # -- Name of an existing Secret that holds the SigNoz Cloud ingestion key.
 # Replaces `apiKeyExistingSecretName`, which still works but is deprecated.
-# @section -- API Key Configuration
+# @section -- Ingestion Key Configuration
 signozIngestionKeyExistingSecret: ""
 # -- Key in `signozIngestionKeyExistingSecret` that holds the ingestion key.
 # Replaces `apiKeyExistingSecretKey`, which still works but is deprecated.
-# @section -- API Key Configuration
+# @section -- Ingestion Key Configuration
 signozIngestionKeyExistingSecretKey: ""
 # Client TLS for the OTLP exporter of both collectors: they verify the OTLP endpoint with `ca`
 # and, when a client certificate is given, present it for mutual TLS. No receiver reads these

@@ -343,7 +343,7 @@ storageClass: null</pre>
         </tr>
     </tbody>
 </table>
-<h3>API Key Configuration</h3>
+<h3>Ingestion Key Configuration</h3>
 <table>
     <thead>
         <th>Key</th>
