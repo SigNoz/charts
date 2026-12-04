@@ -1089,31 +1089,6 @@ otelAgent:
     #  - secretName: chart-example-tls
     #    hosts:
     #      - otel-agent.domain.com
-  networkPolicy:
-    # Admits ingress to the agent's enabled ports only; egress stays open unless
-    # `otelAgent.networkPolicy.egressRules` is set. A NetworkPolicy does not apply to pods on
-    # the host network, so it has no effect while `otelAgent.hostNetwork` is true.
-    # -- Create a NetworkPolicy for the agent pods.
-    # @section -- OpenTelemetry Agent (DaemonSet)
-    enabled: false
-    # -- Annotations to add to the NetworkPolicy.
-    # @section -- OpenTelemetry Agent (DaemonSet)
-    annotations: {}
-    # NetworkPolicy `from` peers; empty admits every source to the enabled ports. For example,
-    # `[{namespaceSelector: {}}]` admits pods in any namespace and nothing outside the cluster.
-    # -- Sources allowed to reach the agent's enabled ports.
-    # @section -- OpenTelemetry Agent (DaemonSet)
-    allowIngressFrom: []
-    # Full NetworkPolicy ingress rules, added after the enabled-ports rule, for example a
-    # scraper allowed to reach only the `metrics` port.
-    # -- Extra ingress rules of the NetworkPolicy.
-    # @section -- OpenTelemetry Agent (DaemonSet)
-    extraIngressRules: []
-    # Once set, the agent pods reach only these destinations: include DNS, the Kubernetes API,
-    # the kubelet on each node and the OTLP endpoint.
-    # -- Egress rules of the NetworkPolicy.
-    # @section -- OpenTelemetry Agent (DaemonSet)
-    egressRules: []
   # otelAgent.resources -- Configure resource requests and limits for the OtelAgent.
   # @section -- OpenTelemetry Agent (DaemonSet)
   # ref: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
@@ -1550,30 +1525,6 @@ otelDeployment:
     #  - secretName: chart-example-tls
     #    hosts:
     #      - otel-deployment.domain.com
-  networkPolicy:
-    # Admits ingress to the deployment's enabled ports only; egress stays open unless
-    # `otelDeployment.networkPolicy.egressRules` is set.
-    # -- Create a NetworkPolicy for the deployment pods.
-    # @section -- OpenTelemetry Deployment
-    enabled: false
-    # -- Annotations to add to the NetworkPolicy.
-    # @section -- OpenTelemetry Deployment
-    annotations: {}
-    # NetworkPolicy `from` peers; empty admits every source to the enabled ports. For example,
-    # `[{namespaceSelector: {}}]` admits pods in any namespace and nothing outside the cluster.
-    # -- Sources allowed to reach the deployment's enabled ports.
-    # @section -- OpenTelemetry Deployment
-    allowIngressFrom: []
-    # Full NetworkPolicy ingress rules, added after the enabled-ports rule, for example a
-    # scraper allowed to reach only the `metrics` port.
-    # -- Extra ingress rules of the NetworkPolicy.
-    # @section -- OpenTelemetry Deployment
-    extraIngressRules: []
-    # Once set, the deployment pods reach only these destinations: include DNS, the Kubernetes
-    # API, the OTLP endpoint and every target the Prometheus preset scrapes.
-    # -- Egress rules of the NetworkPolicy.
-    # @section -- OpenTelemetry Deployment
-    egressRules: []
   # otelDeployment.resources -- Configure resource requests and limits for the OtelDeployment.
   # @section -- OpenTelemetry Deployment
   resources:
