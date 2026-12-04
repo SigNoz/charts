@@ -281,6 +281,18 @@ tests:
         equal:
           path: spec.templates.podTemplates[0].spec.serviceAccountName
           value: RELEASE-NAME-clickhouse
+  # EKS Pod Identity binds the role outside the ServiceAccount, so an IRSA role ARN there must come only from the user
+  - it: adds no IRSA role ARN annotation to the ClickHouse ServiceAccount with the cold storage role and no role annotations
+    template: templates/clickhouse/serviceaccount.yaml
+    set:
+      clickhouse.coldStorage.enabled: true
+      clickhouse.coldStorage.role.enabled: true
+      clickhouse.coldStorage.role.annotations: {}
+    asserts:
+      - isKind:
+          of: ServiceAccount
+      - notExists:
+          path: metadata.annotations["eks.amazonaws.com/role-arn"]
   - it: runs the ClickHouse pods as clickhouse.serviceAccount.name without creating it when create is false
     set:
       clickhouse.serviceAccount.create: false
