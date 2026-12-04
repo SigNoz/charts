@@ -21,7 +21,7 @@ It enables collection of metrics, logs, and events from your Kubernetes cluster,
 Refer to the documentation for a more detailed explanation of [k8s-infra](https://signoz.io/docs/collection-agents/k8s/k8s-infra/overview/)
 ### Prerequisites
 
-- Kubernetes 1.16+
+- Kubernetes 1.25+
 - Helm 3.0+
 
 ### Installing the Chart
@@ -561,7 +561,7 @@ traces:
             <td>Configuration for sending the collector's own telemetry data. By Default, the Collector generates basic metrics about itself and exposes them using the OpenTelemetry Go Prometheus exporter for scraping at http://<otel-collector>:8888/metrics Check out docs for more information: https://opentelemetry.io/docs/collector/internal-telemetry/#otlp-exporter-for-internal-metrics</td>
         </tr>
         <tr>
-            <td id="otelAgent--enabled"><a href="./values.yaml#L664">otelAgent.enabled</a></td>
+            <td id="otelAgent--enabled"><a href="./values.yaml#L667">otelAgent.enabled</a></td>
             <td>bool</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">true</pre>
@@ -570,7 +570,7 @@ traces:
             <td>Enable the OtelAgent DaemonSet.</td>
         </tr>
         <tr>
-            <td id="otelAgent--name"><a href="./values.yaml#L667">otelAgent.name</a></td>
+            <td id="otelAgent--name"><a href="./values.yaml#L670">otelAgent.name</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">otel-agent</pre>
@@ -579,7 +579,7 @@ traces:
             <td>Name of the OtelAgent DaemonSet.</td>
         </tr>
         <tr>
-            <td id="otelAgent--image"><a href="./values.yaml#L670">otelAgent.image</a></td>
+            <td id="otelAgent--image"><a href="./values.yaml#L673">otelAgent.image</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">pullPolicy: IfNotPresent
@@ -591,7 +591,7 @@ tag: 0.139.0</pre>
             <td>Image configuration for the OtelAgent.</td>
         </tr>
         <tr>
-            <td id="otelAgent--image--registry"><a href="./values.yaml#L673">otelAgent.image.registry</a></td>
+            <td id="otelAgent--image--registry"><a href="./values.yaml#L676">otelAgent.image.registry</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">docker.io</pre>
@@ -600,7 +600,7 @@ tag: 0.139.0</pre>
             <td>Docker registry for the OtelAgent image.</td>
         </tr>
         <tr>
-            <td id="otelAgent--image--repository"><a href="./values.yaml#L676">otelAgent.image.repository</a></td>
+            <td id="otelAgent--image--repository"><a href="./values.yaml#L679">otelAgent.image.repository</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">otel/opentelemetry-collector-contrib</pre>
@@ -609,7 +609,7 @@ tag: 0.139.0</pre>
             <td>Repository for the OtelAgent image.</td>
         </tr>
         <tr>
-            <td id="otelAgent--image--tag"><a href="./values.yaml#L680">otelAgent.image.tag</a></td>
+            <td id="otelAgent--image--tag"><a href="./values.yaml#L683">otelAgent.image.tag</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">0.139.0</pre>
@@ -618,7 +618,7 @@ tag: 0.139.0</pre>
             <td>Tag for the OtelAgent image. In case of your Host OS is windows, use the `0.139.0-windows-2022-amd64` tag.</td>
         </tr>
         <tr>
-            <td id="otelAgent--image--pullPolicy"><a href="./values.yaml#L683">otelAgent.image.pullPolicy</a></td>
+            <td id="otelAgent--image--pullPolicy"><a href="./values.yaml#L686">otelAgent.image.pullPolicy</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">IfNotPresent</pre>
@@ -627,7 +627,7 @@ tag: 0.139.0</pre>
             <td>Image pull policy for the OtelAgent.</td>
         </tr>
         <tr>
-            <td id="otelAgent--imagePullSecrets"><a href="./values.yaml#L686">otelAgent.imagePullSecrets</a></td>
+            <td id="otelAgent--imagePullSecrets"><a href="./values.yaml#L689">otelAgent.imagePullSecrets</a></td>
             <td>list</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">[]</pre>
@@ -636,7 +636,7 @@ tag: 0.139.0</pre>
             <td>Image Pull Secrets for the OtelAgent. Merged with `global.imagePullSecrets`.</td>
         </tr>
         <tr>
-            <td id="otelAgent--command"><a href="./values.yaml#L691">otelAgent.command</a></td>
+            <td id="otelAgent--command"><a href="./values.yaml#L694">otelAgent.command</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">extraArgs: []
@@ -646,7 +646,7 @@ name: /otelcol-contrib</pre>
             <td>Command and arguments for the OtelAgent container.</td>
         </tr>
         <tr>
-            <td id="otelAgent--command--name"><a href="./values.yaml#L694">otelAgent.command.name</a></td>
+            <td id="otelAgent--command--name"><a href="./values.yaml#L697">otelAgent.command.name</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">/otelcol-contrib</pre>
@@ -655,7 +655,7 @@ name: /otelcol-contrib</pre>
             <td>OtelAgent command name.</td>
         </tr>
         <tr>
-            <td id="otelAgent--command--extraArgs"><a href="./values.yaml#L697">otelAgent.command.extraArgs</a></td>
+            <td id="otelAgent--command--extraArgs"><a href="./values.yaml#L700">otelAgent.command.extraArgs</a></td>
             <td>list</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">[]</pre>
@@ -664,7 +664,7 @@ name: /otelcol-contrib</pre>
             <td>Extra arguments for the OtelAgent command.</td>
         </tr>
         <tr>
-            <td id="otelAgent--configMap"><a href="./values.yaml#L700">otelAgent.configMap</a></td>
+            <td id="otelAgent--configMap"><a href="./values.yaml#L703">otelAgent.configMap</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">create: true</pre>
@@ -673,7 +673,7 @@ name: /otelcol-contrib</pre>
             <td>ConfigMap configuration for the OtelAgent.</td>
         </tr>
         <tr>
-            <td id="otelAgent--configMap--create"><a href="./values.yaml#L703">otelAgent.configMap.create</a></td>
+            <td id="otelAgent--configMap--create"><a href="./values.yaml#L706">otelAgent.configMap.create</a></td>
             <td>bool</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">true</pre>
@@ -682,7 +682,7 @@ name: /otelcol-contrib</pre>
             <td>Specifies whether a ConfigMap should be created.</td>
         </tr>
         <tr>
-            <td id="otelAgent--service"><a href="./values.yaml#L706">otelAgent.service</a></td>
+            <td id="otelAgent--service"><a href="./values.yaml#L709">otelAgent.service</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">annotations: {}
@@ -700,7 +700,7 @@ type: ClusterIP</pre>
             <td>Service configuration for the OtelAgent.</td>
         </tr>
         <tr>
-            <td id="otelAgent--service--annotations"><a href="./values.yaml#L709">otelAgent.service.annotations</a></td>
+            <td id="otelAgent--service--annotations"><a href="./values.yaml#L712">otelAgent.service.annotations</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">{}</pre>
@@ -709,7 +709,7 @@ type: ClusterIP</pre>
             <td>Annotations for the OtelAgent service.</td>
         </tr>
         <tr>
-            <td id="otelAgent--service--type"><a href="./values.yaml#L712">otelAgent.service.type</a></td>
+            <td id="otelAgent--service--type"><a href="./values.yaml#L715">otelAgent.service.type</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">ClusterIP</pre>
@@ -718,7 +718,7 @@ type: ClusterIP</pre>
             <td>Service type: `ClusterIP`, `NodePort`, or `LoadBalancer`.</td>
         </tr>
         <tr>
-            <td id="otelAgent--service--internalTrafficPolicy"><a href="./values.yaml#L716">otelAgent.service.internalTrafficPolicy</a></td>
+            <td id="otelAgent--service--internalTrafficPolicy"><a href="./values.yaml#L719">otelAgent.service.internalTrafficPolicy</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">Local</pre>
@@ -727,7 +727,7 @@ type: ClusterIP</pre>
             <td>Internal traffic policy: `Local` or `Cluster`. ref: https://kubernetes.io/docs/reference/networking/virtual-ips/#internal-traffic-policy</td>
         </tr>
         <tr>
-            <td id="otelAgent--service--clusterIP"><a href="./values.yaml#L721">otelAgent.service.clusterIP</a></td>
+            <td id="otelAgent--service--clusterIP"><a href="./values.yaml#L724">otelAgent.service.clusterIP</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">assigned by Kubernetes</pre>
@@ -736,7 +736,7 @@ type: ClusterIP</pre>
             <td>Cluster IP of the Service.</td>
         </tr>
         <tr>
-            <td id="otelAgent--service--loadBalancerIP"><a href="./values.yaml#L725">otelAgent.service.loadBalancerIP</a></td>
+            <td id="otelAgent--service--loadBalancerIP"><a href="./values.yaml#L728">otelAgent.service.loadBalancerIP</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">""</pre>
@@ -745,7 +745,7 @@ type: ClusterIP</pre>
             <td>IP address requested for the load balancer.</td>
         </tr>
         <tr>
-            <td id="otelAgent--service--loadBalancerSourceRanges"><a href="./values.yaml#L729">otelAgent.service.loadBalancerSourceRanges</a></td>
+            <td id="otelAgent--service--loadBalancerSourceRanges"><a href="./values.yaml#L732">otelAgent.service.loadBalancerSourceRanges</a></td>
             <td>list</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">[]</pre>
@@ -754,7 +754,7 @@ type: ClusterIP</pre>
             <td>Client CIDR ranges allowed through the load balancer.</td>
         </tr>
         <tr>
-            <td id="otelAgent--service--externalTrafficPolicy"><a href="./values.yaml#L735">otelAgent.service.externalTrafficPolicy</a></td>
+            <td id="otelAgent--service--externalTrafficPolicy"><a href="./values.yaml#L738">otelAgent.service.externalTrafficPolicy</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">Cluster</pre>
@@ -763,7 +763,7 @@ type: ClusterIP</pre>
             <td>External traffic policy of the Service.</td>
         </tr>
         <tr>
-            <td id="otelAgent--service--trafficDistribution"><a href="./values.yaml#L739">otelAgent.service.trafficDistribution</a></td>
+            <td id="otelAgent--service--trafficDistribution"><a href="./values.yaml#L742">otelAgent.service.trafficDistribution</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">""</pre>
@@ -772,7 +772,7 @@ type: ClusterIP</pre>
             <td>Traffic distribution preference of the Service.</td>
         </tr>
         <tr>
-            <td id="otelAgent--service--ipFamilyPolicy"><a href="./values.yaml#L745">otelAgent.service.ipFamilyPolicy</a></td>
+            <td id="otelAgent--service--ipFamilyPolicy"><a href="./values.yaml#L748">otelAgent.service.ipFamilyPolicy</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">SingleStack</pre>
@@ -781,7 +781,7 @@ type: ClusterIP</pre>
             <td>IP family policy of the Service.</td>
         </tr>
         <tr>
-            <td id="otelAgent--service--ipFamilies"><a href="./values.yaml#L749">otelAgent.service.ipFamilies</a></td>
+            <td id="otelAgent--service--ipFamilies"><a href="./values.yaml#L752">otelAgent.service.ipFamilies</a></td>
             <td>list</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">[]</pre>
@@ -790,11 +790,10 @@ type: ClusterIP</pre>
             <td>IP families of the Service.</td>
         </tr>
         <tr>
-            <td id="otelAgent--serviceAccount"><a href="./values.yaml#L752">otelAgent.serviceAccount</a></td>
+            <td id="otelAgent--serviceAccount"><a href="./values.yaml#L755">otelAgent.serviceAccount</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">annotations: {}
-automountServiceAccountToken: true
 create: true
 name: null</pre>
 </div>
@@ -802,7 +801,7 @@ name: null</pre>
             <td>ServiceAccount configuration for the OtelAgent.</td>
         </tr>
         <tr>
-            <td id="otelAgent--serviceAccount--create"><a href="./values.yaml#L755">otelAgent.serviceAccount.create</a></td>
+            <td id="otelAgent--serviceAccount--create"><a href="./values.yaml#L758">otelAgent.serviceAccount.create</a></td>
             <td>bool</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">true</pre>
@@ -811,7 +810,7 @@ name: null</pre>
             <td>Specifies whether a ServiceAccount should be created.</td>
         </tr>
         <tr>
-            <td id="otelAgent--serviceAccount--annotations"><a href="./values.yaml#L758">otelAgent.serviceAccount.annotations</a></td>
+            <td id="otelAgent--serviceAccount--annotations"><a href="./values.yaml#L761">otelAgent.serviceAccount.annotations</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">{}</pre>
@@ -820,7 +819,7 @@ name: null</pre>
             <td>Annotations for the ServiceAccount.</td>
         </tr>
         <tr>
-            <td id="otelAgent--serviceAccount--name"><a href="./values.yaml#L761">otelAgent.serviceAccount.name</a></td>
+            <td id="otelAgent--serviceAccount--name"><a href="./values.yaml#L764">otelAgent.serviceAccount.name</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">null</pre>
@@ -829,16 +828,7 @@ name: null</pre>
             <td>The name of the ServiceAccount to use. A name is generated if not set.</td>
         </tr>
         <tr>
-            <td id="otelAgent--serviceAccount--automountServiceAccountToken"><a href="./values.yaml#L766">otelAgent.serviceAccount.automountServiceAccountToken</a></td>
-            <td>bool</td>
-            <td>
-                <div style="max-width: 300px;"><pre lang="yaml">true</pre>
-</div>
-            </td>
-            <td>Mount the ServiceAccount's API token in the pods.</td>
-        </tr>
-        <tr>
-            <td id="otelAgent--annotations"><a href="./values.yaml#L769">otelAgent.annotations</a></td>
+            <td id="otelAgent--annotations"><a href="./values.yaml#L767">otelAgent.annotations</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">{}</pre>
@@ -847,7 +837,7 @@ name: null</pre>
             <td>Annotations for the OtelAgent DaemonSet.</td>
         </tr>
         <tr>
-            <td id="otelAgent--podAnnotations"><a href="./values.yaml#L772">otelAgent.podAnnotations</a></td>
+            <td id="otelAgent--podAnnotations"><a href="./values.yaml#L770">otelAgent.podAnnotations</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">{}</pre>
@@ -856,7 +846,7 @@ name: null</pre>
             <td>Annotations for the OtelAgent pods.</td>
         </tr>
         <tr>
-            <td id="otelAgent--podLabels"><a href="./values.yaml#L780">otelAgent.podLabels</a></td>
+            <td id="otelAgent--podLabels"><a href="./values.yaml#L778">otelAgent.podLabels</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">{}</pre>
@@ -865,7 +855,7 @@ name: null</pre>
             <td>Labels to add to the pod.</td>
         </tr>
         <tr>
-            <td id="otelAgent--additionalEnvs"><a href="./values.yaml#L798">otelAgent.additionalEnvs</a></td>
+            <td id="otelAgent--additionalEnvs"><a href="./values.yaml#L796">otelAgent.additionalEnvs</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">{}</pre>
@@ -874,7 +864,7 @@ name: null</pre>
             <td>Additional environment variables for the OtelAgent container. You can specify variables in two ways: 1. Flexible structure for advanced configurations (recommended):    Example:      additionalEnvs:        MY_KEY:          value: my-value        SECRET_KEY:          valueFrom:            secretKeyRef:              name: my-secret              key: my-key 2. Simple key-value pairs (backward-compatible):    Example:      additionalEnvs:        MY_KEY: my-value</td>
         </tr>
         <tr>
-            <td id="otelAgent--extraEnvsFrom"><a href="./values.yaml#L802">otelAgent.extraEnvsFrom</a></td>
+            <td id="otelAgent--extraEnvsFrom"><a href="./values.yaml#L800">otelAgent.extraEnvsFrom</a></td>
             <td>list</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">[]</pre>
@@ -883,7 +873,7 @@ name: null</pre>
             <td>Sources of extra environment variables for the container.</td>
         </tr>
         <tr>
-            <td id="otelAgent--minReadySeconds"><a href="./values.yaml#L805">otelAgent.minReadySeconds</a></td>
+            <td id="otelAgent--minReadySeconds"><a href="./values.yaml#L803">otelAgent.minReadySeconds</a></td>
             <td>int</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">5</pre>
@@ -892,7 +882,7 @@ name: null</pre>
             <td>Minimum number of seconds for which a newly created Pod should be ready.</td>
         </tr>
         <tr>
-            <td id="otelAgent--revisionHistoryLimit"><a href="./values.yaml#L808">otelAgent.revisionHistoryLimit</a></td>
+            <td id="otelAgent--revisionHistoryLimit"><a href="./values.yaml#L806">otelAgent.revisionHistoryLimit</a></td>
             <td>int</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">10</pre>
@@ -901,7 +891,7 @@ name: null</pre>
             <td>Number of old revisions the DaemonSet keeps for rollback.</td>
         </tr>
         <tr>
-            <td id="otelAgent--updateStrategy"><a href="./values.yaml#L819">otelAgent.updateStrategy</a></td>
+            <td id="otelAgent--updateStrategy"><a href="./values.yaml#L817">otelAgent.updateStrategy</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">{}</pre>
@@ -910,7 +900,7 @@ name: null</pre>
             <td>DaemonSet update strategy for the OtelAgent. When unset, Kubernetes applies its defaults: type=RollingUpdate, rollingUpdate.maxUnavailable=1, rollingUpdate.maxSurge=0. ref: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/#update-strategy Example:   updateStrategy:     type: RollingUpdate     rollingUpdate:       maxUnavailable: 25%       maxSurge: 0</td>
         </tr>
         <tr>
-            <td id="otelAgent--clusterRole"><a href="./values.yaml#L823">otelAgent.clusterRole</a></td>
+            <td id="otelAgent--clusterRole"><a href="./values.yaml#L821">otelAgent.clusterRole</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">Please checkout the values.yml for default values</pre>
@@ -919,7 +909,7 @@ name: null</pre>
             <td>ClusterRole configuration for the OtelAgent.</td>
         </tr>
         <tr>
-            <td id="otelAgent--clusterRole--create"><a href="./values.yaml#L826">otelAgent.clusterRole.create</a></td>
+            <td id="otelAgent--clusterRole--create"><a href="./values.yaml#L824">otelAgent.clusterRole.create</a></td>
             <td>bool</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">true</pre>
@@ -928,7 +918,7 @@ name: null</pre>
             <td>Specifies whether a ClusterRole should be created.</td>
         </tr>
         <tr>
-            <td id="otelAgent--clusterRole--annotations"><a href="./values.yaml#L829">otelAgent.clusterRole.annotations</a></td>
+            <td id="otelAgent--clusterRole--annotations"><a href="./values.yaml#L827">otelAgent.clusterRole.annotations</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">{}</pre>
@@ -937,7 +927,7 @@ name: null</pre>
             <td>Annotations for the ClusterRole.</td>
         </tr>
         <tr>
-            <td id="otelAgent--clusterRole--name"><a href="./values.yaml#L832">otelAgent.clusterRole.name</a></td>
+            <td id="otelAgent--clusterRole--name"><a href="./values.yaml#L830">otelAgent.clusterRole.name</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">""</pre>
@@ -946,7 +936,7 @@ name: null</pre>
             <td>The name of the ClusterRole to use. A name is generated if not set.</td>
         </tr>
         <tr>
-            <td id="otelAgent--clusterRole--rules"><a href="./values.yaml#L837">otelAgent.clusterRole.rules</a></td>
+            <td id="otelAgent--clusterRole--rules"><a href="./values.yaml#L835">otelAgent.clusterRole.rules</a></td>
             <td>list</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">Please checkout the values.yml for default values</pre>
@@ -955,7 +945,7 @@ name: null</pre>
             <td>RBAC rules for the OtelAgent. ref: https://kubernetes.io/docs/reference/access-authn-authz/rbac/</td>
         </tr>
         <tr>
-            <td id="otelAgent--clusterRole--clusterRoleBinding"><a href="./values.yaml#L867">otelAgent.clusterRole.clusterRoleBinding</a></td>
+            <td id="otelAgent--clusterRole--clusterRoleBinding"><a href="./values.yaml#L865">otelAgent.clusterRole.clusterRoleBinding</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">annotations: {}
@@ -965,7 +955,7 @@ name: ""</pre>
             <td>ClusterRoleBinding configuration for the OtelAgent.</td>
         </tr>
         <tr>
-            <td id="otelAgent--clusterRole--clusterRoleBinding--annotations"><a href="./values.yaml#L870">otelAgent.clusterRole.clusterRoleBinding.annotations</a></td>
+            <td id="otelAgent--clusterRole--clusterRoleBinding--annotations"><a href="./values.yaml#L868">otelAgent.clusterRole.clusterRoleBinding.annotations</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">{}</pre>
@@ -974,7 +964,7 @@ name: ""</pre>
             <td>Annotations to add to the ClusterRoleBinding.</td>
         </tr>
         <tr>
-            <td id="otelAgent--clusterRole--clusterRoleBinding--name"><a href="./values.yaml#L874">otelAgent.clusterRole.clusterRoleBinding.name</a></td>
+            <td id="otelAgent--clusterRole--clusterRoleBinding--name"><a href="./values.yaml#L872">otelAgent.clusterRole.clusterRoleBinding.name</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">generated from the agent's name and namespace</pre>
@@ -983,7 +973,7 @@ name: ""</pre>
             <td>Name of the ClusterRoleBinding.</td>
         </tr>
         <tr>
-            <td id="otelAgent--ports"><a href="./values.yaml#L878">otelAgent.ports</a></td>
+            <td id="otelAgent--ports"><a href="./values.yaml#L876">otelAgent.ports</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">Please checkout the values.yml for default values</pre>
@@ -992,7 +982,7 @@ name: ""</pre>
             <td>Port configurations for the OtelAgent.</td>
         </tr>
         <tr>
-            <td id="otelAgent--ports--otlp--enabled"><a href="./values.yaml#L883">otelAgent.ports.otlp.enabled</a></td>
+            <td id="otelAgent--ports--otlp--enabled"><a href="./values.yaml#L881">otelAgent.ports.otlp.enabled</a></td>
             <td>bool</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">true</pre>
@@ -1001,7 +991,7 @@ name: ""</pre>
             <td>Enable service port for OTLP gRPC.</td>
         </tr>
         <tr>
-            <td id="otelAgent--ports--otlp-http--enabled"><a href="./values.yaml#L898">otelAgent.ports.otlp-http.enabled</a></td>
+            <td id="otelAgent--ports--otlp-http--enabled"><a href="./values.yaml#L896">otelAgent.ports.otlp-http.enabled</a></td>
             <td>bool</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">true</pre>
@@ -1010,7 +1000,7 @@ name: ""</pre>
             <td>Enable service port for OTLP HTTP.</td>
         </tr>
         <tr>
-            <td id="otelAgent--ports--zipkin--enabled"><a href="./values.yaml#L913">otelAgent.ports.zipkin.enabled</a></td>
+            <td id="otelAgent--ports--zipkin--enabled"><a href="./values.yaml#L911">otelAgent.ports.zipkin.enabled</a></td>
             <td>bool</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">false</pre>
@@ -1019,7 +1009,7 @@ name: ""</pre>
             <td>Enable service port for Zipkin.</td>
         </tr>
         <tr>
-            <td id="otelAgent--ports--metrics--enabled"><a href="./values.yaml#L928">otelAgent.ports.metrics.enabled</a></td>
+            <td id="otelAgent--ports--metrics--enabled"><a href="./values.yaml#L926">otelAgent.ports.metrics.enabled</a></td>
             <td>bool</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">true</pre>
@@ -1028,7 +1018,7 @@ name: ""</pre>
             <td>Enable service port for internal metrics.</td>
         </tr>
         <tr>
-            <td id="otelAgent--ports--zpages--enabled"><a href="./values.yaml#L943">otelAgent.ports.zpages.enabled</a></td>
+            <td id="otelAgent--ports--zpages--enabled"><a href="./values.yaml#L941">otelAgent.ports.zpages.enabled</a></td>
             <td>bool</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">false</pre>
@@ -1037,7 +1027,7 @@ name: ""</pre>
             <td>Enable service port for ZPages.</td>
         </tr>
         <tr>
-            <td id="otelAgent--ports--health-check--enabled"><a href="./values.yaml#L958">otelAgent.ports.health-check.enabled</a></td>
+            <td id="otelAgent--ports--health-check--enabled"><a href="./values.yaml#L956">otelAgent.ports.health-check.enabled</a></td>
             <td>bool</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">true</pre>
@@ -1046,7 +1036,7 @@ name: ""</pre>
             <td>Enable service port for health checks.</td>
         </tr>
         <tr>
-            <td id="otelAgent--ports--pprof--enabled"><a href="./values.yaml#L973">otelAgent.ports.pprof.enabled</a></td>
+            <td id="otelAgent--ports--pprof--enabled"><a href="./values.yaml#L971">otelAgent.ports.pprof.enabled</a></td>
             <td>bool</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">false</pre>
@@ -1055,7 +1045,7 @@ name: ""</pre>
             <td>Enable service port for pprof.</td>
         </tr>
         <tr>
-            <td id="otelAgent--hostNetwork"><a href="./values.yaml#L987">otelAgent.hostNetwork</a></td>
+            <td id="otelAgent--hostNetwork"><a href="./values.yaml#L985">otelAgent.hostNetwork</a></td>
             <td>bool</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">false</pre>
@@ -1064,7 +1054,7 @@ name: ""</pre>
             <td>Host networking requested for this pod. Use the host's network namespace. Please make sure while enabling hostNetwork that the host ports are available as it can lead to port conflicts.</td>
         </tr>
         <tr>
-            <td id="otelAgent--hostPID"><a href="./values.yaml#L991">otelAgent.hostPID</a></td>
+            <td id="otelAgent--hostPID"><a href="./values.yaml#L989">otelAgent.hostPID</a></td>
             <td>bool</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">false</pre>
@@ -1073,7 +1063,7 @@ name: ""</pre>
             <td>Run the pods in the host's PID namespace.</td>
         </tr>
         <tr>
-            <td id="otelAgent--dnsPolicy"><a href="./values.yaml#L997">otelAgent.dnsPolicy</a></td>
+            <td id="otelAgent--dnsPolicy"><a href="./values.yaml#L995">otelAgent.dnsPolicy</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">ClusterFirstWithHostNet with otelAgent.hostNetwork, else ClusterFirst</pre>
@@ -1082,7 +1072,7 @@ name: ""</pre>
             <td>DNS policy of the pod.</td>
         </tr>
         <tr>
-            <td id="otelAgent--dnsConfig"><a href="./values.yaml#L1001">otelAgent.dnsConfig</a></td>
+            <td id="otelAgent--dnsConfig"><a href="./values.yaml#L999">otelAgent.dnsConfig</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">{}</pre>
@@ -1091,7 +1081,7 @@ name: ""</pre>
             <td>DNS settings of the pod.</td>
         </tr>
         <tr>
-            <td id="otelAgent--hostAliases"><a href="./values.yaml#L1004">otelAgent.hostAliases</a></td>
+            <td id="otelAgent--hostAliases"><a href="./values.yaml#L1002">otelAgent.hostAliases</a></td>
             <td>list</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">[]</pre>
@@ -1100,7 +1090,7 @@ name: ""</pre>
             <td>Entries to add to the pod's `/etc/hosts`.</td>
         </tr>
         <tr>
-            <td id="otelAgent--shareProcessNamespace"><a href="./values.yaml#L1007">otelAgent.shareProcessNamespace</a></td>
+            <td id="otelAgent--shareProcessNamespace"><a href="./values.yaml#L1005">otelAgent.shareProcessNamespace</a></td>
             <td>bool</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">false</pre>
@@ -1109,7 +1099,7 @@ name: ""</pre>
             <td>Share one process namespace between the pod's containers.</td>
         </tr>
         <tr>
-            <td id="otelAgent--livenessProbe"><a href="./values.yaml#L1011">otelAgent.livenessProbe</a></td>
+            <td id="otelAgent--livenessProbe"><a href="./values.yaml#L1009">otelAgent.livenessProbe</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">enabled: true
@@ -1125,7 +1115,7 @@ timeoutSeconds: 5</pre>
             <td>Configure liveness probe. ref: https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/#define-a-liveness-command</td>
         </tr>
         <tr>
-            <td id="otelAgent--readinessProbe"><a href="./values.yaml#L1031">otelAgent.readinessProbe</a></td>
+            <td id="otelAgent--readinessProbe"><a href="./values.yaml#L1029">otelAgent.readinessProbe</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">enabled: true
@@ -1141,7 +1131,7 @@ timeoutSeconds: 5</pre>
             <td>Configure readiness probe. ref: https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/#define-readiness-probes</td>
         </tr>
         <tr>
-            <td id="otelAgent--customLivenessProbe"><a href="./values.yaml#L1050">otelAgent.customLivenessProbe</a></td>
+            <td id="otelAgent--customLivenessProbe"><a href="./values.yaml#L1048">otelAgent.customLivenessProbe</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">{}</pre>
@@ -1150,7 +1140,7 @@ timeoutSeconds: 5</pre>
             <td>Custom liveness probe configuration.</td>
         </tr>
         <tr>
-            <td id="otelAgent--customReadinessProbe"><a href="./values.yaml#L1053">otelAgent.customReadinessProbe</a></td>
+            <td id="otelAgent--customReadinessProbe"><a href="./values.yaml#L1051">otelAgent.customReadinessProbe</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">{}</pre>
@@ -1159,7 +1149,7 @@ timeoutSeconds: 5</pre>
             <td>Custom readiness probe configuration.</td>
         </tr>
         <tr>
-            <td id="otelAgent--startupProbe"><a href="./values.yaml#L1057">otelAgent.startupProbe</a></td>
+            <td id="otelAgent--startupProbe"><a href="./values.yaml#L1055">otelAgent.startupProbe</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">{}</pre>
@@ -1168,7 +1158,7 @@ timeoutSeconds: 5</pre>
             <td>Startup probe for the container.</td>
         </tr>
         <tr>
-            <td id="otelAgent--lifecycleHooks"><a href="./values.yaml#L1061">otelAgent.lifecycleHooks</a></td>
+            <td id="otelAgent--lifecycleHooks"><a href="./values.yaml#L1059">otelAgent.lifecycleHooks</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">{}</pre>
@@ -1177,7 +1167,7 @@ timeoutSeconds: 5</pre>
             <td>Lifecycle hooks of the container.</td>
         </tr>
         <tr>
-            <td id="otelAgent--ingress"><a href="./values.yaml#L1064">otelAgent.ingress</a></td>
+            <td id="otelAgent--ingress"><a href="./values.yaml#L1062">otelAgent.ingress</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">annotations: {}
@@ -1195,7 +1185,7 @@ tls: []</pre>
             <td>Ingress configuration for the OtelAgent.</td>
         </tr>
         <tr>
-            <td id="otelAgent--ingress--enabled"><a href="./values.yaml#L1067">otelAgent.ingress.enabled</a></td>
+            <td id="otelAgent--ingress--enabled"><a href="./values.yaml#L1065">otelAgent.ingress.enabled</a></td>
             <td>bool</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">false</pre>
@@ -1204,7 +1194,7 @@ tls: []</pre>
             <td>Enable Ingress for the OtelAgent.</td>
         </tr>
         <tr>
-            <td id="otelAgent--ingress--className"><a href="./values.yaml#L1070">otelAgent.ingress.className</a></td>
+            <td id="otelAgent--ingress--className"><a href="./values.yaml#L1068">otelAgent.ingress.className</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">""</pre>
@@ -1213,7 +1203,7 @@ tls: []</pre>
             <td>Ingress Class Name to be used.</td>
         </tr>
         <tr>
-            <td id="otelAgent--ingress--annotations"><a href="./values.yaml#L1073">otelAgent.ingress.annotations</a></td>
+            <td id="otelAgent--ingress--annotations"><a href="./values.yaml#L1071">otelAgent.ingress.annotations</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">{}</pre>
@@ -1222,7 +1212,7 @@ tls: []</pre>
             <td>Annotations for the OtelAgent Ingress.</td>
         </tr>
         <tr>
-            <td id="otelAgent--ingress--hosts"><a href="./values.yaml#L1081">otelAgent.ingress.hosts</a></td>
+            <td id="otelAgent--ingress--hosts"><a href="./values.yaml#L1079">otelAgent.ingress.hosts</a></td>
             <td>list</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">- host: otel-agent.domain.com
@@ -1235,7 +1225,7 @@ tls: []</pre>
             <td>OtelAgent Ingress hostnames with their path details.</td>
         </tr>
         <tr>
-            <td id="otelAgent--ingress--tls"><a href="./values.yaml#L1089">otelAgent.ingress.tls</a></td>
+            <td id="otelAgent--ingress--tls"><a href="./values.yaml#L1087">otelAgent.ingress.tls</a></td>
             <td>list</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">[]</pre>
@@ -1244,7 +1234,7 @@ tls: []</pre>
             <td>OtelAgent Ingress TLS configuration.</td>
         </tr>
         <tr>
-            <td id="otelAgent--networkPolicy--enabled"><a href="./values.yaml#L1099">otelAgent.networkPolicy.enabled</a></td>
+            <td id="otelAgent--networkPolicy--enabled"><a href="./values.yaml#L1097">otelAgent.networkPolicy.enabled</a></td>
             <td>bool</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">false</pre>
@@ -1253,7 +1243,7 @@ tls: []</pre>
             <td>Create a NetworkPolicy for the agent pods.</td>
         </tr>
         <tr>
-            <td id="otelAgent--networkPolicy--annotations"><a href="./values.yaml#L1102">otelAgent.networkPolicy.annotations</a></td>
+            <td id="otelAgent--networkPolicy--annotations"><a href="./values.yaml#L1100">otelAgent.networkPolicy.annotations</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">{}</pre>
@@ -1262,7 +1252,7 @@ tls: []</pre>
             <td>Annotations to add to the NetworkPolicy.</td>
         </tr>
         <tr>
-            <td id="otelAgent--networkPolicy--allowIngressFrom"><a href="./values.yaml#L1107">otelAgent.networkPolicy.allowIngressFrom</a></td>
+            <td id="otelAgent--networkPolicy--allowIngressFrom"><a href="./values.yaml#L1105">otelAgent.networkPolicy.allowIngressFrom</a></td>
             <td>list</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">[]</pre>
@@ -1271,7 +1261,7 @@ tls: []</pre>
             <td>Sources allowed to reach the agent's enabled ports.</td>
         </tr>
         <tr>
-            <td id="otelAgent--networkPolicy--extraIngressRules"><a href="./values.yaml#L1112">otelAgent.networkPolicy.extraIngressRules</a></td>
+            <td id="otelAgent--networkPolicy--extraIngressRules"><a href="./values.yaml#L1110">otelAgent.networkPolicy.extraIngressRules</a></td>
             <td>list</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">[]</pre>
@@ -1280,7 +1270,7 @@ tls: []</pre>
             <td>Extra ingress rules of the NetworkPolicy.</td>
         </tr>
         <tr>
-            <td id="otelAgent--networkPolicy--egressRules"><a href="./values.yaml#L1117">otelAgent.networkPolicy.egressRules</a></td>
+            <td id="otelAgent--networkPolicy--egressRules"><a href="./values.yaml#L1115">otelAgent.networkPolicy.egressRules</a></td>
             <td>list</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">[]</pre>
@@ -1289,7 +1279,7 @@ tls: []</pre>
             <td>Egress rules of the NetworkPolicy.</td>
         </tr>
         <tr>
-            <td id="otelAgent--resources"><a href="./values.yaml#L1121">otelAgent.resources</a></td>
+            <td id="otelAgent--resources"><a href="./values.yaml#L1119">otelAgent.resources</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">requests:
@@ -1300,7 +1290,7 @@ tls: []</pre>
             <td>Configure resource requests and limits for the OtelAgent. ref: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/</td>
         </tr>
         <tr>
-            <td id="otelAgent--resizePolicy"><a href="./values.yaml#L1133">otelAgent.resizePolicy</a></td>
+            <td id="otelAgent--resizePolicy"><a href="./values.yaml#L1131">otelAgent.resizePolicy</a></td>
             <td>list</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">[]</pre>
@@ -1309,7 +1299,7 @@ tls: []</pre>
             <td>Resize policy of the container.</td>
         </tr>
         <tr>
-            <td id="otelAgent--priorityClassName"><a href="./values.yaml#L1136">otelAgent.priorityClassName</a></td>
+            <td id="otelAgent--priorityClassName"><a href="./values.yaml#L1134">otelAgent.priorityClassName</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">""</pre>
@@ -1318,7 +1308,7 @@ tls: []</pre>
             <td>OtelAgent Priority Class name.</td>
         </tr>
         <tr>
-            <td id="otelAgent--runtimeClassName"><a href="./values.yaml#L1140">otelAgent.runtimeClassName</a></td>
+            <td id="otelAgent--runtimeClassName"><a href="./values.yaml#L1138">otelAgent.runtimeClassName</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">the cluster's default runtime</pre>
@@ -1327,7 +1317,7 @@ tls: []</pre>
             <td>Runtime class of the pod.</td>
         </tr>
         <tr>
-            <td id="otelAgent--schedulerName"><a href="./values.yaml#L1144">otelAgent.schedulerName</a></td>
+            <td id="otelAgent--schedulerName"><a href="./values.yaml#L1142">otelAgent.schedulerName</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">the default scheduler</pre>
@@ -1336,7 +1326,7 @@ tls: []</pre>
             <td>Scheduler that places the pods.</td>
         </tr>
         <tr>
-            <td id="otelAgent--terminationGracePeriodSeconds"><a href="./values.yaml#L1148">otelAgent.terminationGracePeriodSeconds</a></td>
+            <td id="otelAgent--terminationGracePeriodSeconds"><a href="./values.yaml#L1147">otelAgent.terminationGracePeriodSeconds</a></td>
             <td>int</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">30</pre>
@@ -1345,7 +1335,7 @@ tls: []</pre>
             <td>Termination grace period of the pod.</td>
         </tr>
         <tr>
-            <td id="otelAgent--nodeSelector"><a href="./values.yaml#L1151">otelAgent.nodeSelector</a></td>
+            <td id="otelAgent--nodeSelector"><a href="./values.yaml#L1150">otelAgent.nodeSelector</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">{}</pre>
@@ -1354,7 +1344,7 @@ tls: []</pre>
             <td>Node selector for OtelAgent pod assignment.</td>
         </tr>
         <tr>
-            <td id="otelAgent--tolerations"><a href="./values.yaml#L1154">otelAgent.tolerations</a></td>
+            <td id="otelAgent--tolerations"><a href="./values.yaml#L1153">otelAgent.tolerations</a></td>
             <td>list</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">- operator: Exists</pre>
@@ -1363,7 +1353,7 @@ tls: []</pre>
             <td>Toleration labels for OtelAgent pod assignment.</td>
         </tr>
         <tr>
-            <td id="otelAgent--affinity"><a href="./values.yaml#L1158">otelAgent.affinity</a></td>
+            <td id="otelAgent--affinity"><a href="./values.yaml#L1157">otelAgent.affinity</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">{}</pre>
@@ -1372,7 +1362,7 @@ tls: []</pre>
             <td>Affinity settings for the OtelAgent pod.</td>
         </tr>
         <tr>
-            <td id="otelAgent--podSecurityContext"><a href="./values.yaml#L1161">otelAgent.podSecurityContext</a></td>
+            <td id="otelAgent--podSecurityContext"><a href="./values.yaml#L1160">otelAgent.podSecurityContext</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">{}</pre>
@@ -1381,7 +1371,7 @@ tls: []</pre>
             <td>Pod-level security configuration.</td>
         </tr>
         <tr>
-            <td id="otelAgent--securityContext"><a href="./values.yaml#L1166">otelAgent.securityContext</a></td>
+            <td id="otelAgent--securityContext"><a href="./values.yaml#L1165">otelAgent.securityContext</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">{}</pre>
@@ -1390,7 +1380,7 @@ tls: []</pre>
             <td>Container-level security configuration.</td>
         </tr>
         <tr>
-            <td id="otelAgent--config"><a href="./values.yaml#L1177">otelAgent.config</a></td>
+            <td id="otelAgent--config"><a href="./values.yaml#L1176">otelAgent.config</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">Please Checkout the values.yml for default values</pre>
@@ -1399,7 +1389,7 @@ tls: []</pre>
             <td>Base configuration for the OtelAgent Collector.</td>
         </tr>
         <tr>
-            <td id="otelAgent--config--processors--batch"><a href="./values.yaml#L1192">otelAgent.config.processors.batch</a></td>
+            <td id="otelAgent--config--processors--batch"><a href="./values.yaml#L1191">otelAgent.config.processors.batch</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">send_batch_size: 10000
@@ -1409,7 +1399,7 @@ timeout: 200ms</pre>
             <td>Batch processor config. ref: https://github.com/open-telemetry/opentelemetry-collector/blob/main/processor/batchprocessor/README.md</td>
         </tr>
         <tr>
-            <td id="otelAgent--extraVolumes"><a href="./values.yaml#L1235">otelAgent.extraVolumes</a></td>
+            <td id="otelAgent--extraVolumes"><a href="./values.yaml#L1234">otelAgent.extraVolumes</a></td>
             <td>list</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">[]</pre>
@@ -1418,7 +1408,7 @@ timeout: 200ms</pre>
             <td>Additional volumes for the OtelAgent.</td>
         </tr>
         <tr>
-            <td id="otelAgent--extraVolumeMounts"><a href="./values.yaml#L1245">otelAgent.extraVolumeMounts</a></td>
+            <td id="otelAgent--extraVolumeMounts"><a href="./values.yaml#L1244">otelAgent.extraVolumeMounts</a></td>
             <td>list</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">[]</pre>
@@ -1427,7 +1417,7 @@ timeout: 200ms</pre>
             <td>Additional volume mounts for the OtelAgent.</td>
         </tr>
         <tr>
-            <td id="otelAgent--initContainers"><a href="./values.yaml#L1255">otelAgent.initContainers</a></td>
+            <td id="otelAgent--initContainers"><a href="./values.yaml#L1254">otelAgent.initContainers</a></td>
             <td>list</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">[]</pre>
@@ -1436,7 +1426,7 @@ timeout: 200ms</pre>
             <td>Extra init containers for the pod.</td>
         </tr>
         <tr>
-            <td id="otelAgent--extraContainers"><a href="./values.yaml#L1259">otelAgent.extraContainers</a></td>
+            <td id="otelAgent--extraContainers"><a href="./values.yaml#L1258">otelAgent.extraContainers</a></td>
             <td>list</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">[]</pre>
@@ -1492,7 +1482,7 @@ timeout: 200ms</pre>
             <td>Configuration for self-telemetry logs.</td>
         </tr>
         <tr>
-            <td id="presets--selfTelemetry--logs--enabled"><a href="./values.yaml#L227">presets.selfTelemetry.logs.enabled</a></td>
+            <td id="presets--selfTelemetry--logs--enabled"><a href="./values.yaml#L229">presets.selfTelemetry.logs.enabled</a></td>
             <td>bool</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">false</pre>
@@ -1512,7 +1502,7 @@ timeout: 200ms</pre>
     </thead>
     <tbody>
         <tr>
-            <td id="presets--logsCollection"><a href="./values.yaml#L231">presets.logsCollection</a></td>
+            <td id="presets--logsCollection"><a href="./values.yaml#L233">presets.logsCollection</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">Please check out the values.yml for default values</pre>
@@ -1521,7 +1511,7 @@ timeout: 200ms</pre>
             <td>Configuration for collecting logs from pods.</td>
         </tr>
         <tr>
-            <td id="presets--logsCollection--enabled"><a href="./values.yaml#L236">presets.logsCollection.enabled</a></td>
+            <td id="presets--logsCollection--enabled"><a href="./values.yaml#L239">presets.logsCollection.enabled</a></td>
             <td>bool</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">true</pre>
@@ -1530,7 +1520,7 @@ timeout: 200ms</pre>
             <td>Enable log collection.</td>
         </tr>
         <tr>
-            <td id="presets--logsCollection--startAt"><a href="./values.yaml#L239">presets.logsCollection.startAt</a></td>
+            <td id="presets--logsCollection--startAt"><a href="./values.yaml#L242">presets.logsCollection.startAt</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">end</pre>
@@ -1539,7 +1529,7 @@ timeout: 200ms</pre>
             <td>Where to start reading logs from: `end` or `beginning`.</td>
         </tr>
         <tr>
-            <td id="presets--logsCollection--includeFilePath"><a href="./values.yaml#L242">presets.logsCollection.includeFilePath</a></td>
+            <td id="presets--logsCollection--includeFilePath"><a href="./values.yaml#L245">presets.logsCollection.includeFilePath</a></td>
             <td>bool</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">true</pre>
@@ -1548,7 +1538,7 @@ timeout: 200ms</pre>
             <td>Include the log file path as an attribute.</td>
         </tr>
         <tr>
-            <td id="presets--logsCollection--includeFileName"><a href="./values.yaml#L245">presets.logsCollection.includeFileName</a></td>
+            <td id="presets--logsCollection--includeFileName"><a href="./values.yaml#L248">presets.logsCollection.includeFileName</a></td>
             <td>bool</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">false</pre>
@@ -1557,7 +1547,7 @@ timeout: 200ms</pre>
             <td>Include the log file name as an attribute.</td>
         </tr>
         <tr>
-            <td id="presets--logsCollection--include"><a href="./values.yaml#L264">presets.logsCollection.include</a></td>
+            <td id="presets--logsCollection--include"><a href="./values.yaml#L267">presets.logsCollection.include</a></td>
             <td>list</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">- /var/log/pods/*/*/*.log</pre>
@@ -1566,7 +1556,7 @@ timeout: 200ms</pre>
             <td>Include path patterns for log files to be collected. By default, all container logs are collected.</td>
         </tr>
         <tr>
-            <td id="presets--logsCollection--multiline"><a href="./values.yaml#L269">presets.logsCollection.multiline</a></td>
+            <td id="presets--logsCollection--multiline"><a href="./values.yaml#L272">presets.logsCollection.multiline</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">null</pre>
@@ -1575,7 +1565,7 @@ timeout: 200ms</pre>
             <td>Configuration that instructs the file_input operator to split log entries using a pattern other than newlines Please refer to the https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/9f1f674d7af62267f641c0b631d1326815ff80d1/receiver/filelogreceiver/README.md for more details.</td>
         </tr>
         <tr>
-            <td id="presets--logsCollection--blacklist"><a href="./values.yaml#L275">presets.logsCollection.blacklist</a></td>
+            <td id="presets--logsCollection--blacklist"><a href="./values.yaml#L278">presets.logsCollection.blacklist</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">additionalExclude: []
@@ -1592,7 +1582,7 @@ signozLogs: true</pre>
             <td>Exclude certain log files from being collected.</td>
         </tr>
         <tr>
-            <td id="presets--logsCollection--whitelist"><a href="./values.yaml#L299">presets.logsCollection.whitelist</a></td>
+            <td id="presets--logsCollection--whitelist"><a href="./values.yaml#L302">presets.logsCollection.whitelist</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">additionalInclude: []
@@ -1606,7 +1596,7 @@ signozLogs: true</pre>
             <td>Whitelist certain log files to be collected. If enabled, `include` is ignored.</td>
         </tr>
         <tr>
-            <td id="presets--logsCollection--operators"><a href="./values.yaml#L320">presets.logsCollection.operators</a></td>
+            <td id="presets--logsCollection--operators"><a href="./values.yaml#L323">presets.logsCollection.operators</a></td>
             <td>list</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">- id: container-parser
@@ -1627,7 +1617,7 @@ signozLogs: true</pre>
     </thead>
     <tbody>
         <tr>
-            <td id="presets--hostMetrics"><a href="./values.yaml#L326">presets.hostMetrics</a></td>
+            <td id="presets--hostMetrics"><a href="./values.yaml#L329">presets.hostMetrics</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">Please check out the values.yml for default values</pre>
@@ -1636,7 +1626,7 @@ signozLogs: true</pre>
             <td>Configuration for collecting host-level metrics from nodes.</td>
         </tr>
         <tr>
-            <td id="presets--hostMetrics--enabled"><a href="./values.yaml#L329">presets.hostMetrics.enabled</a></td>
+            <td id="presets--hostMetrics--enabled"><a href="./values.yaml#L332">presets.hostMetrics.enabled</a></td>
             <td>bool</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">true</pre>
@@ -1645,7 +1635,7 @@ signozLogs: true</pre>
             <td>Enable host metrics collection.</td>
         </tr>
         <tr>
-            <td id="presets--hostMetrics--rootPath"><a href="./values.yaml#L333">presets.hostMetrics.rootPath</a></td>
+            <td id="presets--hostMetrics--rootPath"><a href="./values.yaml#L336">presets.hostMetrics.rootPath</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">/hostfs</pre>
@@ -1654,7 +1644,7 @@ signozLogs: true</pre>
             <td>Root path for host metrics collection (Linux only).</td>
         </tr>
         <tr>
-            <td id="presets--hostMetrics--collectionInterval"><a href="./values.yaml#L336">presets.hostMetrics.collectionInterval</a></td>
+            <td id="presets--hostMetrics--collectionInterval"><a href="./values.yaml#L339">presets.hostMetrics.collectionInterval</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">30s</pre>
@@ -1663,7 +1653,7 @@ signozLogs: true</pre>
             <td>Frequency at which to scrape host metrics.</td>
         </tr>
         <tr>
-            <td id="presets--hostMetrics--scrapers"><a href="./values.yaml#L340">presets.hostMetrics.scrapers</a></td>
+            <td id="presets--hostMetrics--scrapers"><a href="./values.yaml#L343">presets.hostMetrics.scrapers</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">Please check out the values.yml for default values</pre>
@@ -1672,7 +1662,7 @@ signozLogs: true</pre>
             <td>Fine-grained control over which host metric scrapers are enabled.</td>
         </tr>
         <tr>
-            <td id="presets--hostMetrics--scrapers--cpu"><a href="./values.yaml#L343">presets.hostMetrics.scrapers.cpu</a></td>
+            <td id="presets--hostMetrics--scrapers--cpu"><a href="./values.yaml#L346">presets.hostMetrics.scrapers.cpu</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">{}</pre>
@@ -1681,7 +1671,7 @@ signozLogs: true</pre>
             <td>Enable CPU metrics collection.</td>
         </tr>
         <tr>
-            <td id="presets--hostMetrics--scrapers--load"><a href="./values.yaml#L346">presets.hostMetrics.scrapers.load</a></td>
+            <td id="presets--hostMetrics--scrapers--load"><a href="./values.yaml#L349">presets.hostMetrics.scrapers.load</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">{}</pre>
@@ -1690,7 +1680,7 @@ signozLogs: true</pre>
             <td>Enable load metrics collection.</td>
         </tr>
         <tr>
-            <td id="presets--hostMetrics--scrapers--memory"><a href="./values.yaml#L349">presets.hostMetrics.scrapers.memory</a></td>
+            <td id="presets--hostMetrics--scrapers--memory"><a href="./values.yaml#L352">presets.hostMetrics.scrapers.memory</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">{}</pre>
@@ -1699,7 +1689,7 @@ signozLogs: true</pre>
             <td>Enable memory metrics collection.</td>
         </tr>
         <tr>
-            <td id="presets--hostMetrics--scrapers--disk"><a href="./values.yaml#L352">presets.hostMetrics.scrapers.disk</a></td>
+            <td id="presets--hostMetrics--scrapers--disk"><a href="./values.yaml#L355">presets.hostMetrics.scrapers.disk</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">exclude:
@@ -1719,7 +1709,7 @@ signozLogs: true</pre>
             <td>Enable disk metrics collection.</td>
         </tr>
         <tr>
-            <td id="presets--hostMetrics--scrapers--network"><a href="./values.yaml#L408">presets.hostMetrics.scrapers.network</a></td>
+            <td id="presets--hostMetrics--scrapers--network"><a href="./values.yaml#L411">presets.hostMetrics.scrapers.network</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">exclude:
@@ -1751,7 +1741,7 @@ signozLogs: true</pre>
     </thead>
     <tbody>
         <tr>
-            <td id="presets--kubeletMetrics"><a href="./values.yaml#L434">presets.kubeletMetrics</a></td>
+            <td id="presets--kubeletMetrics"><a href="./values.yaml#L437">presets.kubeletMetrics</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">Please check out the values.yml for default values</pre>
@@ -1760,7 +1750,7 @@ signozLogs: true</pre>
             <td>Configuration for collecting metrics from Kubelet.</td>
         </tr>
         <tr>
-            <td id="presets--kubeletMetrics--enabled"><a href="./values.yaml#L437">presets.kubeletMetrics.enabled</a></td>
+            <td id="presets--kubeletMetrics--enabled"><a href="./values.yaml#L440">presets.kubeletMetrics.enabled</a></td>
             <td>bool</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">true</pre>
@@ -1769,7 +1759,7 @@ signozLogs: true</pre>
             <td>Enable Kubelet metrics collection.</td>
         </tr>
         <tr>
-            <td id="presets--kubeletMetrics--collectionInterval"><a href="./values.yaml#L440">presets.kubeletMetrics.collectionInterval</a></td>
+            <td id="presets--kubeletMetrics--collectionInterval"><a href="./values.yaml#L443">presets.kubeletMetrics.collectionInterval</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">30s</pre>
@@ -1778,7 +1768,7 @@ signozLogs: true</pre>
             <td>Frequency at which to scrape Kubelet metrics.</td>
         </tr>
         <tr>
-            <td id="presets--kubeletMetrics--authType"><a href="./values.yaml#L443">presets.kubeletMetrics.authType</a></td>
+            <td id="presets--kubeletMetrics--authType"><a href="./values.yaml#L446">presets.kubeletMetrics.authType</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">serviceAccount</pre>
@@ -1787,7 +1777,7 @@ signozLogs: true</pre>
             <td>Authentication type to use with Kubelet: `serviceAccount` or `tls`.</td>
         </tr>
         <tr>
-            <td id="presets--kubeletMetrics--endpoint"><a href="./values.yaml#L448">presets.kubeletMetrics.endpoint</a></td>
+            <td id="presets--kubeletMetrics--endpoint"><a href="./values.yaml#L451">presets.kubeletMetrics.endpoint</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">${env:K8S_HOST_IP}:10250</pre>
@@ -1796,7 +1786,7 @@ signozLogs: true</pre>
             <td>Kubelet endpoint. The `kubeletstats` receiver uses `K8S_HOST_IP` by default for IPv4 clusters to avoid DNS resolution issues. On IPv6 or dual-stack clusters, if kubelet scraping fails, switch the endpoint to use `K8S_NODE_NAME` instead.</td>
         </tr>
         <tr>
-            <td id="presets--kubeletMetrics--insecureSkipVerify"><a href="./values.yaml#L451">presets.kubeletMetrics.insecureSkipVerify</a></td>
+            <td id="presets--kubeletMetrics--insecureSkipVerify"><a href="./values.yaml#L454">presets.kubeletMetrics.insecureSkipVerify</a></td>
             <td>bool</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">true</pre>
@@ -1805,7 +1795,7 @@ signozLogs: true</pre>
             <td>Skip verifying Kubelet's certificate.</td>
         </tr>
         <tr>
-            <td id="presets--kubeletMetrics--extraMetadataLabels"><a href="./values.yaml#L456">presets.kubeletMetrics.extraMetadataLabels</a></td>
+            <td id="presets--kubeletMetrics--extraMetadataLabels"><a href="./values.yaml#L459">presets.kubeletMetrics.extraMetadataLabels</a></td>
             <td>list</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">- container.id
@@ -1815,7 +1805,7 @@ signozLogs: true</pre>
             <td>List of extra metadata labels to collect. For GCP/GKE clusters, extraMetadataLabels may not be available due to kubelet configuration. See documentation for details: https://signoz.io/docs/opentelemetry-collection-agents/k8s/k8s-infra/user-guides/k8s-infra-kubelet-autogke/</td>
         </tr>
         <tr>
-            <td id="presets--kubeletMetrics--metricGroups"><a href="./values.yaml#L461">presets.kubeletMetrics.metricGroups</a></td>
+            <td id="presets--kubeletMetrics--metricGroups"><a href="./values.yaml#L464">presets.kubeletMetrics.metricGroups</a></td>
             <td>list</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">- container
@@ -1827,7 +1817,7 @@ signozLogs: true</pre>
             <td>Groups of metrics to collect from Kubelet.</td>
         </tr>
         <tr>
-            <td id="presets--kubeletMetrics--metrics"><a href="./values.yaml#L470">presets.kubeletMetrics.metrics</a></td>
+            <td id="presets--kubeletMetrics--metrics"><a href="./values.yaml#L473">presets.kubeletMetrics.metrics</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">container.cpu.usage:
@@ -1878,7 +1868,7 @@ k8s.pod.uptime:
     </thead>
     <tbody>
         <tr>
-            <td id="presets--kubernetesAttributes"><a href="./values.yaml#L506">presets.kubernetesAttributes</a></td>
+            <td id="presets--kubernetesAttributes"><a href="./values.yaml#L509">presets.kubernetesAttributes</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">Please check out the values.yml for default values</pre>
@@ -1887,7 +1877,7 @@ k8s.pod.uptime:
             <td>Processor for adding Kubernetes attributes to telemetry data.</td>
         </tr>
         <tr>
-            <td id="presets--kubernetesAttributes--enabled"><a href="./values.yaml#L509">presets.kubernetesAttributes.enabled</a></td>
+            <td id="presets--kubernetesAttributes--enabled"><a href="./values.yaml#L512">presets.kubernetesAttributes.enabled</a></td>
             <td>bool</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">true</pre>
@@ -1896,7 +1886,7 @@ k8s.pod.uptime:
             <td>Enable the Kubernetes attributes processor.</td>
         </tr>
         <tr>
-            <td id="presets--kubernetesAttributes--passthrough"><a href="./values.yaml#L512">presets.kubernetesAttributes.passthrough</a></td>
+            <td id="presets--kubernetesAttributes--passthrough"><a href="./values.yaml#L515">presets.kubernetesAttributes.passthrough</a></td>
             <td>bool</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">false</pre>
@@ -1905,7 +1895,7 @@ k8s.pod.uptime:
             <td>If true, agents will not make k8s API calls, do discovery, or extract metadata.</td>
         </tr>
         <tr>
-            <td id="presets--kubernetesAttributes--filter"><a href="./values.yaml#L515">presets.kubernetesAttributes.filter</a></td>
+            <td id="presets--kubernetesAttributes--filter"><a href="./values.yaml#L518">presets.kubernetesAttributes.filter</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">node_from_env_var: K8S_NODE_NAME</pre>
@@ -1914,7 +1904,7 @@ k8s.pod.uptime:
             <td>Limit agents to query pods based on specific selectors to reduce resource usage.</td>
         </tr>
         <tr>
-            <td id="presets--kubernetesAttributes--filter--node_from_env_var"><a href="./values.yaml#L518">presets.kubernetesAttributes.filter.node_from_env_var</a></td>
+            <td id="presets--kubernetesAttributes--filter--node_from_env_var"><a href="./values.yaml#L521">presets.kubernetesAttributes.filter.node_from_env_var</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">K8S_NODE_NAME</pre>
@@ -1923,7 +1913,7 @@ k8s.pod.uptime:
             <td>Restrict each agent to query pods on the same node.</td>
         </tr>
         <tr>
-            <td id="presets--kubernetesAttributes--podAssociation"><a href="./values.yaml#L521">presets.kubernetesAttributes.podAssociation</a></td>
+            <td id="presets--kubernetesAttributes--podAssociation"><a href="./values.yaml#L524">presets.kubernetesAttributes.podAssociation</a></td>
             <td>list</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">- sources:
@@ -1939,7 +1929,7 @@ k8s.pod.uptime:
             <td>Rules for tagging telemetry with pod metadata.</td>
         </tr>
         <tr>
-            <td id="presets--kubernetesAttributes--extractMetadatas"><a href="./values.yaml#L532">presets.kubernetesAttributes.extractMetadatas</a></td>
+            <td id="presets--kubernetesAttributes--extractMetadatas"><a href="./values.yaml#L535">presets.kubernetesAttributes.extractMetadatas</a></td>
             <td>list</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">- k8s.namespace.name
@@ -1958,7 +1948,7 @@ k8s.pod.uptime:
             <td>Pod/namespace metadata to extract from a list of default metadata fields.</td>
         </tr>
         <tr>
-            <td id="presets--kubernetesAttributes--extractLabels"><a href="./values.yaml#L546">presets.kubernetesAttributes.extractLabels</a></td>
+            <td id="presets--kubernetesAttributes--extractLabels"><a href="./values.yaml#L549">presets.kubernetesAttributes.extractLabels</a></td>
             <td>list</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">[]</pre>
@@ -1967,7 +1957,7 @@ k8s.pod.uptime:
             <td>Pod labels to extract as attributes.</td>
         </tr>
         <tr>
-            <td id="presets--kubernetesAttributes--extractAnnotations"><a href="./values.yaml#L549">presets.kubernetesAttributes.extractAnnotations</a></td>
+            <td id="presets--kubernetesAttributes--extractAnnotations"><a href="./values.yaml#L552">presets.kubernetesAttributes.extractAnnotations</a></td>
             <td>list</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">[]</pre>
@@ -1987,7 +1977,7 @@ k8s.pod.uptime:
     </thead>
     <tbody>
         <tr>
-            <td id="presets--clusterMetrics"><a href="./values.yaml#L553">presets.clusterMetrics</a></td>
+            <td id="presets--clusterMetrics"><a href="./values.yaml#L556">presets.clusterMetrics</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">Please check out the values.yml for default values</pre>
@@ -1996,7 +1986,7 @@ k8s.pod.uptime:
             <td>Configuration for collecting cluster-level metrics.</td>
         </tr>
         <tr>
-            <td id="presets--clusterMetrics--enabled"><a href="./values.yaml#L556">presets.clusterMetrics.enabled</a></td>
+            <td id="presets--clusterMetrics--enabled"><a href="./values.yaml#L559">presets.clusterMetrics.enabled</a></td>
             <td>bool</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">true</pre>
@@ -2005,7 +1995,7 @@ k8s.pod.uptime:
             <td>Enable cluster metrics collection.</td>
         </tr>
         <tr>
-            <td id="presets--clusterMetrics--collectionInterval"><a href="./values.yaml#L559">presets.clusterMetrics.collectionInterval</a></td>
+            <td id="presets--clusterMetrics--collectionInterval"><a href="./values.yaml#L562">presets.clusterMetrics.collectionInterval</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">30s</pre>
@@ -2014,7 +2004,7 @@ k8s.pod.uptime:
             <td>Frequency at which to scrape cluster metrics.</td>
         </tr>
         <tr>
-            <td id="presets--clusterMetrics--resourceAttributes"><a href="./values.yaml#L562">presets.clusterMetrics.resourceAttributes</a></td>
+            <td id="presets--clusterMetrics--resourceAttributes"><a href="./values.yaml#L565">presets.clusterMetrics.resourceAttributes</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">container.runtime:
@@ -2032,7 +2022,7 @@ k8s.pod.qos_class:
             <td>Resource attributes to report.</td>
         </tr>
         <tr>
-            <td id="presets--clusterMetrics--nodeConditionsToReport"><a href="./values.yaml#L575">presets.clusterMetrics.nodeConditionsToReport</a></td>
+            <td id="presets--clusterMetrics--nodeConditionsToReport"><a href="./values.yaml#L578">presets.clusterMetrics.nodeConditionsToReport</a></td>
             <td>list</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">- Ready
@@ -2045,7 +2035,7 @@ k8s.pod.qos_class:
             <td>Node conditions to report as metrics.</td>
         </tr>
         <tr>
-            <td id="presets--clusterMetrics--allocatableTypesToReport"><a href="./values.yaml#L583">presets.clusterMetrics.allocatableTypesToReport</a></td>
+            <td id="presets--clusterMetrics--allocatableTypesToReport"><a href="./values.yaml#L586">presets.clusterMetrics.allocatableTypesToReport</a></td>
             <td>list</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">- cpu
@@ -2055,7 +2045,7 @@ k8s.pod.qos_class:
             <td>Allocatable resource types to report.</td>
         </tr>
         <tr>
-            <td id="presets--clusterMetrics--metrics"><a href="./values.yaml#L590">presets.clusterMetrics.metrics</a></td>
+            <td id="presets--clusterMetrics--metrics"><a href="./values.yaml#L593">presets.clusterMetrics.metrics</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">k8s.container.status.reason:
@@ -2082,7 +2072,7 @@ k8s.pod.status_reason:
     </thead>
     <tbody>
         <tr>
-            <td id="presets--prometheus"><a href="./values.yaml#L607">presets.prometheus</a></td>
+            <td id="presets--prometheus"><a href="./values.yaml#L610">presets.prometheus</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">annotationsPrefix: signoz.io
@@ -2098,7 +2088,7 @@ scrapeInterval: 60s</pre>
             <td>Configuration for scraping Prometheus metrics from pod annotations.</td>
         </tr>
         <tr>
-            <td id="presets--prometheus--enabled"><a href="./values.yaml#L610">presets.prometheus.enabled</a></td>
+            <td id="presets--prometheus--enabled"><a href="./values.yaml#L613">presets.prometheus.enabled</a></td>
             <td>bool</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">false</pre>
@@ -2107,7 +2097,7 @@ scrapeInterval: 60s</pre>
             <td>Enable Prometheus metrics scraping.</td>
         </tr>
         <tr>
-            <td id="presets--prometheus--annotationsPrefix"><a href="./values.yaml#L613">presets.prometheus.annotationsPrefix</a></td>
+            <td id="presets--prometheus--annotationsPrefix"><a href="./values.yaml#L616">presets.prometheus.annotationsPrefix</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">signoz.io</pre>
@@ -2116,7 +2106,7 @@ scrapeInterval: 60s</pre>
             <td>Prefix for the pod annotations used for metrics scraping (e.g., `signoz.io`).</td>
         </tr>
         <tr>
-            <td id="presets--prometheus--scrapeInterval"><a href="./values.yaml#L616">presets.prometheus.scrapeInterval</a></td>
+            <td id="presets--prometheus--scrapeInterval"><a href="./values.yaml#L619">presets.prometheus.scrapeInterval</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">60s</pre>
@@ -2125,7 +2115,7 @@ scrapeInterval: 60s</pre>
             <td>How often to scrape metrics.</td>
         </tr>
         <tr>
-            <td id="presets--prometheus--namespaceScoped"><a href="./values.yaml#L619">presets.prometheus.namespaceScoped</a></td>
+            <td id="presets--prometheus--namespaceScoped"><a href="./values.yaml#L622">presets.prometheus.namespaceScoped</a></td>
             <td>bool</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">false</pre>
@@ -2134,7 +2124,7 @@ scrapeInterval: 60s</pre>
             <td>Only scrape metrics from pods in the same namespace.</td>
         </tr>
         <tr>
-            <td id="presets--prometheus--namespaces"><a href="./values.yaml#L622">presets.prometheus.namespaces</a></td>
+            <td id="presets--prometheus--namespaces"><a href="./values.yaml#L625">presets.prometheus.namespaces</a></td>
             <td>list</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">[]</pre>
@@ -2143,7 +2133,7 @@ scrapeInterval: 60s</pre>
             <td>If set, only scrape metrics from pods in the specified namespaces.</td>
         </tr>
         <tr>
-            <td id="presets--prometheus--includePodLabel"><a href="./values.yaml#L625">presets.prometheus.includePodLabel</a></td>
+            <td id="presets--prometheus--includePodLabel"><a href="./values.yaml#L628">presets.prometheus.includePodLabel</a></td>
             <td>bool</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">false</pre>
@@ -2152,7 +2142,7 @@ scrapeInterval: 60s</pre>
             <td>Include all pod labels in the metrics (can cause high cardinality).</td>
         </tr>
         <tr>
-            <td id="presets--prometheus--includeContainerName"><a href="./values.yaml#L628">presets.prometheus.includeContainerName</a></td>
+            <td id="presets--prometheus--includeContainerName"><a href="./values.yaml#L631">presets.prometheus.includeContainerName</a></td>
             <td>bool</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">false</pre>
@@ -2161,7 +2151,7 @@ scrapeInterval: 60s</pre>
             <td>Include container name in metrics (not recommended for multi-container pods).</td>
         </tr>
         <tr>
-            <td id="presets--prometheus--scrapeConfigs"><a href="./values.yaml#L631">presets.prometheus.scrapeConfigs</a></td>
+            <td id="presets--prometheus--scrapeConfigs"><a href="./values.yaml#L634">presets.prometheus.scrapeConfigs</a></td>
             <td>list</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">[]</pre>
@@ -2181,7 +2171,7 @@ scrapeInterval: 60s</pre>
     </thead>
     <tbody>
         <tr>
-            <td id="presets--resourceDetection"><a href="./values.yaml#L634">presets.resourceDetection</a></td>
+            <td id="presets--resourceDetection"><a href="./values.yaml#L637">presets.resourceDetection</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">enabled: true
@@ -2193,7 +2183,7 @@ timeout: 2s</pre>
             <td>Processor for detecting resource information from the environment (e.g., cloud provider, k8s).</td>
         </tr>
         <tr>
-            <td id="presets--resourceDetection--enabled"><a href="./values.yaml#L637">presets.resourceDetection.enabled</a></td>
+            <td id="presets--resourceDetection--enabled"><a href="./values.yaml#L640">presets.resourceDetection.enabled</a></td>
             <td>bool</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">true</pre>
@@ -2202,7 +2192,7 @@ timeout: 2s</pre>
             <td>Enable the resource detection processor.</td>
         </tr>
         <tr>
-            <td id="presets--resourceDetection--timeout"><a href="./values.yaml#L640">presets.resourceDetection.timeout</a></td>
+            <td id="presets--resourceDetection--timeout"><a href="./values.yaml#L643">presets.resourceDetection.timeout</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">2s</pre>
@@ -2211,7 +2201,7 @@ timeout: 2s</pre>
             <td>Timeout for resource detection.</td>
         </tr>
         <tr>
-            <td id="presets--resourceDetection--override"><a href="./values.yaml#L643">presets.resourceDetection.override</a></td>
+            <td id="presets--resourceDetection--override"><a href="./values.yaml#L646">presets.resourceDetection.override</a></td>
             <td>bool</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">false</pre>
@@ -2220,7 +2210,7 @@ timeout: 2s</pre>
             <td>Whether to override existing resource attributes.</td>
         </tr>
         <tr>
-            <td id="presets--resourceDetection--envResourceAttributes"><a href="./values.yaml#L646">presets.resourceDetection.envResourceAttributes</a></td>
+            <td id="presets--resourceDetection--envResourceAttributes"><a href="./values.yaml#L649">presets.resourceDetection.envResourceAttributes</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">""</pre>
@@ -2240,7 +2230,7 @@ timeout: 2s</pre>
     </thead>
     <tbody>
         <tr>
-            <td id="presets--k8sEvents"><a href="./values.yaml#L649">presets.k8sEvents</a></td>
+            <td id="presets--k8sEvents"><a href="./values.yaml#L652">presets.k8sEvents</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">authType: serviceAccount
@@ -2251,7 +2241,7 @@ namespaces: []</pre>
             <td>Configuration for collecting Kubernetes events as logs.</td>
         </tr>
         <tr>
-            <td id="presets--k8sEvents--enabled"><a href="./values.yaml#L652">presets.k8sEvents.enabled</a></td>
+            <td id="presets--k8sEvents--enabled"><a href="./values.yaml#L655">presets.k8sEvents.enabled</a></td>
             <td>bool</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">true</pre>
@@ -2260,7 +2250,7 @@ namespaces: []</pre>
             <td>Enable Kubernetes events collection.</td>
         </tr>
         <tr>
-            <td id="presets--k8sEvents--authType"><a href="./values.yaml#L655">presets.k8sEvents.authType</a></td>
+            <td id="presets--k8sEvents--authType"><a href="./values.yaml#L658">presets.k8sEvents.authType</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">serviceAccount</pre>
@@ -2269,7 +2259,7 @@ namespaces: []</pre>
             <td>Authentication type: `serviceAccount` or `kubeconfig`.</td>
         </tr>
         <tr>
-            <td id="presets--k8sEvents--namespaces"><a href="./values.yaml#L658">presets.k8sEvents.namespaces</a></td>
+            <td id="presets--k8sEvents--namespaces"><a href="./values.yaml#L661">presets.k8sEvents.namespaces</a></td>
             <td>list</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">[]</pre>
@@ -2289,7 +2279,7 @@ namespaces: []</pre>
     </thead>
     <tbody>
         <tr>
-            <td id="otelDeployment--enabled"><a href="./values.yaml#L1265">otelDeployment.enabled</a></td>
+            <td id="otelDeployment--enabled"><a href="./values.yaml#L1264">otelDeployment.enabled</a></td>
             <td>bool</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">true</pre>
@@ -2298,7 +2288,7 @@ namespaces: []</pre>
             <td>Enable the OtelDeployment.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--name"><a href="./values.yaml#L1268">otelDeployment.name</a></td>
+            <td id="otelDeployment--name"><a href="./values.yaml#L1267">otelDeployment.name</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">otel-deployment</pre>
@@ -2307,7 +2297,7 @@ namespaces: []</pre>
             <td>Name of the OtelDeployment.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--image"><a href="./values.yaml#L1271">otelDeployment.image</a></td>
+            <td id="otelDeployment--image"><a href="./values.yaml#L1270">otelDeployment.image</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">pullPolicy: IfNotPresent
@@ -2319,7 +2309,7 @@ tag: 0.139.0</pre>
             <td>Image configuration for the OtelDeployment.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--image--registry"><a href="./values.yaml#L1274">otelDeployment.image.registry</a></td>
+            <td id="otelDeployment--image--registry"><a href="./values.yaml#L1273">otelDeployment.image.registry</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">docker.io</pre>
@@ -2328,7 +2318,7 @@ tag: 0.139.0</pre>
             <td>Docker registry for the OtelDeployment image.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--image--repository"><a href="./values.yaml#L1277">otelDeployment.image.repository</a></td>
+            <td id="otelDeployment--image--repository"><a href="./values.yaml#L1276">otelDeployment.image.repository</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">otel/opentelemetry-collector-contrib</pre>
@@ -2337,7 +2327,7 @@ tag: 0.139.0</pre>
             <td>Repository for the OtelDeployment image.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--image--tag"><a href="./values.yaml#L1281">otelDeployment.image.tag</a></td>
+            <td id="otelDeployment--image--tag"><a href="./values.yaml#L1280">otelDeployment.image.tag</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">0.139.0</pre>
@@ -2346,7 +2336,7 @@ tag: 0.139.0</pre>
             <td>Tag for the OtelDeployment image. In case of your Host OS is windows, use the `0.139.0-windows-2022-amd64` tag.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--image--pullPolicy"><a href="./values.yaml#L1284">otelDeployment.image.pullPolicy</a></td>
+            <td id="otelDeployment--image--pullPolicy"><a href="./values.yaml#L1283">otelDeployment.image.pullPolicy</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">IfNotPresent</pre>
@@ -2355,7 +2345,7 @@ tag: 0.139.0</pre>
             <td>Image pull policy for the OtelDeployment.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--imagePullSecrets"><a href="./values.yaml#L1287">otelDeployment.imagePullSecrets</a></td>
+            <td id="otelDeployment--imagePullSecrets"><a href="./values.yaml#L1286">otelDeployment.imagePullSecrets</a></td>
             <td>list</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">[]</pre>
@@ -2364,7 +2354,7 @@ tag: 0.139.0</pre>
             <td>Image Pull Secrets for the OtelDeployment. Merged with `global.imagePullSecrets`.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--replicaCount"><a href="./values.yaml#L1292">otelDeployment.replicaCount</a></td>
+            <td id="otelDeployment--replicaCount"><a href="./values.yaml#L1291">otelDeployment.replicaCount</a></td>
             <td>int</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">1</pre>
@@ -2373,7 +2363,7 @@ tag: 0.139.0</pre>
             <td>Number of replicas.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--strategy"><a href="./values.yaml#L1300">otelDeployment.strategy</a></td>
+            <td id="otelDeployment--strategy"><a href="./values.yaml#L1299">otelDeployment.strategy</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">RollingUpdate</pre>
@@ -2382,34 +2372,7 @@ tag: 0.139.0</pre>
             <td>Update strategy of the Deployment.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--podDisruptionBudget--enabled"><a href="./values.yaml#L1306">otelDeployment.podDisruptionBudget.enabled</a></td>
-            <td>bool</td>
-            <td>
-                <div style="max-width: 300px;"><pre lang="yaml">false</pre>
-</div>
-            </td>
-            <td>Create a PodDisruptionBudget for the deployment pods.</td>
-        </tr>
-        <tr>
-            <td id="otelDeployment--podDisruptionBudget--minAvailable"><a href="./values.yaml#L1312">otelDeployment.podDisruptionBudget.minAvailable</a></td>
-            <td>string</td>
-            <td>
-                <div style="max-width: 300px;"><pre lang="yaml">unset</pre>
-</div>
-            </td>
-            <td>Minimum number of deployment pods kept available during a voluntary disruption.</td>
-        </tr>
-        <tr>
-            <td id="otelDeployment--podDisruptionBudget--maxUnavailable"><a href="./values.yaml#L1318">otelDeployment.podDisruptionBudget.maxUnavailable</a></td>
-            <td>string</td>
-            <td>
-                <div style="max-width: 300px;"><pre lang="yaml">unset</pre>
-</div>
-            </td>
-            <td>Maximum number of deployment pods unavailable during a voluntary disruption.</td>
-        </tr>
-        <tr>
-            <td id="otelDeployment--command"><a href="./values.yaml#L1321">otelDeployment.command</a></td>
+            <td id="otelDeployment--command"><a href="./values.yaml#L1302">otelDeployment.command</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">extraArgs: []
@@ -2419,7 +2382,7 @@ name: /otelcol-contrib</pre>
             <td>Command and arguments for the OtelDeployment container.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--command--name"><a href="./values.yaml#L1324">otelDeployment.command.name</a></td>
+            <td id="otelDeployment--command--name"><a href="./values.yaml#L1305">otelDeployment.command.name</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">/otelcol-contrib</pre>
@@ -2428,7 +2391,7 @@ name: /otelcol-contrib</pre>
             <td>OtelDeployment command name.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--command--extraArgs"><a href="./values.yaml#L1327">otelDeployment.command.extraArgs</a></td>
+            <td id="otelDeployment--command--extraArgs"><a href="./values.yaml#L1308">otelDeployment.command.extraArgs</a></td>
             <td>list</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">[]</pre>
@@ -2437,7 +2400,7 @@ name: /otelcol-contrib</pre>
             <td>Extra arguments for the OtelDeployment command.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--configMap"><a href="./values.yaml#L1330">otelDeployment.configMap</a></td>
+            <td id="otelDeployment--configMap"><a href="./values.yaml#L1311">otelDeployment.configMap</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">create: true</pre>
@@ -2446,7 +2409,7 @@ name: /otelcol-contrib</pre>
             <td>ConfigMap configuration for the OtelDeployment.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--configMap--create"><a href="./values.yaml#L1333">otelDeployment.configMap.create</a></td>
+            <td id="otelDeployment--configMap--create"><a href="./values.yaml#L1314">otelDeployment.configMap.create</a></td>
             <td>bool</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">true</pre>
@@ -2455,7 +2418,7 @@ name: /otelcol-contrib</pre>
             <td>Specifies whether a ConfigMap should be created.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--service"><a href="./values.yaml#L1336">otelDeployment.service</a></td>
+            <td id="otelDeployment--service"><a href="./values.yaml#L1317">otelDeployment.service</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">annotations: {}
@@ -2473,7 +2436,7 @@ type: ClusterIP</pre>
             <td>Service configuration for the OtelDeployment.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--service--annotations"><a href="./values.yaml#L1339">otelDeployment.service.annotations</a></td>
+            <td id="otelDeployment--service--annotations"><a href="./values.yaml#L1320">otelDeployment.service.annotations</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">{}</pre>
@@ -2482,7 +2445,7 @@ type: ClusterIP</pre>
             <td>Annotations for the OtelDeployment service.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--service--type"><a href="./values.yaml#L1342">otelDeployment.service.type</a></td>
+            <td id="otelDeployment--service--type"><a href="./values.yaml#L1323">otelDeployment.service.type</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">ClusterIP</pre>
@@ -2491,7 +2454,7 @@ type: ClusterIP</pre>
             <td>Service type.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--service--internalTrafficPolicy"><a href="./values.yaml#L1347">otelDeployment.service.internalTrafficPolicy</a></td>
+            <td id="otelDeployment--service--internalTrafficPolicy"><a href="./values.yaml#L1328">otelDeployment.service.internalTrafficPolicy</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">Cluster</pre>
@@ -2500,7 +2463,7 @@ type: ClusterIP</pre>
             <td>Internal traffic policy of the Service.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--service--clusterIP"><a href="./values.yaml#L1352">otelDeployment.service.clusterIP</a></td>
+            <td id="otelDeployment--service--clusterIP"><a href="./values.yaml#L1333">otelDeployment.service.clusterIP</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">assigned by Kubernetes</pre>
@@ -2509,7 +2472,7 @@ type: ClusterIP</pre>
             <td>Cluster IP of the Service.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--service--loadBalancerIP"><a href="./values.yaml#L1356">otelDeployment.service.loadBalancerIP</a></td>
+            <td id="otelDeployment--service--loadBalancerIP"><a href="./values.yaml#L1337">otelDeployment.service.loadBalancerIP</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">""</pre>
@@ -2518,7 +2481,7 @@ type: ClusterIP</pre>
             <td>IP address requested for the load balancer.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--service--loadBalancerSourceRanges"><a href="./values.yaml#L1360">otelDeployment.service.loadBalancerSourceRanges</a></td>
+            <td id="otelDeployment--service--loadBalancerSourceRanges"><a href="./values.yaml#L1341">otelDeployment.service.loadBalancerSourceRanges</a></td>
             <td>list</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">[]</pre>
@@ -2527,7 +2490,7 @@ type: ClusterIP</pre>
             <td>Client CIDR ranges allowed through the load balancer.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--service--externalTrafficPolicy"><a href="./values.yaml#L1366">otelDeployment.service.externalTrafficPolicy</a></td>
+            <td id="otelDeployment--service--externalTrafficPolicy"><a href="./values.yaml#L1347">otelDeployment.service.externalTrafficPolicy</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">Cluster</pre>
@@ -2536,7 +2499,7 @@ type: ClusterIP</pre>
             <td>External traffic policy of the Service.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--service--trafficDistribution"><a href="./values.yaml#L1370">otelDeployment.service.trafficDistribution</a></td>
+            <td id="otelDeployment--service--trafficDistribution"><a href="./values.yaml#L1351">otelDeployment.service.trafficDistribution</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">""</pre>
@@ -2545,7 +2508,7 @@ type: ClusterIP</pre>
             <td>Traffic distribution preference of the Service.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--service--ipFamilyPolicy"><a href="./values.yaml#L1376">otelDeployment.service.ipFamilyPolicy</a></td>
+            <td id="otelDeployment--service--ipFamilyPolicy"><a href="./values.yaml#L1357">otelDeployment.service.ipFamilyPolicy</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">SingleStack</pre>
@@ -2554,7 +2517,7 @@ type: ClusterIP</pre>
             <td>IP family policy of the Service.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--service--ipFamilies"><a href="./values.yaml#L1380">otelDeployment.service.ipFamilies</a></td>
+            <td id="otelDeployment--service--ipFamilies"><a href="./values.yaml#L1361">otelDeployment.service.ipFamilies</a></td>
             <td>list</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">[]</pre>
@@ -2563,11 +2526,10 @@ type: ClusterIP</pre>
             <td>IP families of the Service.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--serviceAccount"><a href="./values.yaml#L1383">otelDeployment.serviceAccount</a></td>
+            <td id="otelDeployment--serviceAccount"><a href="./values.yaml#L1364">otelDeployment.serviceAccount</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">annotations: {}
-automountServiceAccountToken: true
 create: true
 name: null</pre>
 </div>
@@ -2575,7 +2537,7 @@ name: null</pre>
             <td>ServiceAccount configuration for the OtelDeployment.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--serviceAccount--create"><a href="./values.yaml#L1386">otelDeployment.serviceAccount.create</a></td>
+            <td id="otelDeployment--serviceAccount--create"><a href="./values.yaml#L1367">otelDeployment.serviceAccount.create</a></td>
             <td>bool</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">true</pre>
@@ -2584,7 +2546,7 @@ name: null</pre>
             <td>Specifies whether a ServiceAccount should be created.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--serviceAccount--annotations"><a href="./values.yaml#L1389">otelDeployment.serviceAccount.annotations</a></td>
+            <td id="otelDeployment--serviceAccount--annotations"><a href="./values.yaml#L1370">otelDeployment.serviceAccount.annotations</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">{}</pre>
@@ -2593,7 +2555,7 @@ name: null</pre>
             <td>Annotations for the ServiceAccount.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--serviceAccount--name"><a href="./values.yaml#L1392">otelDeployment.serviceAccount.name</a></td>
+            <td id="otelDeployment--serviceAccount--name"><a href="./values.yaml#L1373">otelDeployment.serviceAccount.name</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">null</pre>
@@ -2602,16 +2564,7 @@ name: null</pre>
             <td>The name of the ServiceAccount to use. A name is generated if not set.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--serviceAccount--automountServiceAccountToken"><a href="./values.yaml#L1397">otelDeployment.serviceAccount.automountServiceAccountToken</a></td>
-            <td>bool</td>
-            <td>
-                <div style="max-width: 300px;"><pre lang="yaml">true</pre>
-</div>
-            </td>
-            <td>Mount the ServiceAccount's API token in the pods.</td>
-        </tr>
-        <tr>
-            <td id="otelDeployment--annotations"><a href="./values.yaml#L1400">otelDeployment.annotations</a></td>
+            <td id="otelDeployment--annotations"><a href="./values.yaml#L1376">otelDeployment.annotations</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">{}</pre>
@@ -2620,7 +2573,7 @@ name: null</pre>
             <td>Annotations for the OtelDeployment.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--podAnnotations"><a href="./values.yaml#L1403">otelDeployment.podAnnotations</a></td>
+            <td id="otelDeployment--podAnnotations"><a href="./values.yaml#L1379">otelDeployment.podAnnotations</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">{}</pre>
@@ -2629,7 +2582,7 @@ name: null</pre>
             <td>Annotations for the OtelDeployment pods.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--podLabels"><a href="./values.yaml#L1411">otelDeployment.podLabels</a></td>
+            <td id="otelDeployment--podLabels"><a href="./values.yaml#L1387">otelDeployment.podLabels</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">{}</pre>
@@ -2638,7 +2591,7 @@ name: null</pre>
             <td>Labels to add to the pod.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--additionalEnvs"><a href="./values.yaml#L1414">otelDeployment.additionalEnvs</a></td>
+            <td id="otelDeployment--additionalEnvs"><a href="./values.yaml#L1390">otelDeployment.additionalEnvs</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">{}</pre>
@@ -2647,7 +2600,7 @@ name: null</pre>
             <td>Additional environment variables for the OtelDeployment container.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--extraEnvsFrom"><a href="./values.yaml#L1418">otelDeployment.extraEnvsFrom</a></td>
+            <td id="otelDeployment--extraEnvsFrom"><a href="./values.yaml#L1394">otelDeployment.extraEnvsFrom</a></td>
             <td>list</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">[]</pre>
@@ -2656,7 +2609,7 @@ name: null</pre>
             <td>Sources of extra environment variables for the container.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--podSecurityContext"><a href="./values.yaml#L1421">otelDeployment.podSecurityContext</a></td>
+            <td id="otelDeployment--podSecurityContext"><a href="./values.yaml#L1397">otelDeployment.podSecurityContext</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">{}</pre>
@@ -2665,7 +2618,7 @@ name: null</pre>
             <td>Pod-level security configuration.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--securityContext"><a href="./values.yaml#L1426">otelDeployment.securityContext</a></td>
+            <td id="otelDeployment--securityContext"><a href="./values.yaml#L1402">otelDeployment.securityContext</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">{}</pre>
@@ -2674,7 +2627,7 @@ name: null</pre>
             <td>Container-level security configuration.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--minReadySeconds"><a href="./values.yaml#L1436">otelDeployment.minReadySeconds</a></td>
+            <td id="otelDeployment--minReadySeconds"><a href="./values.yaml#L1412">otelDeployment.minReadySeconds</a></td>
             <td>int</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">5</pre>
@@ -2683,7 +2636,7 @@ name: null</pre>
             <td>Minimum number of seconds for which a newly created Pod should be ready.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--progressDeadlineSeconds"><a href="./values.yaml#L1439">otelDeployment.progressDeadlineSeconds</a></td>
+            <td id="otelDeployment--progressDeadlineSeconds"><a href="./values.yaml#L1415">otelDeployment.progressDeadlineSeconds</a></td>
             <td>int</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">120</pre>
@@ -2692,7 +2645,7 @@ name: null</pre>
             <td>Seconds to wait for the Deployment to progress before it's considered failed.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--revisionHistoryLimit"><a href="./values.yaml#L1442">otelDeployment.revisionHistoryLimit</a></td>
+            <td id="otelDeployment--revisionHistoryLimit"><a href="./values.yaml#L1418">otelDeployment.revisionHistoryLimit</a></td>
             <td>int</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">10</pre>
@@ -2701,7 +2654,7 @@ name: null</pre>
             <td>Number of old ReplicaSets the Deployment keeps for rollback.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--ports"><a href="./values.yaml#L1445">otelDeployment.ports</a></td>
+            <td id="otelDeployment--ports"><a href="./values.yaml#L1421">otelDeployment.ports</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">health-check:
@@ -2733,7 +2686,7 @@ zpages:
             <td>Port configurations for the OtelDeployment.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--ports--metrics--enabled"><a href="./values.yaml#L1450">otelDeployment.ports.metrics.enabled</a></td>
+            <td id="otelDeployment--ports--metrics--enabled"><a href="./values.yaml#L1426">otelDeployment.ports.metrics.enabled</a></td>
             <td>bool</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">false</pre>
@@ -2742,7 +2695,7 @@ zpages:
             <td>Enable service port for internal metrics.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--ports--zpages--enabled"><a href="./values.yaml#L1463">otelDeployment.ports.zpages.enabled</a></td>
+            <td id="otelDeployment--ports--zpages--enabled"><a href="./values.yaml#L1439">otelDeployment.ports.zpages.enabled</a></td>
             <td>bool</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">false</pre>
@@ -2751,7 +2704,7 @@ zpages:
             <td>Enable service port for ZPages.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--ports--health-check--enabled"><a href="./values.yaml#L1476">otelDeployment.ports.health-check.enabled</a></td>
+            <td id="otelDeployment--ports--health-check--enabled"><a href="./values.yaml#L1452">otelDeployment.ports.health-check.enabled</a></td>
             <td>bool</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">true</pre>
@@ -2760,7 +2713,7 @@ zpages:
             <td>Enable service port for health checks.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--ports--pprof--enabled"><a href="./values.yaml#L1489">otelDeployment.ports.pprof.enabled</a></td>
+            <td id="otelDeployment--ports--pprof--enabled"><a href="./values.yaml#L1465">otelDeployment.ports.pprof.enabled</a></td>
             <td>bool</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">false</pre>
@@ -2769,7 +2722,7 @@ zpages:
             <td>Enable service port for pprof.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--livenessProbe"><a href="./values.yaml#L1500">otelDeployment.livenessProbe</a></td>
+            <td id="otelDeployment--livenessProbe"><a href="./values.yaml#L1476">otelDeployment.livenessProbe</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">enabled: true
@@ -2785,7 +2738,7 @@ timeoutSeconds: 5</pre>
             <td>Configure liveness probe.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--readinessProbe"><a href="./values.yaml#L1519">otelDeployment.readinessProbe</a></td>
+            <td id="otelDeployment--readinessProbe"><a href="./values.yaml#L1495">otelDeployment.readinessProbe</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">enabled: true
@@ -2801,7 +2754,7 @@ timeoutSeconds: 5</pre>
             <td>Configure readiness probe.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--customLivenessProbe"><a href="./values.yaml#L1538">otelDeployment.customLivenessProbe</a></td>
+            <td id="otelDeployment--customLivenessProbe"><a href="./values.yaml#L1514">otelDeployment.customLivenessProbe</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">{}</pre>
@@ -2810,7 +2763,7 @@ timeoutSeconds: 5</pre>
             <td>Custom liveness probe configuration.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--customReadinessProbe"><a href="./values.yaml#L1541">otelDeployment.customReadinessProbe</a></td>
+            <td id="otelDeployment--customReadinessProbe"><a href="./values.yaml#L1517">otelDeployment.customReadinessProbe</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">{}</pre>
@@ -2819,7 +2772,7 @@ timeoutSeconds: 5</pre>
             <td>Custom readiness probe configuration.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--startupProbe"><a href="./values.yaml#L1545">otelDeployment.startupProbe</a></td>
+            <td id="otelDeployment--startupProbe"><a href="./values.yaml#L1521">otelDeployment.startupProbe</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">{}</pre>
@@ -2828,7 +2781,7 @@ timeoutSeconds: 5</pre>
             <td>Startup probe for the container.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--lifecycleHooks"><a href="./values.yaml#L1549">otelDeployment.lifecycleHooks</a></td>
+            <td id="otelDeployment--lifecycleHooks"><a href="./values.yaml#L1525">otelDeployment.lifecycleHooks</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">{}</pre>
@@ -2837,7 +2790,7 @@ timeoutSeconds: 5</pre>
             <td>Lifecycle hooks of the container.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--ingress"><a href="./values.yaml#L1552">otelDeployment.ingress</a></td>
+            <td id="otelDeployment--ingress"><a href="./values.yaml#L1528">otelDeployment.ingress</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">annotations: {}
@@ -2855,7 +2808,7 @@ tls: []</pre>
             <td>Ingress configuration for the OtelDeployment.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--ingress--enabled"><a href="./values.yaml#L1555">otelDeployment.ingress.enabled</a></td>
+            <td id="otelDeployment--ingress--enabled"><a href="./values.yaml#L1531">otelDeployment.ingress.enabled</a></td>
             <td>bool</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">false</pre>
@@ -2864,7 +2817,7 @@ tls: []</pre>
             <td>Enable Ingress for the OtelDeployment.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--ingress--className"><a href="./values.yaml#L1558">otelDeployment.ingress.className</a></td>
+            <td id="otelDeployment--ingress--className"><a href="./values.yaml#L1534">otelDeployment.ingress.className</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">""</pre>
@@ -2873,7 +2826,7 @@ tls: []</pre>
             <td>Ingress Class Name to be used.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--ingress--annotations"><a href="./values.yaml#L1561">otelDeployment.ingress.annotations</a></td>
+            <td id="otelDeployment--ingress--annotations"><a href="./values.yaml#L1537">otelDeployment.ingress.annotations</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">{}</pre>
@@ -2882,7 +2835,7 @@ tls: []</pre>
             <td>Annotations for the OtelDeployment Ingress.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--ingress--hosts"><a href="./values.yaml#L1564">otelDeployment.ingress.hosts</a></td>
+            <td id="otelDeployment--ingress--hosts"><a href="./values.yaml#L1540">otelDeployment.ingress.hosts</a></td>
             <td>list</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">- host: otel-deployment.domain.com
@@ -2895,7 +2848,7 @@ tls: []</pre>
             <td>OtelDeployment Ingress hostnames.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--ingress--tls"><a href="./values.yaml#L1572">otelDeployment.ingress.tls</a></td>
+            <td id="otelDeployment--ingress--tls"><a href="./values.yaml#L1548">otelDeployment.ingress.tls</a></td>
             <td>list</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">[]</pre>
@@ -2904,7 +2857,7 @@ tls: []</pre>
             <td>OtelDeployment Ingress TLS configuration.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--networkPolicy--enabled"><a href="./values.yaml#L1581">otelDeployment.networkPolicy.enabled</a></td>
+            <td id="otelDeployment--networkPolicy--enabled"><a href="./values.yaml#L1557">otelDeployment.networkPolicy.enabled</a></td>
             <td>bool</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">false</pre>
@@ -2913,7 +2866,7 @@ tls: []</pre>
             <td>Create a NetworkPolicy for the deployment pods.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--networkPolicy--annotations"><a href="./values.yaml#L1584">otelDeployment.networkPolicy.annotations</a></td>
+            <td id="otelDeployment--networkPolicy--annotations"><a href="./values.yaml#L1560">otelDeployment.networkPolicy.annotations</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">{}</pre>
@@ -2922,7 +2875,7 @@ tls: []</pre>
             <td>Annotations to add to the NetworkPolicy.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--networkPolicy--allowIngressFrom"><a href="./values.yaml#L1589">otelDeployment.networkPolicy.allowIngressFrom</a></td>
+            <td id="otelDeployment--networkPolicy--allowIngressFrom"><a href="./values.yaml#L1565">otelDeployment.networkPolicy.allowIngressFrom</a></td>
             <td>list</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">[]</pre>
@@ -2931,7 +2884,7 @@ tls: []</pre>
             <td>Sources allowed to reach the deployment's enabled ports.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--networkPolicy--extraIngressRules"><a href="./values.yaml#L1594">otelDeployment.networkPolicy.extraIngressRules</a></td>
+            <td id="otelDeployment--networkPolicy--extraIngressRules"><a href="./values.yaml#L1570">otelDeployment.networkPolicy.extraIngressRules</a></td>
             <td>list</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">[]</pre>
@@ -2940,7 +2893,7 @@ tls: []</pre>
             <td>Extra ingress rules of the NetworkPolicy.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--networkPolicy--egressRules"><a href="./values.yaml#L1599">otelDeployment.networkPolicy.egressRules</a></td>
+            <td id="otelDeployment--networkPolicy--egressRules"><a href="./values.yaml#L1575">otelDeployment.networkPolicy.egressRules</a></td>
             <td>list</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">[]</pre>
@@ -2949,7 +2902,7 @@ tls: []</pre>
             <td>Egress rules of the NetworkPolicy.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--resources"><a href="./values.yaml#L1602">otelDeployment.resources</a></td>
+            <td id="otelDeployment--resources"><a href="./values.yaml#L1578">otelDeployment.resources</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">requests:
@@ -2960,7 +2913,7 @@ tls: []</pre>
             <td>Configure resource requests and limits for the OtelDeployment.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--resizePolicy"><a href="./values.yaml#L1614">otelDeployment.resizePolicy</a></td>
+            <td id="otelDeployment--resizePolicy"><a href="./values.yaml#L1590">otelDeployment.resizePolicy</a></td>
             <td>list</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">[]</pre>
@@ -2969,7 +2922,7 @@ tls: []</pre>
             <td>Resize policy of the container.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--priorityClassName"><a href="./values.yaml#L1617">otelDeployment.priorityClassName</a></td>
+            <td id="otelDeployment--priorityClassName"><a href="./values.yaml#L1593">otelDeployment.priorityClassName</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">""</pre>
@@ -2978,7 +2931,7 @@ tls: []</pre>
             <td>OtelDeployment Priority Class name.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--runtimeClassName"><a href="./values.yaml#L1621">otelDeployment.runtimeClassName</a></td>
+            <td id="otelDeployment--runtimeClassName"><a href="./values.yaml#L1597">otelDeployment.runtimeClassName</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">the cluster's default runtime</pre>
@@ -2987,7 +2940,7 @@ tls: []</pre>
             <td>Runtime class of the pod.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--schedulerName"><a href="./values.yaml#L1625">otelDeployment.schedulerName</a></td>
+            <td id="otelDeployment--schedulerName"><a href="./values.yaml#L1601">otelDeployment.schedulerName</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">the default scheduler</pre>
@@ -2996,7 +2949,7 @@ tls: []</pre>
             <td>Scheduler that places the pods.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--terminationGracePeriodSeconds"><a href="./values.yaml#L1629">otelDeployment.terminationGracePeriodSeconds</a></td>
+            <td id="otelDeployment--terminationGracePeriodSeconds"><a href="./values.yaml#L1606">otelDeployment.terminationGracePeriodSeconds</a></td>
             <td>int</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">30</pre>
@@ -3005,7 +2958,7 @@ tls: []</pre>
             <td>Termination grace period of the pod.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--nodeSelector"><a href="./values.yaml#L1632">otelDeployment.nodeSelector</a></td>
+            <td id="otelDeployment--nodeSelector"><a href="./values.yaml#L1609">otelDeployment.nodeSelector</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">{}</pre>
@@ -3014,7 +2967,7 @@ tls: []</pre>
             <td>Node selector for OtelDeployment pod assignment.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--tolerations"><a href="./values.yaml#L1635">otelDeployment.tolerations</a></td>
+            <td id="otelDeployment--tolerations"><a href="./values.yaml#L1612">otelDeployment.tolerations</a></td>
             <td>list</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">[]</pre>
@@ -3023,7 +2976,7 @@ tls: []</pre>
             <td>Toleration labels for OtelDeployment pod assignment.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--affinity"><a href="./values.yaml#L1638">otelDeployment.affinity</a></td>
+            <td id="otelDeployment--affinity"><a href="./values.yaml#L1615">otelDeployment.affinity</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">{}</pre>
@@ -3032,7 +2985,7 @@ tls: []</pre>
             <td>Affinity settings for the OtelDeployment pod.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--topologySpreadConstraints"><a href="./values.yaml#L1641">otelDeployment.topologySpreadConstraints</a></td>
+            <td id="otelDeployment--topologySpreadConstraints"><a href="./values.yaml#L1618">otelDeployment.topologySpreadConstraints</a></td>
             <td>list</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">[]</pre>
@@ -3041,7 +2994,7 @@ tls: []</pre>
             <td>Describes how OtelDeployment pods ought to spread.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--dnsPolicy"><a href="./values.yaml#L1646">otelDeployment.dnsPolicy</a></td>
+            <td id="otelDeployment--dnsPolicy"><a href="./values.yaml#L1623">otelDeployment.dnsPolicy</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">ClusterFirst</pre>
@@ -3050,7 +3003,7 @@ tls: []</pre>
             <td>DNS policy of the pod.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--dnsConfig"><a href="./values.yaml#L1650">otelDeployment.dnsConfig</a></td>
+            <td id="otelDeployment--dnsConfig"><a href="./values.yaml#L1627">otelDeployment.dnsConfig</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">{}</pre>
@@ -3059,7 +3012,7 @@ tls: []</pre>
             <td>DNS settings of the pod.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--hostAliases"><a href="./values.yaml#L1653">otelDeployment.hostAliases</a></td>
+            <td id="otelDeployment--hostAliases"><a href="./values.yaml#L1630">otelDeployment.hostAliases</a></td>
             <td>list</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">[]</pre>
@@ -3068,7 +3021,7 @@ tls: []</pre>
             <td>Entries to add to the pod's `/etc/hosts`.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--shareProcessNamespace"><a href="./values.yaml#L1656">otelDeployment.shareProcessNamespace</a></td>
+            <td id="otelDeployment--shareProcessNamespace"><a href="./values.yaml#L1633">otelDeployment.shareProcessNamespace</a></td>
             <td>bool</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">false</pre>
@@ -3077,7 +3030,7 @@ tls: []</pre>
             <td>Share one process namespace between the pod's containers.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--clusterRole"><a href="./values.yaml#L1660">otelDeployment.clusterRole</a></td>
+            <td id="otelDeployment--clusterRole"><a href="./values.yaml#L1637">otelDeployment.clusterRole</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">Please Checkout the values.yml for default values</pre>
@@ -3086,7 +3039,7 @@ tls: []</pre>
             <td>ClusterRole configuration for the OtelDeployment.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--clusterRole--create"><a href="./values.yaml#L1663">otelDeployment.clusterRole.create</a></td>
+            <td id="otelDeployment--clusterRole--create"><a href="./values.yaml#L1640">otelDeployment.clusterRole.create</a></td>
             <td>bool</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">true</pre>
@@ -3095,7 +3048,7 @@ tls: []</pre>
             <td>Specifies whether a ClusterRole should be created.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--clusterRole--annotations"><a href="./values.yaml#L1666">otelDeployment.clusterRole.annotations</a></td>
+            <td id="otelDeployment--clusterRole--annotations"><a href="./values.yaml#L1643">otelDeployment.clusterRole.annotations</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">{}</pre>
@@ -3104,7 +3057,7 @@ tls: []</pre>
             <td>Annotations for the ClusterRole.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--clusterRole--name"><a href="./values.yaml#L1669">otelDeployment.clusterRole.name</a></td>
+            <td id="otelDeployment--clusterRole--name"><a href="./values.yaml#L1646">otelDeployment.clusterRole.name</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">""</pre>
@@ -3113,7 +3066,7 @@ tls: []</pre>
             <td>The name of the ClusterRole to use. A name is generated if not set.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--clusterRole--rules"><a href="./values.yaml#L1673">otelDeployment.clusterRole.rules</a></td>
+            <td id="otelDeployment--clusterRole--rules"><a href="./values.yaml#L1650">otelDeployment.clusterRole.rules</a></td>
             <td>list</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">Please checkout the values.yml for default values</pre>
@@ -3122,7 +3075,7 @@ tls: []</pre>
             <td>RBAC rules for the OtelDeployment.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--clusterRole--clusterRoleBinding"><a href="./values.yaml#L1702">otelDeployment.clusterRole.clusterRoleBinding</a></td>
+            <td id="otelDeployment--clusterRole--clusterRoleBinding"><a href="./values.yaml#L1679">otelDeployment.clusterRole.clusterRoleBinding</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">annotations: {}
@@ -3132,7 +3085,7 @@ name: ""</pre>
             <td>ClusterRoleBinding configuration for the OtelDeployment.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--clusterRole--clusterRoleBinding--annotations"><a href="./values.yaml#L1705">otelDeployment.clusterRole.clusterRoleBinding.annotations</a></td>
+            <td id="otelDeployment--clusterRole--clusterRoleBinding--annotations"><a href="./values.yaml#L1682">otelDeployment.clusterRole.clusterRoleBinding.annotations</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">{}</pre>
@@ -3141,7 +3094,7 @@ name: ""</pre>
             <td>Annotations to add to the ClusterRoleBinding.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--clusterRole--clusterRoleBinding--name"><a href="./values.yaml#L1709">otelDeployment.clusterRole.clusterRoleBinding.name</a></td>
+            <td id="otelDeployment--clusterRole--clusterRoleBinding--name"><a href="./values.yaml#L1686">otelDeployment.clusterRole.clusterRoleBinding.name</a></td>
             <td>string</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">generated from the deployment's name and namespace</pre>
@@ -3150,7 +3103,7 @@ name: ""</pre>
             <td>Name of the ClusterRoleBinding.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--config"><a href="./values.yaml#L1713">otelDeployment.config</a></td>
+            <td id="otelDeployment--config"><a href="./values.yaml#L1690">otelDeployment.config</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">Please Checkout the values.yml for default values</pre>
@@ -3159,7 +3112,7 @@ name: ""</pre>
             <td>Base configuration for the OtelDeployment Collector.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--config--processors--batch"><a href="./values.yaml#L1720">otelDeployment.config.processors.batch</a></td>
+            <td id="otelDeployment--config--processors--batch"><a href="./values.yaml#L1697">otelDeployment.config.processors.batch</a></td>
             <td>object</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">send_batch_size: 10000
@@ -3169,7 +3122,7 @@ timeout: 1s</pre>
             <td>Batch processor config.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--extraVolumes"><a href="./values.yaml#L1762">otelDeployment.extraVolumes</a></td>
+            <td id="otelDeployment--extraVolumes"><a href="./values.yaml#L1739">otelDeployment.extraVolumes</a></td>
             <td>list</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">[]</pre>
@@ -3178,7 +3131,7 @@ timeout: 1s</pre>
             <td>Additional volumes for the OtelDeployment.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--extraVolumeMounts"><a href="./values.yaml#L1772">otelDeployment.extraVolumeMounts</a></td>
+            <td id="otelDeployment--extraVolumeMounts"><a href="./values.yaml#L1749">otelDeployment.extraVolumeMounts</a></td>
             <td>list</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">[]</pre>
@@ -3187,7 +3140,7 @@ timeout: 1s</pre>
             <td>Additional volume mounts for the OtelDeployment.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--initContainers"><a href="./values.yaml#L1782">otelDeployment.initContainers</a></td>
+            <td id="otelDeployment--initContainers"><a href="./values.yaml#L1759">otelDeployment.initContainers</a></td>
             <td>list</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">[]</pre>
@@ -3196,7 +3149,7 @@ timeout: 1s</pre>
             <td>Extra init containers for the pod.</td>
         </tr>
         <tr>
-            <td id="otelDeployment--extraContainers"><a href="./values.yaml#L1786">otelDeployment.extraContainers</a></td>
+            <td id="otelDeployment--extraContainers"><a href="./values.yaml#L1763">otelDeployment.extraContainers</a></td>
             <td>list</td>
             <td>
                 <div style="max-width: 300px;"><pre lang="yaml">[]</pre>

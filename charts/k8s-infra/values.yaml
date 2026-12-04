@@ -222,6 +222,8 @@ presets:
     # presets.selfTelemetry.logs -- Configuration for self-telemetry logs.
     # @section -- Self Telemetry Presets
     logs:
+      # The agent reads the chart's own pod logs under /var/log/pods, so this also mounts the
+      # node's /var/lib/docker/containers into the agent, as `presets.logsCollection.enabled` does.
       # presets.selfTelemetry.logs.enabled -- Enable self-telemetry for logs.
       # @section -- Self Telemetry Presets
       enabled: false
@@ -229,8 +231,9 @@ presets:
   # @section -- Logs Collection Presets
   # @default -- "Please check out the values.yml for default values"
   logsCollection:
-    # Also mounts the node's /var/lib/docker/containers into the agent, where Docker nodes keep
-    # the container log files that /var/log/pods links to; never on `gcp/autogke`.
+    # This or `presets.selfTelemetry.logs.enabled` also mounts the node's /var/lib/docker/containers
+    # into the agent, where Docker nodes keep the container log files that /var/log/pods links to;
+    # never on `gcp/autogke`.
     # presets.logsCollection.enabled -- Enable log collection.
     # @section -- Logs Collection Presets
     enabled: true
@@ -759,11 +762,6 @@ otelAgent:
     # otelAgent.serviceAccount.name -- The name of the ServiceAccount to use. A name is generated if not set.
     # @section -- OpenTelemetry Agent (DaemonSet)
     name:
-    # The presets that call the Kubernetes API or the kubelet authenticate with this token;
-    # with `false`, they fail unless a token is mounted another way.
-    # -- Mount the ServiceAccount's API token in the pods.
-    # @section -- OpenTelemetry Agent (DaemonSet)
-    automountServiceAccountToken: true
   # otelAgent.annotations -- Annotations for the OtelAgent DaemonSet.
   # @section -- OpenTelemetry Agent (DaemonSet)
   annotations: {}
@@ -1142,7 +1140,8 @@ otelAgent:
   # @default -- "the default scheduler"
   # @section -- OpenTelemetry Agent (DaemonSet)
   schedulerName: ""
-  # Seconds the collector has to flush its queues and exit after SIGTERM.
+  # Seconds the collector has to flush its queues and exit after SIGTERM; `0` stops it at once,
+  # and null leaves the Kubernetes default.
   # -- Termination grace period of the pod.
   # @section -- OpenTelemetry Agent (DaemonSet)
   terminationGracePeriodSeconds: 30
@@ -1298,24 +1297,6 @@ otelDeployment:
   # @default -- "RollingUpdate"
   # @section -- OpenTelemetry Deployment
   strategy: null
-  podDisruptionBudget:
-    # Useful only above one replica (`otelDeployment.replicaCount`), and more than one replica
-    # duplicates cluster metrics and Kubernetes events. Set `minAvailable` or `maxUnavailable`.
-    # -- Create a PodDisruptionBudget for the deployment pods.
-    # @section -- OpenTelemetry Deployment
-    enabled: false
-    # A count or a percentage, such as `1` or `50%`.
-    # @schema type:[integer, string, null]
-    # -- Minimum number of deployment pods kept available during a voluntary disruption.
-    # @default -- "unset"
-    # @section -- OpenTelemetry Deployment
-    minAvailable: null
-    # A count or a percentage, such as `1` or `50%`.
-    # @schema type:[integer, string, null]
-    # -- Maximum number of deployment pods unavailable during a voluntary disruption.
-    # @default -- "unset"
-    # @section -- OpenTelemetry Deployment
-    maxUnavailable: null
   # otelDeployment.command -- Command and arguments for the OtelDeployment container.
   # @section -- OpenTelemetry Deployment
   command:
@@ -1390,11 +1371,6 @@ otelDeployment:
     # otelDeployment.serviceAccount.name -- The name of the ServiceAccount to use. A name is generated if not set.
     # @section -- OpenTelemetry Deployment
     name:
-    # The presets that call the Kubernetes API authenticate with this token; with `false`,
-    # they fail unless a token is mounted another way.
-    # -- Mount the ServiceAccount's API token in the pods.
-    # @section -- OpenTelemetry Deployment
-    automountServiceAccountToken: true
   # otelDeployment.annotations -- Annotations for the OtelDeployment.
   # @section -- OpenTelemetry Deployment
   annotations: {}
@@ -1623,7 +1599,8 @@ otelDeployment:
   # @default -- "the default scheduler"
   # @section -- OpenTelemetry Deployment
   schedulerName: ""
-  # Seconds the collector has to flush its queues and exit after SIGTERM.
+  # Seconds the collector has to flush its queues and exit after SIGTERM; `0` stops it at once,
+  # and null leaves the Kubernetes default.
   # -- Termination grace period of the pod.
   # @section -- OpenTelemetry Deployment
   terminationGracePeriodSeconds: 30

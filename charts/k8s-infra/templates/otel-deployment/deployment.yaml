@@ -39,7 +39,6 @@ spec:
     spec:
       {{- include "otelDeployment.imagePullSecrets" . | indent 6 }}
       serviceAccountName: {{ include "otelDeployment.serviceAccountName" . }}
-      automountServiceAccountToken: {{ .Values.otelDeployment.serviceAccount.automountServiceAccountToken }}
       securityContext:
         {{- toYaml .Values.otelDeployment.podSecurityContext | nindent 8 }}
       {{- with .Values.otelDeployment.priorityClassName }}
@@ -51,8 +50,8 @@ spec:
       {{- with .Values.otelDeployment.schedulerName }}
       schedulerName: {{ . }}
       {{- end }}
-      {{- with .Values.otelDeployment.terminationGracePeriodSeconds }}
-      terminationGracePeriodSeconds: {{ . }}
+      {{- if not (kindIs "invalid" .Values.otelDeployment.terminationGracePeriodSeconds) }}
+      terminationGracePeriodSeconds: {{ .Values.otelDeployment.terminationGracePeriodSeconds }}
       {{- end }}
       {{- with .Values.otelDeployment.hostAliases }}
       hostAliases:

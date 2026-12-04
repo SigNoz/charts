@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/helm-unittest/helm-unittest/main/schema/helm-testsuite.json
+suite: otel-agent/pod-lifecycle
+templates:
+  - templates/otel-agent/daemonset.yaml
+  - templates/otel-agent/configmap.yaml
+tests:
+  # Dropping a zero gives the pods the Kubernetes default of 30 seconds instead.
+  - it: stops the agent pods at once with otelAgent.terminationGracePeriodSeconds 0
+    set:
+      otelAgent.terminationGracePeriodSeconds: 0
+    asserts:
+      - template: templates/otel-agent/daemonset.yaml
+        equal:
+          path: spec.template.spec.terminationGracePeriodSeconds
+          value: 0
