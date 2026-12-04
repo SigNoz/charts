@@ -79,8 +79,14 @@ spec:
               <s3>
                 <type>s3</type>
                 <endpoint>{{ .Values.clickhouse.coldStorage.endpoint }}</endpoint>
+                {{- with .Values.clickhouse.coldStorage.region }}
+                <region>{{ . }}</region>
+                {{- end }}
                 {{- if .Values.clickhouse.coldStorage.role.enabled }}
                 <use_environment_credentials>true</use_environment_credentials>
+                {{- else if include "clickhouse.coldStorageSecretCredentials" . }}
+                <access_key_id from_env="CLICKHOUSE_COLD_STORAGE_ACCESS_KEY_ID"/>
+                <secret_access_key from_env="CLICKHOUSE_COLD_STORAGE_SECRET_ACCESS_KEY"/>
                 {{- else }}
                 <access_key_id>{{ .Values.clickhouse.coldStorage.accessKey }}</access_key_id>
                 <secret_access_key>{{ .Values.clickhouse.coldStorage.secretAccess }}</secret_access_key>
@@ -91,8 +97,13 @@ spec:
                 <support_batch_delete>false</support_batch_delete>
                 <type>s3</type>
                 <endpoint>{{ .Values.clickhouse.coldStorage.endpoint }}</endpoint>
+                {{- if include "clickhouse.coldStorageSecretCredentials" . }}
+                <access_key_id from_env="CLICKHOUSE_COLD_STORAGE_ACCESS_KEY_ID"/>
+                <secret_access_key from_env="CLICKHOUSE_COLD_STORAGE_SECRET_ACCESS_KEY"/>
+                {{- else }}
                 <access_key_id>{{ .Values.clickhouse.coldStorage.accessKey }}</access_key_id>
                 <secret_access_key>{{ .Values.clickhouse.coldStorage.secretAccess }}</secret_access_key>
+                {{- end }}
               </gcs>
               {{- end }}
             </disks>
@@ -218,7 +229,7 @@ spec:
               # https://github.com/SigNoz/signoz/blob/main/deploy/docker/clickhouse-setup/docker-compose.yaml#L5
               image: {{ include "signoz.lib.image" (dict "registry" .Values.global.imageRegistry "image" .Values.clickhouse.image "name" "clickhouse.image") }}
               imagePullPolicy: {{ .Values.clickhouse.image.pullPolicy }}
-              {{- with include "signoz.lib.env" (dict "chart" (list) "user" .Values.clickhouse.env) }}
+              {{- with include "signoz.lib.env" (dict "chart" (list (include "clickhouse.coldStorageEnv" . | fromYamlArray)) "user" .Values.clickhouse.env) }}
               env:
                 {{- . | trim | nindent 16 }}
               {{- end }}

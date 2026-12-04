@@ -1,0 +1,217 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/helm-unittest/helm-unittest/main/schema/helm-testsuite.json
+suite: clickhouse/cold-storage
+templates:
+  - templates/clickhouse/clickhouseinstallation.yaml
+tests:
+  # SigNoz moves old data to the s3 volume of the tiered policy, and parts on the disk are stored under its name
+  - it: tiers data onto an s3 disk at clickhouse.coldStorage.endpoint, signed with accessKey and secretAccess
+    set:
+      clickhouse.coldStorage.enabled: true
+      clickhouse.coldStorage.type: s3
+      clickhouse.coldStorage.endpoint: https://signoz-cold.s3.eu-west-1.amazonaws.com/data/
+      clickhouse.coldStorage.accessKey: cold-access-key-id
+      clickhouse.coldStorage.secretAccess: cold-secret-access-key
+      clickhouse.coldStorage.role.enabled: false
+    asserts:
+      - matchRegex:
+          path: spec.configuration.files["config.d/storage.xml"]
+          pattern: '<disks>[\s\S]*<s3>[\s\S]*<type>s3</type>[\s\S]*</s3>[\s\S]*</disks>'
+      - matchRegex:
+          path: spec.configuration.files["config.d/storage.xml"]
+          pattern: '<endpoint>https://signoz-cold\.s3\.eu-west-1\.amazonaws\.com/data/</endpoint>'
+      - matchRegex:
+          path: spec.configuration.files["config.d/storage.xml"]
+          pattern: '<access_key_id>cold-access-key-id</access_key_id>'
+      - matchRegex:
+          path: spec.configuration.files["config.d/storage.xml"]
+          pattern: '<secret_access_key>cold-secret-access-key</secret_access_key>'
+      - notMatchRegex:
+          path: spec.configuration.files["config.d/storage.xml"]
+          pattern: '<use_environment_credentials>'
+      - matchRegex:
+          path: spec.configuration.files["config.d/storage.xml"]
+          pattern: '<tiered>[\s\S]*<s3>[\s\S]*<disk>s3</disk>[\s\S]*</s3>[\s\S]*</tiered>'
+  - it: signs the s3 disk with the Pod's environment credentials in place of accessKey and secretAccess with clickhouse.coldStorage.role.enabled
+    set:
+      clickhouse.coldStorage.enabled: true
+      clickhouse.coldStorage.type: s3
+      clickhouse.coldStorage.endpoint: https://signoz-cold.s3.eu-west-1.amazonaws.com/data/
+      clickhouse.coldStorage.accessKey: cold-access-key-id
+      clickhouse.coldStorage.secretAccess: cold-secret-access-key
+      clickhouse.coldStorage.role.enabled: true
+    asserts:
+      - matchRegex:
+          path: spec.configuration.files["config.d/storage.xml"]
+          pattern: '<use_environment_credentials>true</use_environment_credentials>'
+      - notMatchRegex:
+          path: spec.configuration.files["config.d/storage.xml"]
+          pattern: '<access_key_id'
+      - notMatchRegex:
+          path: spec.configuration.files["config.d/storage.xml"]
+          pattern: '<secret_access_key'
+  # GCS takes no batch delete, and the tiered policy names the disk after the type
+  - it: tiers data onto a gcs disk at clickhouse.coldStorage.endpoint over the S3 API, signed with accessKey and secretAccess
+    set:
+      clickhouse.coldStorage.enabled: true
+      clickhouse.coldStorage.type: gcs
+      clickhouse.coldStorage.endpoint: https://storage.googleapis.com/signoz-cold/data/
+      clickhouse.coldStorage.accessKey: cold-hmac-access-id
+      clickhouse.coldStorage.secretAccess: cold-hmac-secret
+    asserts:
+      - matchRegex:
+          path: spec.configuration.files["config.d/storage.xml"]
+          pattern: '<disks>[\s\S]*<gcs>[\s\S]*<type>s3</type>[\s\S]*</gcs>[\s\S]*</disks>'
+      - matchRegex:
+          path: spec.configuration.files["config.d/storage.xml"]
+          pattern: '<support_batch_delete>false</support_batch_delete>'
+      - matchRegex:
+          path: spec.configuration.files["config.d/storage.xml"]
+          pattern: '<endpoint>https://storage\.googleapis\.com/signoz-cold/data/</endpoint>'
+      - matchRegex:
+          path: spec.configuration.files["config.d/storage.xml"]
+          pattern: '<access_key_id>cold-hmac-access-id</access_key_id>'
+      - matchRegex:
+          path: spec.configuration.files["config.d/storage.xml"]
+          pattern: '<secret_access_key>cold-hmac-secret</secret_access_key>'
+      - matchRegex:
+          path: spec.configuration.files["config.d/storage.xml"]
+          pattern: '<tiered>[\s\S]*<s3>[\s\S]*<disk>gcs</disk>[\s\S]*</s3>[\s\S]*</tiered>'
+  - it: reads the s3 disk's credentials from clickhouse.coldStorage.existingSecret through the clickhouse container's environment
+    set:
+      clickhouse.coldStorage.enabled: true
+      clickhouse.coldStorage.type: s3
+      clickhouse.coldStorage.endpoint: https://signoz-cold.s3.eu-west-1.amazonaws.com/data/
+      clickhouse.coldStorage.accessKey: cold-access-key-id
+      clickhouse.coldStorage.secretAccess: cold-secret-access-key
+      clickhouse.coldStorage.existingSecret: cold-storage-credentials
+      clickhouse.coldStorage.role.enabled: false
+    asserts:
+      - matchRegex:
+          path: spec.configuration.files["config.d/storage.xml"]
+          pattern: '<access_key_id from_env="CLICKHOUSE_COLD_STORAGE_ACCESS_KEY_ID"/>'
+      - matchRegex:
+          path: spec.configuration.files["config.d/storage.xml"]
+          pattern: '<secret_access_key from_env="CLICKHOUSE_COLD_STORAGE_SECRET_ACCESS_KEY"/>'
+      - notMatchRegex:
+          path: spec.configuration.files["config.d/storage.xml"]
+          pattern: 'cold-access-key-id'
+      - notMatchRegex:
+          path: spec.configuration.files["config.d/storage.xml"]
+          pattern: 'cold-secret-access-key'
+      - equal:
+          path: spec.templates.podTemplates[0].spec.containers[?(@.name == "clickhouse")].env[?(@.name == "CLICKHOUSE_COLD_STORAGE_ACCESS_KEY_ID")].valueFrom.secretKeyRef.name
+          value: cold-storage-credentials
+      - equal:
+          path: spec.templates.podTemplates[0].spec.containers[?(@.name == "clickhouse")].env[?(@.name == "CLICKHOUSE_COLD_STORAGE_SECRET_ACCESS_KEY")].valueFrom.secretKeyRef.name
+          value: cold-storage-credentials
+  - it: reads the gcs disk's credentials from clickhouse.coldStorage.existingSecret through the clickhouse container's environment
+    set:
+      clickhouse.coldStorage.enabled: true
+      clickhouse.coldStorage.type: gcs
+      clickhouse.coldStorage.endpoint: https://storage.googleapis.com/signoz-cold/data/
+      clickhouse.coldStorage.accessKey: cold-hmac-access-id
+      clickhouse.coldStorage.secretAccess: cold-hmac-secret
+      clickhouse.coldStorage.existingSecret: cold-storage-credentials
+    asserts:
+      - matchRegex:
+          path: spec.configuration.files["config.d/storage.xml"]
+          pattern: '<access_key_id from_env="CLICKHOUSE_COLD_STORAGE_ACCESS_KEY_ID"/>'
+      - matchRegex:
+          path: spec.configuration.files["config.d/storage.xml"]
+          pattern: '<secret_access_key from_env="CLICKHOUSE_COLD_STORAGE_SECRET_ACCESS_KEY"/>'
+      - notMatchRegex:
+          path: spec.configuration.files["config.d/storage.xml"]
+          pattern: 'cold-hmac-access-id'
+      - notMatchRegex:
+          path: spec.configuration.files["config.d/storage.xml"]
+          pattern: 'cold-hmac-secret'
+      - equal:
+          path: spec.templates.podTemplates[0].spec.containers[?(@.name == "clickhouse")].env[?(@.name == "CLICKHOUSE_COLD_STORAGE_ACCESS_KEY_ID")].valueFrom.secretKeyRef.name
+          value: cold-storage-credentials
+      - equal:
+          path: spec.templates.podTemplates[0].spec.containers[?(@.name == "clickhouse")].env[?(@.name == "CLICKHOUSE_COLD_STORAGE_SECRET_ACCESS_KEY")].valueFrom.secretKeyRef.name
+          value: cold-storage-credentials
+  - it: reads the keys clickhouse.coldStorage.existingSecretKeys.accessKey and existingSecretKeys.secretAccess name from existingSecret
+    set:
+      clickhouse.coldStorage.enabled: true
+      clickhouse.coldStorage.type: s3
+      clickhouse.coldStorage.endpoint: https://signoz-cold.s3.eu-west-1.amazonaws.com/data/
+      clickhouse.coldStorage.existingSecret: cold-storage-credentials
+      clickhouse.coldStorage.existingSecretKeys.accessKey: AWS_ACCESS_KEY_ID
+      clickhouse.coldStorage.existingSecretKeys.secretAccess: AWS_SECRET_ACCESS_KEY
+      clickhouse.coldStorage.role.enabled: false
+    asserts:
+      - contains:
+          path: spec.templates.podTemplates[0].spec.containers[?(@.name == "clickhouse")].env
+          content: {name: CLICKHOUSE_COLD_STORAGE_ACCESS_KEY_ID, valueFrom: {secretKeyRef: {name: cold-storage-credentials, key: AWS_ACCESS_KEY_ID}}}
+      - contains:
+          path: spec.templates.podTemplates[0].spec.containers[?(@.name == "clickhouse")].env
+          content: {name: CLICKHOUSE_COLD_STORAGE_SECRET_ACCESS_KEY, valueFrom: {secretKeyRef: {name: cold-storage-credentials, key: AWS_SECRET_ACCESS_KEY}}}
+  - it: takes the s3 credentials from the Pod's environment with role.enabled and leaves clickhouse.coldStorage.existingSecret unread
+    set:
+      clickhouse.coldStorage.enabled: true
+      clickhouse.coldStorage.type: s3
+      clickhouse.coldStorage.endpoint: https://signoz-cold.s3.eu-west-1.amazonaws.com/data/
+      clickhouse.coldStorage.existingSecret: cold-storage-credentials
+      clickhouse.coldStorage.role.enabled: true
+    asserts:
+      - matchRegex:
+          path: spec.configuration.files["config.d/storage.xml"]
+          pattern: '<use_environment_credentials>true</use_environment_credentials>'
+      - notMatchRegex:
+          path: spec.configuration.files["config.d/storage.xml"]
+          pattern: 'from_env'
+      - notExists:
+          path: spec.templates.podTemplates[0].spec.containers[?(@.name == "clickhouse")].env[?(@.name == "CLICKHOUSE_COLD_STORAGE_ACCESS_KEY_ID")]
+      - notExists:
+          path: spec.templates.podTemplates[0].spec.containers[?(@.name == "clickhouse")].env[?(@.name == "CLICKHOUSE_COLD_STORAGE_SECRET_ACCESS_KEY")]
+  - it: gives the clickhouse container no cold storage credentials without clickhouse.coldStorage.existingSecret
+    set:
+      clickhouse.coldStorage.enabled: true
+      clickhouse.coldStorage.type: s3
+      clickhouse.coldStorage.endpoint: https://signoz-cold.s3.eu-west-1.amazonaws.com/data/
+      clickhouse.coldStorage.accessKey: cold-access-key-id
+      clickhouse.coldStorage.secretAccess: cold-secret-access-key
+      clickhouse.coldStorage.existingSecret: ""
+      clickhouse.coldStorage.role.enabled: false
+    asserts:
+      - notExists:
+          path: spec.templates.podTemplates[0].spec.containers[?(@.name == "clickhouse")].env[?(@.name == "CLICKHOUSE_COLD_STORAGE_ACCESS_KEY_ID")]
+      - notExists:
+          path: spec.templates.podTemplates[0].spec.containers[?(@.name == "clickhouse")].env[?(@.name == "CLICKHOUSE_COLD_STORAGE_SECRET_ACCESS_KEY")]
+  - it: sets clickhouse.coldStorage.region on the s3 disk
+    set:
+      clickhouse.coldStorage.enabled: true
+      clickhouse.coldStorage.type: s3
+      clickhouse.coldStorage.endpoint: https://signoz-cold.s3.eu-west-1.amazonaws.com/data/
+      clickhouse.coldStorage.accessKey: cold-access-key-id
+      clickhouse.coldStorage.secretAccess: cold-secret-access-key
+      clickhouse.coldStorage.region: eu-west-1
+    asserts:
+      - matchRegex:
+          path: spec.configuration.files["config.d/storage.xml"]
+          pattern: '<region>eu-west-1</region>'
+  - it: sets no region on the s3 disk with clickhouse.coldStorage.region empty
+    set:
+      clickhouse.coldStorage.enabled: true
+      clickhouse.coldStorage.type: s3
+      clickhouse.coldStorage.endpoint: https://signoz-cold.s3.eu-west-1.amazonaws.com/data/
+      clickhouse.coldStorage.accessKey: cold-access-key-id
+      clickhouse.coldStorage.secretAccess: cold-secret-access-key
+      clickhouse.coldStorage.region: ""
+    asserts:
+      - notMatchRegex:
+          path: spec.configuration.files["config.d/storage.xml"]
+          pattern: '<region>'
+  - it: sets no region on the gcs disk, even with clickhouse.coldStorage.region set
+    set:
+      clickhouse.coldStorage.enabled: true
+      clickhouse.coldStorage.type: gcs
+      clickhouse.coldStorage.endpoint: https://storage.googleapis.com/signoz-cold/data/
+      clickhouse.coldStorage.accessKey: cold-hmac-access-id
+      clickhouse.coldStorage.secretAccess: cold-hmac-secret
+      clickhouse.coldStorage.region: eu-west-1
+    asserts:
+      - notMatchRegex:
+          path: spec.configuration.files["config.d/storage.xml"]
+          pattern: '<region>'
