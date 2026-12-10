@@ -1448,7 +1448,7 @@ signoz:
     repository: docker.io/signoz/signoz
     # -- Image tag. Empty means the chart's `appVersion`.
     # @section -- SigNoz
-    tag: v0.153.0
+    tag: v0.154.0
     # -- Image pull policy.
     # @section -- SigNoz
     pullPolicy: IfNotPresent
@@ -1834,7 +1834,7 @@ otelCollector:
     repository: docker.io/signoz/signoz-otel-collector
     # -- Image tag.
     # @section -- Otel Collector
-    tag: v0.166.0
+    tag: v0.144.20
     # -- Image pull policy.
     # @section -- Otel Collector
     pullPolicy: IfNotPresent
