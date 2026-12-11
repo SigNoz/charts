@@ -3330,7 +3330,7 @@ name: null</pre>
             <td id="otelCollector--image--tag"><a href="./values.yaml#L1837">otelCollector.image.tag</a></td>
             <td>string</td>
             <td>
-                <div style="max-width: 300px;"><pre lang="yaml">v0.144.20</pre>
+                <div style="max-width: 300px;"><pre lang="yaml">v0.166.0</pre>
 </div>
             </td>
             <td>Image tag.</td>
