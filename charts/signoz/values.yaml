@@ -1834,7 +1834,7 @@ otelCollector:
     repository: docker.io/signoz/signoz-otel-collector
     # -- Image tag.
     # @section -- Otel Collector
-    tag: v0.144.20
+    tag: v0.166.0
     # -- Image pull policy.
     # @section -- Otel Collector
     pullPolicy: IfNotPresent
