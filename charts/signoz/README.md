@@ -1,7 +1,7 @@
 
 # SigNoz
 
-![Version: 1.0.1](https://img.shields.io/badge/Version-1.0.1-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: v0.153.0](https://img.shields.io/badge/AppVersion-v0.153.0-informational?style=flat-square)
+![Version: 1.0.2](https://img.shields.io/badge/Version-1.0.2-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: v0.154.0](https://img.shields.io/badge/AppVersion-v0.154.0-informational?style=flat-square)
 
 SigNoz is an open-source observability platform native to OpenTelemetry with logs, traces and metrics in a single application. An open-source alternative to DataDog, NewRelic, etc. 🔥 🖥. 👉 Open source Application Performance Monitoring (APM) & Observability tool
 
@@ -2518,7 +2518,7 @@ verify: false</pre>
             <td id="signoz--image--tag"><a href="./values.yaml#L1451">signoz.image.tag</a></td>
             <td>string</td>
             <td>
-                <div style="max-width: 300px;"><pre lang="yaml">v0.153.0</pre>
+                <div style="max-width: 300px;"><pre lang="yaml">v0.154.0</pre>
 </div>
             </td>
             <td>Image tag. Empty means the chart's `appVersion`.</td>

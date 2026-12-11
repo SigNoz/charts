@@ -1448,7 +1448,7 @@ signoz:
     repository: docker.io/signoz/signoz
     # -- Image tag. Empty means the chart's `appVersion`.
     # @section -- SigNoz
-    tag: v0.153.0
+    tag: v0.154.0
     # -- Image pull policy.
     # @section -- SigNoz
     pullPolicy: IfNotPresent
