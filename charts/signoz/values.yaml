@@ -25,8 +25,7 @@ global:
   clusterName: ""
   # -- Cloud provider and distribution of the Kubernetes cluster.
   # One of `aws`, `azure`, `gcp`, `gcp/autogke`, `hcloud` or `other`.
-  # The chart selects the StorageClass for PersistentVolumes from this value.
-  # With `aws` or `gcp` and `installCustomStorageClass` enabled, the chart creates an expandable StorageClass.
+  # The chart reads it only for `clickhouse.installCustomStorageClass`.
   # @default -- "other"
   # @section -- Global Settings
   cloud: other
@@ -611,6 +610,8 @@ clickhouse:
                 - otlp
   # -- Create an expandable StorageClass: `gp2-resizable` when `global.cloud` starts with `aws`, `gce-resizable`
   # when it starts with `gcp`. No volume uses it until `clickhouse.persistence.storageClass` names it.
+  # Deprecated: both classes use provisioners that Kubernetes has removed. Use a StorageClass of the cluster's
+  # CSI driver instead; see [Storage](#storage).
   # @section -- ClickHouse
   # @default -- false
   installCustomStorageClass: false
