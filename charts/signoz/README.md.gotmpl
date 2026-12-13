@@ -52,24 +52,6 @@ Kubernetes cluster using [Helm](https://helm.sh) package manager.
 
 These commands deploy SigNoz in the default configuration. The [Configuration](#configuration) section lists the parameters you can set.
 
-### Storage
-
-The PVCs use the cluster's default StorageClass unless `global.storageClass` or a component's `persistence.storageClass` names another. List the classes in the cluster:
-
-```bash
-kubectl get storageclass
-```
-
-Growing a volume later needs a class whose `ALLOWVOLUMEEXPANSION` column is `true`.
-
-| Cluster | StorageClass |
-|---|---|
-| Amazon EKS | A class you create on the EBS CSI driver with `type: gp3`. The provisioner is `ebs.csi.aws.com`, or `ebs.csi.eks.amazonaws.com` on EKS Auto Mode. Clusters created on Kubernetes 1.30 or later have no default StorageClass. |
-| GKE | `standard-rwo` (balanced persistent disk) or `premium-rwo` (SSD persistent disk) |
-| AKS | `managed-csi` (Standard SSD) or `managed-csi-premium` (Premium SSD) |
-
-`clickhouse.installCustomStorageClass` is deprecated; see [#641](https://github.com/SigNoz/charts/issues/641). The `gp2-resizable` and `gce-resizable` classes it creates carry `helm.sh/resource-policy: keep`, so Helm leaves them in the cluster when the release is uninstalled. Delete one with `kubectl delete storageclass <name>`.
-
 ### Uninstalling the chart
 
 To uninstall the chart, delete the release. `helm uninstall` first deletes the ClickHouse resources the chart created, the ClickHouseInstallation and the ClickHouseKeeperInstallation, through the chart's uninstall hook (`hooks.uninstall`), and then removes the release. The hook's objects are created in `clickhouse.namespace`, where the ClickHouse resources are.

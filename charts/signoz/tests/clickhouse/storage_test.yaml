@@ -3,6 +3,7 @@ suite: clickhouse/storage
 templates:
   - templates/clickhouse/clickhouseinstallation.yaml
   - templates/clickhouse/storageclass.yaml
+  - templates/NOTES.txt
 tests:
   - it: keeps ClickHouse data on claim template data-volumeclaim-template at /var/lib/clickhouse, with the size and access modes set
     template: templates/clickhouse/clickhouseinstallation.yaml
@@ -181,3 +182,23 @@ tests:
     asserts:
       - hasDocuments:
           count: 0
+  - it: tells an install with clickhouse.installCustomStorageClass that it is deprecated and links issue 641
+    template: templates/NOTES.txt
+    set:
+      clickhouse.enabled: true
+      clickhouse.installCustomStorageClass: true
+      global.cloud: aws
+    asserts:
+      - matchRegexRaw:
+          pattern: "clickhouse\\.installCustomStorageClass[^\\n]*deprecated"
+      - matchRegexRaw:
+          pattern: "github\\.com/SigNoz/charts/issues/641"
+  - it: gives no installCustomStorageClass deprecation notice to an install without clickhouse.installCustomStorageClass
+    template: templates/NOTES.txt
+    set:
+      clickhouse.enabled: true
+      clickhouse.installCustomStorageClass: false
+      global.cloud: aws
+    asserts:
+      - notMatchRegexRaw:
+          pattern: "installCustomStorageClass"
