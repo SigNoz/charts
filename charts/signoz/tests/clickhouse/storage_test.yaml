@@ -156,6 +156,24 @@ tests:
       - equal:
           path: allowVolumeExpansion
           value: true
+  - it: keeps the StorageClass gp2-resizable on uninstall on aws
+    template: templates/clickhouse/storageclass.yaml
+    set:
+      clickhouse.installCustomStorageClass: true
+      global.cloud: aws
+    asserts:
+      - equal:
+          path: metadata.annotations["helm.sh/resource-policy"]
+          value: keep
+  - it: keeps the StorageClass gce-resizable on uninstall on gcp
+    template: templates/clickhouse/storageclass.yaml
+    set:
+      clickhouse.installCustomStorageClass: true
+      global.cloud: gcp
+    asserts:
+      - equal:
+          path: metadata.annotations["helm.sh/resource-policy"]
+          value: keep
   - it: creates no StorageClass unless clickhouse.installCustomStorageClass
     template: templates/clickhouse/storageclass.yaml
     set:

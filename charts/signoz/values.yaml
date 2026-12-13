@@ -610,8 +610,8 @@ clickhouse:
                 - otlp
   # -- Create an expandable StorageClass: `gp2-resizable` when `global.cloud` starts with `aws`, `gce-resizable`
   # when it starts with `gcp`. No volume uses it until `clickhouse.persistence.storageClass` names it.
-  # Deprecated: both classes use provisioners that Kubernetes has removed. Use a StorageClass of the cluster's
-  # CSI driver instead; see [Storage](#storage).
+  # Deprecated; see https://github.com/SigNoz/charts/issues/641. Both classes carry `helm.sh/resource-policy: keep`,
+  # so Helm leaves them in the cluster when the release is uninstalled.
   # @section -- ClickHouse
   # @default -- false
   installCustomStorageClass: false

@@ -68,7 +68,7 @@ Growing a volume later needs a class whose `ALLOWVOLUMEEXPANSION` column is `tru
 | GKE | `standard-rwo` (balanced persistent disk) or `premium-rwo` (SSD persistent disk) |
 | AKS | `managed-csi` (Standard SSD) or `managed-csi-premium` (Premium SSD) |
 
-`clickhouse.installCustomStorageClass` is deprecated. The `gp2-resizable` and `gce-resizable` classes it creates use the in-tree `kubernetes.io/aws-ebs` and `kubernetes.io/gce-pd` provisioners, which Kubernetes has removed, so they work only where the cluster's CSI driver takes over. Installs that already use them keep working.
+`clickhouse.installCustomStorageClass` is deprecated; see [#641](https://github.com/SigNoz/charts/issues/641). The `gp2-resizable` and `gce-resizable` classes it creates carry `helm.sh/resource-policy: keep`, so Helm leaves them in the cluster when the release is uninstalled. Delete one with `kubectl delete storageclass <name>`.
 
 ### Uninstalling the chart
 
@@ -1256,7 +1256,7 @@ enabled: false</pre>
                 <div style="max-width: 300px;"><pre lang="yaml">false</pre>
 </div>
             </td>
-            <td>Create an expandable StorageClass: `gp2-resizable` when `global.cloud` starts with `aws`, `gce-resizable` when it starts with `gcp`. No volume uses it until `clickhouse.persistence.storageClass` names it. Deprecated: both classes use provisioners that Kubernetes has removed. Use a StorageClass of the cluster's CSI driver instead; see [Storage](#storage).</td>
+            <td>Create an expandable StorageClass: `gp2-resizable` when `global.cloud` starts with `aws`, `gce-resizable` when it starts with `gcp`. No volume uses it until `clickhouse.persistence.storageClass` names it. Deprecated; see https://github.com/SigNoz/charts/issues/641. Both classes carry `helm.sh/resource-policy: keep`, so Helm leaves them in the cluster when the release is uninstalled.</td>
         </tr>
         <tr>
             <td id="clickhouse--operatorUpgradeHook"><a href="./values.yaml#L622">clickhouse.operatorUpgradeHook</a></td>

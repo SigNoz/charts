@@ -9,6 +9,8 @@ apiVersion: storage.k8s.io/v1
 kind: StorageClass
 metadata:
   name: gce-resizable
+  annotations:
+    helm.sh/resource-policy: keep
 provisioner: kubernetes.io/gce-pd
 parameters:
   type: pd-standard
@@ -25,6 +27,8 @@ apiVersion: storage.k8s.io/v1
 kind: StorageClass
 metadata:
   name: gp2-resizable
+  annotations:
+    helm.sh/resource-policy: keep
 provisioner: kubernetes.io/aws-ebs
 parameters:
   type: gp2
