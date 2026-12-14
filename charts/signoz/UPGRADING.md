@@ -17,10 +17,18 @@ SigNoz Helm Chart 1.1.1 deprecates `clickhouse.installCustomStorageClass`. An in
 
 `clickhouse.installCustomStorageClass` is deprecated. It still creates the `gp2-resizable` StorageClass when `global.cloud` starts with `aws`, and `gce-resizable` when it starts with `gcp`.
 
-Both classes now carry the `helm.sh/resource-policy: keep` annotation, so Helm leaves them in the cluster when you uninstall the release. Delete the class before you install the chart again under another release name or namespace with `clickhouse.installCustomStorageClass` enabled:
+Both classes now carry the `helm.sh/resource-policy: keep` annotation, so Helm leaves them in the cluster when you uninstall the release. Delete the class before you install the chart again under another release name or namespace with `clickhouse.installCustomStorageClass` enabled.
+
+On AWS:
 
 ```bash
 kubectl delete storageclass gp2-resizable
+```
+
+On GCP:
+
+```bash
+kubectl delete storageclass gce-resizable
 ```
 
 <a id="100"></a>
