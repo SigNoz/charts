@@ -3,6 +3,7 @@
 This file lists what to change when you upgrade to each version of the SigNoz Helm Chart (`signoz`). The step-by-step upgrade guides are on signoz.io, linked from each version's section.
 
 - [1.1.1](#111)
+- [1.0.1](#101)
 - [1.0.0](#100)
 
 If you run into an issue during an upgrade, open a [GitHub issue](https://github.com/SigNoz/charts/issues) or ask in the [SigNoz Slack community](https://signoz.io/slack).
@@ -30,6 +31,34 @@ On GCP:
 ```bash
 kubectl delete storageclass gce-resizable
 ```
+
+<a id="101"></a>
+## 1.0.1
+
+SigNoz Helm Chart 1.0.1 moves the SigNoz OTel Collector from v0.144.19 to v0.166.0, which renames the metrics the collector reports about itself. An install that does not query those metrics has nothing to do.
+
+<a id="101-collector"></a>
+### SigNoz OTel Collector
+
+The collector serves its own metrics in Prometheus format on port 8888. From v0.166.0:
+
+- A metric name no longer ends in its unit and type: the `_total` suffix is gone, and so is a unit such as `_seconds` or `_bytes` that the collector appended. A name that contains the unit itself, such as `otelcol_process_runtime_heap_alloc_bytes`, does not change.
+- The `otel_scope_name`, `otel_scope_schema_url` and `otel_scope_version` labels are gone.
+- The memory limiter's counters carry `memory_limiter` in their name.
+
+| Before 1.0.1 | From 1.0.1 |
+|---|---|
+| `otelcol_process_uptime_seconds_total` | `otelcol_process_uptime` |
+| `otelcol_process_cpu_seconds_total` | `otelcol_process_cpu_seconds` |
+| `otelcol_process_memory_rss_bytes` | `otelcol_process_memory_rss` |
+| `otelcol_process_runtime_total_alloc_bytes_total` | `otelcol_process_runtime_total_alloc_bytes` |
+| `otelcol_receiver_accepted_spans_total` | `otelcol_receiver_accepted_spans` |
+| `otelcol_exporter_sent_spans_total` | `otelcol_exporter_sent_spans` |
+| `otelcol_processor_incoming_items_total` | `otelcol_processor_incoming_items` |
+| `otelcol_processor_batch_timeout_trigger_send_total` | `otelcol_processor_batch_timeout_trigger_send` |
+| `otelcol_processor_accepted_spans_total` | `otelcol_processor_memory_limiter_accepted_spans` |
+
+The other `otelcol_*` counters lose their suffix in the same way. Update the dashboards and alerts that query the old names.
 
 <a id="100"></a>
 ## 1.0.0
