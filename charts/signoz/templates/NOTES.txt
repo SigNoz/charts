@@ -68,4 +68,8 @@ The bundled ZooKeeper is deprecated; ClickHouse Keeper replaces it.
 Keep zookeeper.enabled: true until you migrate. Migrate with the migration guide:
   https://signoz.io/docs/operate/clickhouse/migrate-zookeeper-to-keeper/
 {{- end }}
+{{- if and .Values.clickhouse.enabled .Values.clickhouse.installCustomStorageClass }}
+
+clickhouse.installCustomStorageClass is deprecated; see https://github.com/SigNoz/charts/issues/641
+{{- end }}
 Docs: https://signoz.io/docs/install/kubernetes/
