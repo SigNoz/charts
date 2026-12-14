@@ -19006,6 +19006,28 @@ entries:
     version: 0.0.1-rc.1
   signoz-operator:
   - apiVersion: v2
+    appVersion: v0.0.6
+    created: "2026-12-14T16:55:11.820265281Z"
+    description: Helm chart for the SigNoz Kubernetes operator
+    digest: f1642b7502c8b71457d87b62c7f7fd14a2ed44489d80bf95385a9bc9bde5f2a5
+    home: https://signoz.io
+    icon: https://signoz.io/img/SigNozLogo-orange.svg
+    keywords:
+    - SigNoz
+    - kubernetes
+    - operator
+    maintainers:
+    - email: hello@signoz.io
+      name: SigNoz
+      url: https://signoz.io
+    name: signoz-operator
+    sources:
+    - https://github.com/SigNoz/signoz-operator
+    type: application
+    urls:
+    - https://github.com/SigNoz/charts/releases/download/signoz-operator-0.0.6/signoz-operator-0.0.6.tgz
+    version: 0.0.6
+  - apiVersion: v2
     appVersion: v0.0.5
     created: "2026-11-12T15:00:55.021479587Z"
     description: Helm chart for the SigNoz Kubernetes operator
@@ -19237,4 +19259,4 @@ entries:
     urls:
     - https://github.com/SigNoz/charts/releases/download/zookeeper-0.0.1/zookeeper-0.0.1.tgz
     version: 0.0.1
-generated: "2026-12-13T06:51:40.626241024Z"
+generated: "2026-12-14T16:55:11.82092895Z"
