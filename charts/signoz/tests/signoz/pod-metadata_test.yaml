@@ -19,3 +19,47 @@ tests:
       - equal:
           path: spec.selector.matchLabels["app.kubernetes.io/component"]
           value: query
+
+  # The server serves its Prometheus metrics on 0.0.0.0:9090 whatever the chart sets, so no input sets the port.
+  - it: annotates the SigNoz pod for scraping on port 9090, where the server serves its metrics
+    asserts:
+      - equal:
+          path: spec.template.metadata.annotations["signoz.io/scrape"]
+          value: "true"
+      - equal:
+          path: spec.template.metadata.annotations["signoz.io/port"]
+          value: "9090"
+
+  - it: adds signoz.pod.annotations to the SigNoz pod beside the scrape annotations
+    set:
+      signoz.pod.annotations:
+        example.com/team: observability
+    asserts:
+      - equal:
+          path: spec.template.metadata.annotations["example.com/team"]
+          value: observability
+      - exists:
+          path: spec.template.metadata.annotations["signoz.io/scrape"]
+      - exists:
+          path: spec.template.metadata.annotations["signoz.io/port"]
+
+  - it: scrapes the SigNoz pod on the signoz.io/port set in signoz.pod.annotations
+    set:
+      signoz.pod.annotations:
+        signoz.io/port: "9464"
+    asserts:
+      - equal:
+          path: spec.template.metadata.annotations["signoz.io/port"]
+          value: "9464"
+      - exists:
+          path: spec.template.metadata.annotations["signoz.io/scrape"]
+
+  - it: drops a scrape annotation set to null in signoz.pod.annotations from the SigNoz pod
+    set:
+      signoz.pod.annotations:
+        signoz.io/scrape: null
+    asserts:
+      - notExists:
+          path: spec.template.metadata.annotations["signoz.io/scrape"]
+      - exists:
+          path: spec.template.metadata.annotations["signoz.io/port"]
