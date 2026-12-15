@@ -207,3 +207,10 @@ chart-dev-purge: ## Uninstalls RELEASE_NAME and deletes NAMESPACE with everythin
 chart-dev-purge: chart-dev-uninstall
 	@echo ">> Deleting namespace $(NAMESPACE)"
 	@kubectl delete namespace $(NAMESPACE) --ignore-not-found
+
+###############################################################
+# chart-index commands
+###############################################################
+.PHONY: chart-index-pr
+chart-index-pr: ## Adds the charts released by this run to docs/index.yaml and opens a pull request for it.
+	@hack/chart.sh
