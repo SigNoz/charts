@@ -36,3 +36,13 @@ tests:
       - matchRegex:
           path: spec.template.metadata.annotations["checksum/config"]
           pattern: ^[0-9a-f]{64}$
+  - it: scrapes the collector pod on the port its config serves the collector's own metrics on
+    asserts:
+      - template: templates/otel-collector/deployment.yaml
+        equal:
+          path: spec.template.metadata.annotations["signoz.io/port"]
+          value: "8888"
+      - template: templates/otel-collector/configmap.yaml
+        matchRegex:
+          path: data["otel-collector-config.yaml"]
+          pattern: 'readers:\s+- pull:\s+exporter:\s+prometheus:\s+(host: \S+\s+)?port: 8888\b'

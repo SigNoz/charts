@@ -99,6 +99,13 @@ tests:
       - notExists:
           path: spec.template.spec.containers[?(@.name == "collector")].args[?(@ == "--copy-path=/var/tmp/collector-config.yaml")]
 
+  - it: serves the collector's own metrics on 0.0.0.0 port 8888, so a scrape of the pod IP reaches them
+    template: templates/otel-collector/configmap.yaml
+    asserts:
+      - matchRegex:
+          path: data["otel-collector-config.yaml"]
+          pattern: 'readers:\s+- pull:\s+exporter:\s+prometheus:\s+host: 0\.0\.0\.0\s+port: 8888\b'
+
   - it: stamps the collector pods with a checksum/config of the rendered config, so a config change rolls them
     template: templates/otel-collector/deployment.yaml
     set:
