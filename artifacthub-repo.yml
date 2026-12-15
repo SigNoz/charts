@@ -1,0 +1,10 @@
+# Artifact Hub repository metadata file
+# https://artifacthub.io/docs/topics/repositories/#ownership-claim
+#
+# owners lists the Artifact Hub accounts allowed to claim this repository.
+# The email must be the one the account signs in to Artifact Hub with.
+# repositoryID is added after the claim, so the verified publisher badge
+# goes to the new owner.
+owners:
+  - name: primus
+    email: primus@signoz.io
