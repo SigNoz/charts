@@ -1,10 +1,11 @@
 # Artifact Hub repository metadata file
-# https://artifacthub.io/docs/topics/repositories/#ownership-claim
+# https://artifacthub.io/docs/topics/repositories/
 #
+# repositoryID is the ID of this repository on Artifact Hub. Artifact Hub
+# shows the verified publisher badge when the ID here matches the listing.
 # owners lists the Artifact Hub accounts allowed to claim this repository.
 # The email must be the one the account signs in to Artifact Hub with.
-# repositoryID is added after the claim, so the verified publisher badge
-# goes to the new owner.
+repositoryID: 49346709-35d7-47ad-b855-7d6923157814
 owners:
   - name: primus
     email: primus@signoz.io
