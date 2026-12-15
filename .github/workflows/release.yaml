@@ -59,4 +59,4 @@ jobs:
           GITHUB_TOKEN: ${{ steps.token.outputs.token }}
           GIT_USER: primus-bot[bot]
           GIT_EMAIL: 171087277+primus-bot[bot]@users.noreply.github.com
-        run: make chart-index-pr
+        run: make chart-index

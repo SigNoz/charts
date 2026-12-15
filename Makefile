@@ -211,6 +211,6 @@ chart-dev-purge: chart-dev-uninstall
 ###############################################################
 # chart-index commands
 ###############################################################
-.PHONY: chart-index-pr
-chart-index-pr: ## Adds the charts released by this run to docs/index.yaml and opens a pull request for it.
+.PHONY: chart-index
+chart-index: ## Adds the charts released by this run to docs/index.yaml and opens a pull request for it.
 	@hack/chart.sh
