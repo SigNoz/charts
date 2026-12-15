@@ -53,7 +53,7 @@ jobs:
           private-key: ${{ secrets.PRIMUS_PRIVATE_KEY }}
 
       # hack/chart.sh commits the updated index to docs/index.yaml on a branch and opens a pull request as primus-bot.
-      - name: Raise the index pull request
+      - name: Generate the index
         if: steps.chart-releaser.outputs.changed_charts != ''
         env:
           GITHUB_TOKEN: ${{ steps.token.outputs.token }}
