@@ -1550,9 +1550,13 @@ signoz:
   # @section -- SigNoz
   podSecurityContext: {}
   pod:
-    # -- Annotations to add to the Pod.
+    # -- Annotations to add to the Pod. Set a key to `null` to drop a default.
+    # The `signoz.io/*` defaults let the SigNoz collectors scrape the server's metrics on port 9090.
+    # @default -- "signoz.io/scrape and signoz.io/port for the metrics endpoint"
     # @section -- SigNoz
-    annotations: {}
+    annotations:
+      signoz.io/scrape: 'true'
+      signoz.io/port: '9090'
     # -- Labels to add to the Pod. A key named like a selector label is ignored.
     # @section -- SigNoz
     labels: {}
@@ -2511,6 +2515,14 @@ otelCollector:
       telemetry:
         logs:
           encoding: json
+        # Serves the collector's own metrics on port 8888 on the Pod network, where the `signoz.io/*` annotations on the Pod point.
+        metrics:
+          readers:
+            - pull:
+                exporter:
+                  prometheus:
+                    host: 0.0.0.0
+                    port: 8888
       extensions: [health_check, zpages, pprof]
       pipelines:
         traces:
