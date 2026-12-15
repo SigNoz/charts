@@ -34,8 +34,11 @@ jobs:
           helm repo add altinity https://helm.altinity.com
 
       - name: Run chart-releaser
+        id: chart-releaser
         uses: helm/chart-releaser-action@92c6b97fa9f664492a2592e0d1d80bc6bf378957 # v1.9.0
         with:
+          # The index is raised as a pull request by the steps below.
+          skip_upload: true
           skip_existing: true
           oci_registry_url: oci://registry-1.docker.io/signozcharts
           oci_username: ${{ secrets.DOCKERHUB_CHARTS_USERNAME }}
@@ -43,3 +46,20 @@ jobs:
         env:
           CR_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
           CR_GENERATE_RELEASE_NOTES: true
+
+      - name: Generate primus-bot token
+        id: token
+        if: steps.chart-releaser.outputs.changed_charts != ''
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        with:
+          app-id: ${{ secrets.PRIMUS_APP_ID }}
+          private-key: ${{ secrets.PRIMUS_PRIVATE_KEY }}
+
+      # hack/chart.sh commits the updated index to docs/index.yaml on a branch and opens a pull request as primus-bot.
+      - name: Generate the index
+        if: steps.chart-releaser.outputs.changed_charts != ''
+        env:
+          GITHUB_TOKEN: ${{ steps.token.outputs.token }}
+          GIT_USER: primus-bot[bot]
+          GIT_EMAIL: 171087277+primus-bot[bot]@users.noreply.github.com
+        run: make chart-index
