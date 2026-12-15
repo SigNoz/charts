@@ -24,8 +24,10 @@
 #   CHARTS_BASE   branch the index is read from and the pull request targets,
 #                 defaults to main
 #
-# Doing nothing is a success: the script exits 0 when the index branch is
-# already on the remote, or when the index already has the released charts.
+# Doing nothing is a success: the script exits 0 when the index already has the
+# released charts. The push fails when the index branch is already on the
+# remote, because a previous run got that far: delete the branch and rerun to
+# redo it.
 
 set -euo pipefail
 
@@ -48,11 +50,6 @@ echo ">> Cloning ${REPO}"
 # the push and for the pull request only.
 git clone --quiet --depth 1 --branch "${BASE}" "https://github.com/${REPO}.git" "${WORK}"
 git -C "${WORK}" remote set-url --push origin "https://x-access-token:${TOKEN}@github.com/${REPO}.git"
-
-if git -C "${WORK}" ls-remote --exit-code --heads origin "${BRANCH}" >/dev/null; then
-  echo ">> Branch ${BRANCH} already exists, nothing to do"
-  exit 0
-fi
 
 echo ">> Updating the chart index"
 # cr reads the index from origin/${BASE} of the repository it runs in, so it
