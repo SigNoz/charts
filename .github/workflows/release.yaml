@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3.7.0
         with:
           fetch-depth: 0
 
@@ -24,7 +24,7 @@ jobs:
           git config user.email "$GITHUB_ACTOR@users.noreply.github.com"
 
       - name: Set up Helm
-        uses: azure/setup-helm@v3
+        uses: azure/setup-helm@5119fcb9089d432beecbf79bb2c7915207344b78 # v3.5
         with:
           version: v3.10.3
 
@@ -34,8 +34,29 @@ jobs:
           helm repo add altinity https://helm.altinity.com
 
       - name: Run chart-releaser
-        uses: helm/chart-releaser-action@v1.5.0
+        id: chart-releaser
+        uses: helm/chart-releaser-action@92c6b97fa9f664492a2592e0d1d80bc6bf378957 # v1.9.0
+        with:
+          # The index is raised as a pull request by the steps below.
+          skip_upload: true
         env:
           CR_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
           CR_SKIP_EXISTING: true
           CR_GENERATE_RELEASE_NOTES: true
+
+      - name: Generate primus-bot token
+        id: token
+        if: steps.chart-releaser.outputs.changed_charts != ''
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        with:
+          app-id: ${{ secrets.PRIMUS_APP_ID }}
+          private-key: ${{ secrets.PRIMUS_PRIVATE_KEY }}
+
+      # hack/chart.sh commits the updated index to docs/index.yaml on a branch and opens a pull request as primus-bot.
+      - name: Generate the index
+        if: steps.chart-releaser.outputs.changed_charts != ''
+        env:
+          GITHUB_TOKEN: ${{ steps.token.outputs.token }}
+          GIT_USER: primus-bot[bot]
+          GIT_EMAIL: 171087277+primus-bot[bot]@users.noreply.github.com
+        run: make chart-index
