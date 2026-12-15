@@ -19,27 +19,28 @@
 #                 it stays out of the process list.
 #   GIT_USER      name recorded as the author of the index commit
 #   GIT_EMAIL     email recorded as the author of the index commit
-#   GITHUB_SHA    commit the release ran on; names the branch
 #   CHARTS_REPO   chart repository, defaults to SigNoz/charts
 #   CHARTS_BASE   branch the index is read from and the pull request targets,
 #                 defaults to main
 #
+# The branch, the commit and the pull request are named after the releases the
+# index gains: release/index-signoz-1.0.3 and "chore(release): add signoz-1.0.3
+# to the chart index". Several releases are joined in index order.
+#
 # Doing nothing is a success: the script exits 0 when the index already has the
-# released charts. The push fails when the index branch is already on the
-# remote, because a previous run got that far: delete the branch and rerun to
-# redo it.
+# released charts. The push fails when the index branch for those releases is
+# already on the remote, because a previous run got that far: delete the branch
+# and rerun to redo it.
 
 set -euo pipefail
 
 readonly TOKEN="${GITHUB_TOKEN:?GITHUB_TOKEN is required}"
 readonly AUTHOR="${GIT_USER:?GIT_USER is required}"
 readonly EMAIL="${GIT_EMAIL:?GIT_EMAIL is required}"
-readonly SHA="${GITHUB_SHA:?GITHUB_SHA is required}"
 readonly REPO="${CHARTS_REPO:-SigNoz/charts}"
 readonly BASE="${CHARTS_BASE:-main}"
 
 readonly PACKAGES="${PWD}/.cr-release-packages"
-readonly BRANCH="release/index-${SHA::7}"
 
 WORK="$(mktemp -d)"
 readonly WORK
@@ -72,10 +73,25 @@ if [[ ! -f "${WORK}/.cr-index/index.yaml" ]]; then
 fi
 cp "${WORK}/.cr-index/index.yaml" "${WORK}/docs/index.yaml"
 
+# Every chart cr adds links to its release, as
+# https://github.com/<owner>/<repo>/releases/download/<release>/<chart>.tgz, so
+# the links the change adds name the releases it adds, such as signoz-1.0.3.
+# A chart chart-releaser packaged but skipped, because its release already
+# exists, is in the index already and adds no link.
+releases="$(git -C "${WORK}" diff -- docs/index.yaml |
+  sed -n "s|^+ *- https://github\.com/${REPO}/releases/download/\([^/]*\)/[^/]*\.tgz$|\1|p" |
+  awk '!seen[$0]++')"
+if [[ -z "${releases}" ]]; then
+  echo ">> cr updated the chart index but added no release link to it" >&2
+  exit 1
+fi
+readonly BRANCH="release/index-${releases//$'\n'/-}"
+readonly TITLE="chore(release): add ${releases//$'\n'/, } to the chart index"
+
 body="#### Chores"$'\n'
-for package in "${PACKAGES}"/*.tgz; do
-  body+=$'\n'"- Add \`$(basename "${package}" .tgz)\` to the chart index."
-done
+while read -r release; do
+  body+=$'\n'"- Add \`${release}\` to the chart index."
+done <<<"${releases}"
 
 git -C "${WORK}" config user.name "${AUTHOR}"
 git -C "${WORK}" config user.email "${EMAIL}"
@@ -83,10 +99,10 @@ git -C "${WORK}" checkout --quiet -b "${BRANCH}"
 git -C "${WORK}" add docs/index.yaml
 
 echo ">> Pushing ${BRANCH}"
-git -C "${WORK}" commit --quiet -m "chore(release): update the chart index"
+git -C "${WORK}" commit --quiet -m "${TITLE}"
 git -C "${WORK}" push --quiet origin "${BRANCH}"
 
 echo ">> Opening the pull request"
 GH_TOKEN="${TOKEN}" gh pr create --repo "${REPO}" --base "${BASE}" --head "${BRANCH}" \
-  --title "chore(release): update the chart index" \
+  --title "${TITLE}" \
   --body "${body}"
