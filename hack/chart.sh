@@ -9,7 +9,9 @@
 # release started.
 #
 # Run from the root of this repository, where chart-releaser has left the
-# packaged charts in .cr-release-packages. Needs git, gh and cr on PATH.
+# packaged charts in .cr-release-packages. The script takes from them only which
+# releases this run produced, <release>.tgz each, and indexes the files attached
+# to those releases. Needs git, gh, cr and curl on PATH.
 #
 # Usage: hack/chart.sh
 #
@@ -52,6 +54,24 @@ echo ">> Cloning ${REPO}"
 git clone --quiet --depth 1 --branch "${BASE}" "https://github.com/${REPO}.git" "${WORK}"
 git -C "${WORK}" remote set-url --push origin "https://x-access-token:${TOKEN}@github.com/${REPO}.git"
 
+echo ">> Fetching the released charts"
+# cr takes each entry's link from the release but its digest from the file it is
+# given, and a chart packaged again is never byte-identical to the released one,
+# so cr is given the files attached to the releases rather than this run's
+# packages.
+mkdir "${WORK}/.cr-release-packages"
+for package in "${PACKAGES}"/*.tgz; do
+  if [[ ! -f "${package}" ]]; then
+    echo ">> No packaged charts in ${PACKAGES}" >&2
+    exit 1
+  fi
+  release="$(basename "${package}" .tgz)"
+  curl --fail --silent --show-error --location \
+    --connect-timeout 10 --max-time 120 --retry 3 \
+    --output "${WORK}/.cr-release-packages/${release}.tgz" \
+    "https://github.com/${REPO}/releases/download/${release}/${release}.tgz"
+done
+
 echo ">> Updating the chart index"
 # cr reads the index from origin/${BASE} of the repository it runs in, so it
 # runs in the clone, whose origin/${BASE} is the commit the branch is cut from.
@@ -60,7 +80,7 @@ echo ">> Updating the chart index"
   CR_TOKEN="${TOKEN}" cr index \
     --owner "${REPO%%/*}" \
     --git-repo "${REPO#*/}" \
-    --package-path "${PACKAGES}" \
+    --package-path "${WORK}/.cr-release-packages" \
     --pages-branch "${BASE}" \
     --pages-index-path docs/index.yaml \
     --index-path "${WORK}/.cr-index/index.yaml"
