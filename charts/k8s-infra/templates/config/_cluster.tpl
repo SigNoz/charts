@@ -32,3 +32,13 @@ receivers:
       {{- toYaml .Values.presets.k8sEvents.namespaces | nindent 6 }}
     {{- end }}
 {{- end }}
+
+{{/*
+The groupbyattrs processor that moves k8s.namespace.name on events from the log record to the resource.
+*/}}
+{{- define "k8s-infra.config.k8sEventsNamespace" -}}
+processors:
+  groupbyattrs/k8s_events:
+    keys:
+      - k8s.namespace.name
+{{- end }}

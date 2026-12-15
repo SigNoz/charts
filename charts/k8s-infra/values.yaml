@@ -659,6 +659,10 @@ presets:
     # presets.k8sEvents.namespaces -- List of namespaces to watch for events. Empty list means all namespaces.
     # @section -- Kubernetes Events Collection Presets
     namespaces: []
+    # Pod logs carry `k8s.namespace.name` as a resource attribute.
+    # -- Set `k8s.namespace.name` on Kubernetes events as a resource attribute; `false` keeps it as a log attribute.
+    # @section -- Kubernetes Events Collection Presets
+    namespaceAsResourceAttribute: true
 # @section -- OpenTelemetry Agent (DaemonSet)
 # otelAgent -- Configuration for the OpenTelemetry Collector Agent, deployed as a DaemonSet.
 otelAgent:

@@ -143,6 +143,14 @@ The presets read a copy of the chart context; the otelDeployment values are not 
   "append" (list "logs")
 ) | fromYaml }}
 {{- end }}
+{{- if and .Values.presets.k8sEvents.enabled .Values.presets.k8sEvents.namespaceAsResourceAttribute }}
+{{- $config = include "k8s-infra.config.applyPreset" (dict "context" $context "config" $config
+  "preset" "k8s-infra.config.k8sEventsNamespace"
+  "field" "processors"
+  "component" "groupbyattrs/k8s_events"
+  "prepend" (list "logs")
+) | fromYaml }}
+{{- end }}
 {{- if or (and .Values.presets.debugExporter .Values.presets.debugExporter.enabled) (and .Values.presets.loggingExporter .Values.presets.loggingExporter.enabled) }}
 {{- $config = include "k8s-infra.config.applyPreset" (dict "context" $context "config" $config
   "preset" "k8s-infra.config.debugExporter"

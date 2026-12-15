@@ -2,9 +2,18 @@
 
 This file lists what to change when you upgrade to each version of the k8s-infra Helm Chart (`k8s-infra`).
 
+- [0.19.0](#0190)
 - [0.18.0](#0180)
 
 If you run into an issue during an upgrade, open a [GitHub issue](https://github.com/SigNoz/charts/issues) or ask in the [SigNoz Slack community](https://signoz.io/slack).
+
+<a id="0190"></a>
+## 0.19.0
+
+- Kubernetes events now carry `k8s.namespace.name` as a resource attribute. `presets.k8sEvents.namespaceAsResourceAttribute` controls this and defaults to `true`.
+- Events stored before the upgrade keep `k8s.namespace.name` as a log attribute until the logs retention period removes them. Until then, a filter on `attribute.k8s.namespace.name` matches only events from before the upgrade.
+- To keep the previous behaviour, set `presets.k8sEvents.namespaceAsResourceAttribute: false`.
+- If several clusters send to one SigNoz, upgrade them together.
 
 <a id="0180"></a>
 ## 0.18.0

@@ -1,0 +1,65 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/helm-unittest/helm-unittest/main/schema/helm-testsuite.json
+suite: k8s-events/namespace-attribute
+templates:
+  - templates/otel-deployment/configmap.yaml
+  - templates/otel-agent/configmap.yaml
+tests:
+  - it: moves k8s.namespace.name on events to the resource with groupbyattrs/k8s_events in the deployment collector, not the agent
+    set:
+      fullnameOverride: infra
+      presets.k8sEvents.enabled: true
+      presets.k8sEvents.namespaceAsResourceAttribute: true
+      presets.logsCollection.enabled: true
+    asserts:
+      - template: templates/otel-deployment/configmap.yaml
+        matchRegex:
+          path: data["otel-deployment-config.yaml"]
+          pattern: '(?m)^processors:\n(?:  [^\n]*\n)*?  groupbyattrs/k8s_events:\n    keys:\n    - k8s\.namespace\.name\n(?:  )?[^ \n-]'
+      - template: templates/otel-agent/configmap.yaml
+        notMatchRegex:
+          path: data["otel-agent-config.yaml"]
+          pattern: 'groupbyattrs'
+  - it: runs groupbyattrs/k8s_events first in the logs pipeline that carries k8s_events, ahead of every other processor
+    set:
+      fullnameOverride: infra
+      global.deploymentEnvironment: staging
+      presets.k8sEvents.enabled: true
+      presets.k8sEvents.namespaceAsResourceAttribute: true
+      presets.kubernetesAttributes.enabled: true
+      presets.resourceDetection.enabled: true
+    asserts:
+      - template: templates/otel-deployment/configmap.yaml
+        matchRegex:
+          path: data["otel-deployment-config.yaml"]
+          pattern: '(?m)^  pipelines:\n(?:    [^\n]*\n)*?    logs:\n(?:      [^\n]*\n)*?      processors:\n      - groupbyattrs/k8s_events\n(?:      [^\n]*\n)*?      receivers:\n(?:      - [^\n]*\n)*?      - k8s_events$'
+  - it: keeps the deployment's logs pipeline as k8sattributes, resourcedetection, batch in that order, without groupbyattrs/k8s_events, when presets.k8sEvents.namespaceAsResourceAttribute is false
+    set:
+      fullnameOverride: infra
+      presets.k8sEvents.enabled: true
+      presets.k8sEvents.namespaceAsResourceAttribute: false
+      presets.kubernetesAttributes.enabled: true
+      presets.resourceDetection.enabled: true
+    asserts:
+      - template: templates/otel-deployment/configmap.yaml
+        notMatchRegex:
+          path: data["otel-deployment-config.yaml"]
+          pattern: 'groupbyattrs'
+      - template: templates/otel-deployment/configmap.yaml
+        matchRegex:
+          path: data["otel-deployment-config.yaml"]
+          pattern: '(?m)^  pipelines:\n(?:    [^\n]*\n)*?    logs:\n(?:      [^\n]*\n)*?      processors:\n      - k8sattributes\n      - resourcedetection\n      - batch\n      receivers:\n      - k8s_events$'
+  - it: adds groupbyattrs/k8s_events to neither collector when presets.k8sEvents.enabled is false
+    set:
+      fullnameOverride: infra
+      presets.k8sEvents.enabled: false
+      presets.k8sEvents.namespaceAsResourceAttribute: true
+      presets.logsCollection.enabled: true
+    asserts:
+      - template: templates/otel-deployment/configmap.yaml
+        notMatchRegex:
+          path: data["otel-deployment-config.yaml"]
+          pattern: 'groupbyattrs'
+      - template: templates/otel-agent/configmap.yaml
+        notMatchRegex:
+          path: data["otel-agent-config.yaml"]
+          pattern: 'groupbyattrs'
