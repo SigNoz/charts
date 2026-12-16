@@ -39,9 +39,12 @@ jobs:
         with:
           # The index is raised as a pull request by the steps below.
           skip_upload: true
+          skip_existing: true
+          oci_registry_url: oci://registry-1.docker.io/signozcharts
+          oci_username: ${{ secrets.DOCKERHUB_CHARTS_USERNAME }}
+          oci_password: ${{ secrets.DOCKERHUB_CHARTS_TOKEN }}
         env:
           CR_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
-          CR_SKIP_EXISTING: true
           CR_GENERATE_RELEASE_NOTES: true
 
       - name: Generate primus-bot token
