@@ -2,18 +2,18 @@
 
 This file lists what to change when you upgrade to each version of the SigNoz Helm Chart (`signoz`). The step-by-step upgrade guides are on signoz.io, linked from each version's section.
 
-- [1.1.1](#111)
+- [1.1.0](#110)
 - [1.0.1](#101)
 - [1.0.0](#100)
 
 If you run into an issue during an upgrade, open a [GitHub issue](https://github.com/SigNoz/charts/issues) or ask in the [SigNoz Slack community](https://signoz.io/slack).
 
-<a id="111"></a>
-## 1.1.1
+<a id="110"></a>
+## 1.1.0
 
-SigNoz Helm Chart 1.1.1 deprecates `clickhouse.installCustomStorageClass`. An install that leaves it at `false`, the default, has nothing to do. See [#641](https://github.com/SigNoz/charts/issues/641).
+SigNoz Helm Chart 1.1.0 deprecates `clickhouse.installCustomStorageClass`. An install that leaves it at `false`, the default, has nothing to do. See [#641](https://github.com/SigNoz/charts/issues/641).
 
-<a id="111-clickhouse"></a>
+<a id="110-clickhouse"></a>
 ### ClickHouse
 
 `clickhouse.installCustomStorageClass` is deprecated. It still creates the `gp2-resizable` StorageClass when `global.cloud` starts with `aws`, and `gce-resizable` when it starts with `gcp`.
