@@ -3547,6 +3547,50 @@ entries:
     version: 5.10.2
   signoz:
   - apiVersion: v2
+    appVersion: v0.156.0
+    created: "2026-12-17T17:12:51.255071435Z"
+    dependencies:
+    - condition: altinity-clickhouse-operator.enabled,clickhouse.enabled
+      name: altinity-clickhouse-operator
+      repository: https://helm.altinity.com
+      version: 0.27.4
+    - condition: zookeeper.enabled,clickhouse.enabled
+      name: zookeeper
+      repository: file://../zookeeper
+      version: 0.0.2
+    - condition: signoz-otel-gateway.enabled
+      name: signoz-otel-gateway
+      repository: https://charts.signoz.io
+      version: 0.0.4
+    - condition: redpanda.enabled
+      name: redpanda
+      repository: https://charts.signoz.io
+      version: 5.10.2
+    description: SigNoz Observability Platform Helm Chart
+    digest: a44923cf9579be3baf30425f36f2ef6ad058e292f97913d31176d9dc90a61a1e
+    home: https://signoz.io/
+    icon: https://signoz.io/img/SigNozLogo-orange.svg
+    keywords:
+    - SigNoz
+    - opentelemetry
+    - apm
+    - monitoring
+    - distributed tracing
+    - distributed logging
+    maintainers:
+    - email: hello@signoz.io
+      name: SigNoz
+      url: https://signoz.io
+    name: signoz
+    sources:
+    - https://github.com/signoz/charts
+    - https://github.com/signoz/signoz
+    - https://github.com/signoz/signoz-otel-collector
+    type: application
+    urls:
+    - https://github.com/SigNoz/charts/releases/download/signoz-1.1.2/signoz-1.1.2.tgz
+    version: 1.1.2
+  - apiVersion: v2
     appVersion: v0.155.0
     created: "2026-12-16T13:46:54.065930086Z"
     dependencies:
@@ -19370,4 +19414,4 @@ entries:
     urls:
     - https://github.com/SigNoz/charts/releases/download/zookeeper-0.0.1/zookeeper-0.0.1.tgz
     version: 0.0.1
-generated: "2026-12-16T13:46:54.066603818Z"
+generated: "2026-12-17T17:12:51.25563683Z"
