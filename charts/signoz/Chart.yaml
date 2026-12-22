@@ -1,7 +1,7 @@
 apiVersion: v2
 name: signoz
-version: 1.1.2
-appVersion: "v0.156.0"
+version: 1.1.3
+appVersion: "v0.157.0"
 description: SigNoz Observability Platform Helm Chart
 type: application
 home: https://signoz.io/
