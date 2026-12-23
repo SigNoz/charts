@@ -2,8 +2,8 @@ apiVersion: v2
 name: signoz-mcp-server
 description: Helm chart for the SigNoz MCP server
 type: application
-version: 1.2.0
-appVersion: "v1.2.0"
+version: 1.3.0
+appVersion: "v1.3.0"
 home: https://signoz.io
 icon: https://signoz.io/img/SigNozLogo-orange.svg
 keywords:
