@@ -18976,6 +18976,29 @@ entries:
     version: 0.0.2
   signoz-mcp-server:
   - apiVersion: v2
+    appVersion: v1.3.0
+    created: "2026-12-23T12:01:47.962421274Z"
+    description: Helm chart for the SigNoz MCP server
+    digest: b54860a52e38ed83ab4384c64a99610b125ba576b70418ff8edc23042b5a3872
+    home: https://signoz.io
+    icon: https://signoz.io/img/SigNozLogo-orange.svg
+    keywords:
+    - SigNoz
+    - mcp
+    - signoz-mcp-server
+    - kubernetes
+    maintainers:
+    - email: hello@signoz.io
+      name: SigNoz
+      url: https://signoz.io
+    name: signoz-mcp-server
+    sources:
+    - https://github.com/SigNoz/signoz-mcp-server
+    type: application
+    urls:
+    - https://github.com/SigNoz/charts/releases/download/signoz-mcp-server-1.3.0/signoz-mcp-server-1.3.0.tgz
+    version: 1.3.0
+  - apiVersion: v2
     appVersion: v1.2.0
     created: "2026-12-16T12:15:59.280953141Z"
     description: Helm chart for the SigNoz MCP server
@@ -19414,4 +19437,4 @@ entries:
     urls:
     - https://github.com/SigNoz/charts/releases/download/zookeeper-0.0.1/zookeeper-0.0.1.tgz
     version: 0.0.1
-generated: "2026-12-17T17:12:51.25563683Z"
+generated: "2026-12-23T12:01:47.964782357Z"
